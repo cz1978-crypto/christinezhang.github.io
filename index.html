@@ -77,9 +77,13 @@
             padding: 5px;
             margin-bottom: 15px;
             transition: var(--transition);
+            /* 确保背景为白色，因为乌萨奇是透明底 */
+            background-color: #fff; 
+            overflow: hidden;
         }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        /* 改为 contain 保证完整显示乌萨奇，不裁切 */
+        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
 
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
         .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
@@ -279,8 +283,8 @@
         <!-- ================= 左侧边栏 ================= -->
         <aside class="sidebar-left">
             <div class="avatar-box">
-                <!-- 这里的图片链接可以换成你自己的头像 -->
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar">
+                <!-- 乌萨奇头像替换成功 -->
+                <img src="https://upload.wikimedia.org/wikipedia/en/0/0b/Usagi_Chiikawa.png" alt="Usagi Avatar">
             </div>
             <div class="site-name">Christine</div>
             <div class="site-desc">bard '31</div>
