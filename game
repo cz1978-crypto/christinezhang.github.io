@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game - 我的小站</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ================= 全局变量与基础设置 ================= */
+        :root {
+            --bg-color: #fdf8f5;
+            --text-main: #333;
+            --text-muted: #888;
+            --card-bg: #ffffff;
+            --accent-color: #e8a8a8;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-main: #e0e0e0;
+            --text-muted: #999;
+            --card-bg: #2a2a2a;
+            --accent-color: #d17a7a;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: background-color 0.4s ease, color 0.4s ease;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* ================= 页面布局 ================= */
+        .layout {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 30px;
+        }
+
+        /* ================= 左侧边栏 ================= */
+        .sidebar-left {
+            width: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
+        .avatar-box {
+            width: 120px; height: 120px; border-radius: 50%;
+            border: 3px dashed var(--accent-color); padding: 5px;
+            margin-bottom: 15px; transition: var(--transition);
+        }
+        .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
+        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+
+        .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
+        .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
+
+        .nav-menu { width: 100%; }
+        .nav-menu a {
+            display: flex; align-items: center; gap: 15px;
+            padding: 12px 20px; color: var(--text-muted);
+            border-radius: 8px; transition: var(--transition); font-size: 0.95rem;
+        }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1);
+        }
+        .nav-menu i { width: 20px; text-align: center; }
+
+        .theme-toggle {
+            margin-top: auto; cursor: pointer; display: flex; align-items: center;
+            gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition);
+        }
+        .theme-toggle:hover { color: var(--accent-color); }
+
+        /* ================= 中间内容区 ================= */
+        .main-content {
+            flex: 1; min-width: 0; display: flex; flex-direction: column;
+            gap: 20px; padding-top: 40px;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
+            border-radius: var(--border-radius); padding: 30px; text-align: center;
+            border: 1px solid rgba(232, 168, 168, 0.3);
+        }
+        .banner h2 { font-weight: normal; margin-bottom: 5px; }
+        .banner p { color: var(--text-muted); font-size: 0.9rem; }
+
+        .article-card {
+            background: var(--card-bg); border-radius: var(--border-radius);
+            padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+
+        /* ================= 小游戏专属样式 ================= */
+        .game-container {
+            text-align: center;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .game-input-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .game-input {
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            width: 150px;
+            text-align: center;
+            background: var(--bg-color);
+            color: var(--text-main);
+            transition: var(--transition);
+        }
+        
+        .game-input:focus {
+            border-color: var(--accent-color);
+        }
+
+        .game-btn {
+            padding: 10px 20px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .game-btn:hover {
+            background-color: #d17a7a;
+            transform: translateY(-2px);
+        }
+
+        .game-message {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            min-height: 25px;
+        }
+
+        /* ================= 右侧边栏 ================= */
+        .sidebar-right {
+            width: 280px; flex-shrink: 0; display: flex; flex-direction: column;
+            gap: 20px; padding-top: 40px; position: sticky; top: 0; height: 100vh;
+        }
+
+        .widget {
+            background: var(--card-bg); border-radius: var(--border-radius);
+            padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .widget-title {
+            font-size: 1rem; font-weight: bold; margin-bottom: 15px;
+            display: flex; align-items: center; gap: 8px;
+        }
+        .widget-title::before {
+            content: ''; display: inline-block; width: 4px; height: 16px;
+            background-color: var(--accent-color); border-radius: 2px;
+        }
+
+        .search-box {
+            display: flex; align-items: center; border-bottom: 1px solid #ddd;
+            padding-bottom: 5px; margin-bottom: 10px;
+        }
+        .search-box input {
+            border: none; background: transparent; outline: none;
+            width: 100%; padding: 5px; color: var(--text-main); font-size: 0.9rem;
+        }
+
+        .widget ul li { margin-bottom: 12px; }
+        .widget ul a {
+            color: var(--text-muted); font-size: 0.9rem; transition: var(--transition);
+            display: flex; justify-content: space-between;
+        }
+        .widget ul a:hover { color: var(--accent-color); padding-left: 5px;}
+
+        .tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
+        .tag {
+            padding: 4px 10px; background: var(--bg-color); border-radius: 12px;
+            font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer;
+        }
+        .tag:hover { background: var(--accent-color); color: white; }
+
+        /* ================= 响应式设计 ================= */
+        @media (max-width: 1024px) { .sidebar-right { display: none; } }
+        @media (max-width: 768px) {
+            .layout { flex-direction: column; padding: 10px; gap: 10px; }
+            .sidebar-left { 
+                width: 100%; height: auto; position: relative; flex-direction: row; 
+                justify-content: space-between; padding: 10px; align-items: center;
+            }
+            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
+            .site-desc, .theme-toggle span { display: none; }
+            .nav-menu { display: none; }
+            .main-content { padding-top: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="layout">
+        <!-- ================= 左侧边栏 ================= -->
+        <aside class="sidebar-left">
+            <div class="avatar-box">
+                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar">
+            </div>
+            <div class="site-name">Christine</div>
+            <div class="site-desc">bard '31</div>
+
+            <nav class="nav-menu">
+                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
+                <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
+                <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
+                <!-- 注意这里加了 active 类名，表示当前在 Game 页面 -->
+                <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
+            </nav>
+
+            <div class="theme-toggle" id="themeBtn">
+                <i class="fa-solid fa-tree" id="themeIcon"></i>
+                <span id="themeText">暗色模式</span>
+            </div>
+        </aside>
+
+        <!-- ================= 中间内容区 ================= -->
+        <main class="main-content">
+            <div class="banner">
+                <h2>Mini Game Arcade</h2>
+                <p>Take a break and play a quick game!</p>
+            </div>
+
+            <!-- 游戏卡片 -->
+            <article class="article-card">
+                <h3 class="article-title" style="text-align: center;">Guess The Number 🎲</h3>
+                <div class="game-container">
+                    <p class="article-excerpt">I have picked a number between <strong>1 and 100</strong>. Can you guess what it is?</p>
+                    
+                    <div class="game-input-group">
+                        <input type="number" id="guessInput" class="game-input" placeholder="Enter number" min="1" max="100">
+                        <button class="game-btn" id="guessBtn">Guess</button>
+                    </div>
+
+                    <div class="game-message" id="gameMessage">Good luck!</div>
+                    
+                    <button class="game-btn" id="resetBtn" style="background-color: var(--text-muted); margin-top: 15px;">Reset Game</button>
+                </div>
+            </article>
+        </main>
+
+        <!-- ================= 右侧边栏 ================= -->
+        <aside class="sidebar-right">
+            <div class="widget">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="input keywords...">
+                    <i class="fa-solid fa-magnifying-glass" style="color: #888;"></i>
+                </div>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title">digital literacy</div>
+                <ul>
+                    <li><a href="#">OS1：知识点梳理</a></li>
+                    <li><a href="#">mysql必知必会</a></li>
+                    <li><a href="#">built a AI robot for dad in Prison</a></li>
+                </ul>
+            </div>
+
+            <div class="widget">
+                <div class="widget-title">分类</div>
+                <div class="tags-container">
+                    <span class="tag">C++ <small>19</small></span>
+                    <span class="tag">AI <small>16</small></span>
+                    <span class="tag">Blog <small>12</small></span>
+                    <span class="tag">Cs146s <small>9</small></span>
+                    <span class="tag">Go <small>5</small></span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ================= JavaScript 交互逻辑 ================= -->
+    <script>
+        // 1. 暗黑模式切换交互
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlElement = document.documentElement;
+
+        themeBtn.addEventListener('click', () => {
+            if (htmlElement.getAttribute('data-theme') === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                themeIcon.className = 'fa-solid fa-tree';
+                themeText.innerText = '暗色模式';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fa-solid fa-moon';
+                themeText.innerText = '亮色模式';
+            }
+        });
+
+        // 2. 游戏逻辑 (猜数字)
+        let secretNumber = Math.floor(Math.random() * 100) + 1; // 1 到 100 的随机数
+        let attempts = 0;
+
+        const guessInput = document.getElementById('guessInput');
+        const guessBtn = document.getElementById('guessBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const gameMessage = document.getElementById('gameMessage');
+
+        function checkGuess() {
+            const userGuess = parseInt(guessInput.value);
+
+            // 验证输入
+            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
+                gameMessage.innerText = "Please enter a valid number between 1 and 100!";
+                gameMessage.style.color = "red";
+                return;
+            }
+
+            attempts++;
+
+            if (userGuess === secretNumber) {
+                gameMessage.innerText = `🎉 Correct! You got it in ${attempts} attempts!`;
+                gameMessage.style.color = "#4CAF50"; // 绿色
+                guessBtn.disabled = true;
+                guessInput.disabled = true;
+            } else if (userGuess < secretNumber) {
+                gameMessage.innerText = "Too low! Try again. 📉";
+                gameMessage.style.color = "var(--text-main)";
+            } else {
+                gameMessage.innerText = "Too high! Try again. 📈";
+                gameMessage.style.color = "var(--text-main)";
+            }
+
+            guessInput.value = ''; // 清空输入框
+            guessInput.focus(); // 重新聚焦
+        }
+
+        // 绑定点击事件
+        guessBtn.addEventListener('click', checkGuess);
+
+        // 绑定回车键事件
+        guessInput.addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkGuess();
+            }
+        });
+
+        // 重置游戏
+        resetBtn.addEventListener('click', () => {
+            secretNumber = Math.floor(Math.random() * 100) + 1;
+            attempts = 0;
+            guessInput.value = '';
+            guessInput.disabled = false;
+            guessBtn.disabled = false;
+            gameMessage.innerText = "Game reset! Try to guess the new number.";
+            gameMessage.style.color = "var(--accent-color)";
+            guessInput.focus();
+        });
+
+        // 3. 实时搜索过滤 (保留你原本的搜索功能)
+        const searchInput = document.getElementById('searchInput');
+        const articleCards = document.querySelectorAll('.article-card');
+
+        searchInput.addEventListener('input', (e) => {
+            const searchText = e.target.value.toLowerCase();
+            articleCards.forEach(card => {
+                const title = card.querySelector('.article-title').innerText.toLowerCase();
+                const excerpt = card.querySelector('.article-excerpt').innerText.toLowerCase();
+                if (title.includes(searchText) || excerpt.includes(searchText)) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
