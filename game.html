@@ -6,7 +6,6 @@
     <title>Game - Prison Survival</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* ================= 全局变量与基础设置 ================= */
         :root {
             --bg-color: #fdf8f5;
             --text-main: #333;
@@ -17,8 +16,8 @@
             --transition: all 0.3s ease;
             --danger: #d9534f;
             --success: #5cb85c;
+            --warning: #f0ad4e;
         }
-
         [data-theme="dark"] {
             --bg-color: #1a1a1a;
             --text-main: #e0e0e0;
@@ -26,9 +25,7 @@
             --card-bg: #2a2a2a;
             --accent-color: #d17a7a;
         }
-
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
         body {
             font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-color);
@@ -37,33 +34,16 @@
             display: flex;
             min-height: 100vh;
         }
-
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
-
-        /* ================= 页面布局 ================= */
         .layout {
-            display: flex;
-            width: 100%;
-            max-width: 1400px;
-            margin: 0 auto;
-            padding: 20px;
-            gap: 30px;
+            display: flex; width: 100%; max-width: 1400px;
+            margin: 0 auto; padding: 20px; gap: 30px;
         }
-
-        /* ================= 左侧边栏 ================= */
         .sidebar-left {
-            width: 200px;
-            flex-shrink: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding-top: 40px;
-            position: sticky;
-            top: 0;
-            height: 100vh;
+            width: 200px; flex-shrink: 0; display: flex; flex-direction: column;
+            align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh;
         }
-
         .avatar-box {
             width: 120px; height: 120px; border-radius: 50%;
             border: 3px dashed var(--accent-color); padding: 5px;
@@ -71,10 +51,8 @@
         }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
         .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
         .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
-
         .nav-menu { width: 100%; }
         .nav-menu a {
             display: flex; align-items: center; gap: 15px;
@@ -85,19 +63,15 @@
             color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1);
         }
         .nav-menu i { width: 20px; text-align: center; }
-
         .theme-toggle {
             margin-top: auto; cursor: pointer; display: flex; align-items: center;
             gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition);
         }
         .theme-toggle:hover { color: var(--accent-color); }
-
-        /* ================= 中间内容区 ================= */
         .main-content {
             flex: 1; min-width: 0; display: flex; flex-direction: column;
             gap: 20px; padding-top: 40px;
         }
-
         .banner {
             background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
             border-radius: var(--border-radius); padding: 30px; text-align: center;
@@ -105,88 +79,46 @@
         }
         .banner h2 { font-weight: normal; margin-bottom: 5px; }
         .banner p { color: var(--text-muted); font-size: 0.9rem; }
-
         .article-card {
             background: var(--card-bg); border-radius: var(--border-radius);
             padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
             display: flex; flex-direction: column; gap: 20px;
         }
-
-        /* ================= 游戏界面专属样式 ================= */
         .stats-bar {
-            display: flex;
-            justify-content: space-between;
-            background: var(--bg-color);
-            padding: 15px;
-            border-radius: 8px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            border: 1px dashed var(--accent-color);
+            display: flex; flex-wrap: wrap; justify-content: space-between;
+            background: var(--bg-color); padding: 15px; border-radius: 8px;
+            font-weight: bold; font-size: 0.95rem; border: 1px dashed var(--accent-color);
+            gap: 10px;
         }
-
+        .stat-item { display: flex; align-items: center; gap: 5px; }
         .story-text {
-            font-size: 1.1rem;
-            line-height: 1.8;
-            min-height: 120px;
-            padding: 15px;
-            background: rgba(232, 168, 168, 0.05);
-            border-radius: 8px;
+            font-size: 1.05rem; line-height: 1.8; min-height: 120px;
+            padding: 15px; background: rgba(232, 168, 168, 0.05); border-radius: 8px;
         }
-
-        .choices-container {
-            display: flex;
-            flex-direction: column;
-            gap: 12px;
-        }
-
+        .choices-container { display: flex; flex-direction: column; gap: 12px; }
         .choice-btn {
-            padding: 15px 20px;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: var(--transition);
-            text-align: left;
+            padding: 15px 20px; background-color: var(--bg-color); color: var(--text-main);
+            border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;
+            cursor: pointer; transition: var(--transition); text-align: left;
         }
-
         .choice-btn:hover {
-            background-color: var(--accent-color);
-            color: white;
-            border-color: var(--accent-color);
-            transform: translateX(5px);
+            background-color: var(--accent-color); color: white;
+            border-color: var(--accent-color); transform: translateX(5px);
         }
-
-        .choice-btn:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-            transform: none;
-        }
-
+        .choice-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
         .restart-btn {
-            align-self: center;
-            padding: 12px 30px;
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: var(--transition);
-            margin-top: 10px;
+            align-self: center; padding: 12px 30px; background-color: var(--accent-color);
+            color: white; border: none; border-radius: 8px; font-size: 1.1rem;
+            cursor: pointer; transition: var(--transition); margin-top: 10px;
         }
         .restart-btn:hover { background-color: #d17a7a; }
-
         .text-danger { color: var(--danger); }
         .text-success { color: var(--success); }
-
-        /* ================= 右侧边栏 ================= */
+        .text-warning { color: var(--warning); }
         .sidebar-right {
             width: 280px; flex-shrink: 0; display: flex; flex-direction: column;
             gap: 20px; padding-top: 40px; position: sticky; top: 0; height: 100vh;
         }
-
         .widget {
             background: var(--card-bg); border-radius: var(--border-radius);
             padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
@@ -199,7 +131,6 @@
             content: ''; display: inline-block; width: 4px; height: 16px;
             background-color: var(--accent-color); border-radius: 2px;
         }
-
         .search-box {
             display: flex; align-items: center; border-bottom: 1px solid #ddd;
             padding-bottom: 5px; margin-bottom: 10px;
@@ -208,48 +139,41 @@
             border: none; background: transparent; outline: none;
             width: 100%; padding: 5px; color: var(--text-main); font-size: 0.9rem;
         }
-
         .widget ul li { margin-bottom: 12px; }
         .widget ul a {
             color: var(--text-muted); font-size: 0.9rem; transition: var(--transition);
             display: flex; justify-content: space-between;
         }
-        .widget ul a:hover { color: var(--accent-color); padding-left: 5px;}
-
+        .widget ul a:hover { color: var(--accent-color); padding-left: 5px; }
         .tags-container { display: flex; flex-wrap: wrap; gap: 8px; }
         .tag {
             padding: 4px 10px; background: var(--bg-color); border-radius: 12px;
             font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer;
         }
         .tag:hover { background: var(--accent-color); color: white; }
-
-        /* ================= 响应式设计 ================= */
         @media (max-width: 1024px) { .sidebar-right { display: none; } }
         @media (max-width: 768px) {
             .layout { flex-direction: column; padding: 10px; gap: 10px; }
-            .sidebar-left { 
-                width: 100%; height: auto; position: relative; flex-direction: row; 
+            .sidebar-left {
+                width: 100%; height: auto; position: relative; flex-direction: row;
                 justify-content: space-between; padding: 10px; align-items: center;
             }
             .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
             .site-desc, .theme-toggle span { display: none; }
             .nav-menu { display: none; }
             .main-content { padding-top: 0; }
-            .stats-bar { flex-direction: column; gap: 10px; font-size: 1rem; text-align: center;}
+            .stats-bar { flex-direction: column; gap: 8px; font-size: 0.9rem; text-align: center; }
         }
     </style>
 </head>
 <body>
-
     <div class="layout">
-        <!-- ================= 左侧边栏 ================= -->
         <aside class="sidebar-left">
             <div class="avatar-box">
                 <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar">
             </div>
             <div class="site-name">Christine</div>
             <div class="site-desc">bard '31</div>
-
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
@@ -257,14 +181,12 @@
                 <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
                 <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
-
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
                 <span id="themeText">暗色模式</span>
             </div>
         </aside>
 
-        <!-- ================= 中间内容区 (游戏核心) ================= -->
         <main class="main-content">
             <div class="banner">
                 <h2>Prison Survival Simulator</h2>
@@ -272,26 +194,19 @@
             </div>
 
             <article class="article-card">
-                <!-- 状态栏 -->
                 <div class="stats-bar" id="statsBar" style="display: none;">
-                    <span>Age: <span id="statAge"></span></span>
-                    <span>Days Inside: <span id="statDays"></span></span>
-                    <span>Mental Health: <span id="statMental"></span>%</span>
+                    <span class="stat-item"><i class="fa-solid fa-cake-candles"></i> <span id="statAge"></span>岁</span>
+                    <span class="stat-item"><i class="fa-solid fa-location-dot"></i> <span id="statState"></span></span>
+                    <span class="stat-item"><i class="fa-solid fa-graduation-cap"></i> <span id="statEdu"></span></span>
+                    <span class="stat-item"><i class="fa-solid fa-tablet-screen-button"></i> <span id="statTablet"></span></span>
+                    <span class="stat-item"><i class="fa-solid fa-calendar-days"></i> Day <span id="statDays"></span></span>
+                    <span class="stat-item"><i class="fa-solid fa-brain"></i> <span id="statMental"></span>%</span>
                 </div>
-
-                <!-- 剧情文本框 -->
-                <div class="story-text" id="storyText">
-                    <!-- 游戏文字内容会通过 JS 注入 -->
-                </div>
-
-                <!-- 选项按钮区域 -->
-                <div class="choices-container" id="choicesContainer">
-                    <!-- 选项按钮会通过 JS 注入 -->
-                </div>
+                <div class="story-text" id="storyText"></div>
+                <div class="choices-container" id="choicesContainer"></div>
             </article>
         </main>
 
-        <!-- ================= 右侧边栏 ================= -->
         <aside class="sidebar-right">
             <div class="widget">
                 <div class="search-box">
@@ -299,7 +214,6 @@
                     <i class="fa-solid fa-magnifying-glass" style="color: #888;"></i>
                 </div>
             </div>
-
             <div class="widget">
                 <div class="widget-title">digital literacy</div>
                 <ul>
@@ -308,7 +222,6 @@
                     <li><a href="#">built a AI robot for dad in Prison</a></li>
                 </ul>
             </div>
-
             <div class="widget">
                 <div class="widget-title">分类</div>
                 <div class="tags-container">
@@ -322,14 +235,12 @@
         </aside>
     </div>
 
-    <!-- ================= JavaScript 交互逻辑 ================= -->
     <script>
-        // 1. 暗黑模式切换交互
+        // ===== 暗黑模式 =====
         const themeBtn = document.getElementById('themeBtn');
         const themeIcon = document.getElementById('themeIcon');
         const themeText = document.getElementById('themeText');
         const htmlElement = document.documentElement;
-
         themeBtn.addEventListener('click', () => {
             if (htmlElement.getAttribute('data-theme') === 'dark') {
                 htmlElement.removeAttribute('data-theme');
@@ -342,240 +253,261 @@
             }
         });
 
-        // ================= 游戏核心逻辑 =================
-        
-        // 游戏数据节点
-        const gameData = {
-            start: {
-                text: "You hear the heavy iron doors slam shut behind you. The smell of bleach and sweat fills the air. You are in the intake room. What is your first move?",
-                choices: [
-                    { text: "Observe the guards and other inmates quietly.", next: "observe", effect: { mental: -5 } },
-                    { text: "Try to talk to the guy next to you.", next: "talk", effect: { mental: 5 } },
-                    { text: "Look tough and start a fight.", next: "fight", effect: { mental: -20 } }
-                ]
-            },
-            observe: {
-                text: "You keep your head down. You notice a group controlling the phone, and a lone older man reading a worn-out book. A guard calls your name.",
-                choices: [
-                    { text: "Follow the guard immediately.", next: "cell" },
-                    { text: "Ignore the guard to finish observing.", next: "punish", effect: { mental: -15 } }
-                ]
-            },
-            talk: {
-                text: "The man next to you, looking to be in his 50s, introduces himself as Marcus. He tells you he's been inside for 10 years. 'Rule number one: don't trust the guards,' he whispers.",
-                choices: [
-                    { text: "Ask him how to survive here.", next: "cell", effect: { mental: 10 } },
-                    { text: "Report him to the guard for rule-breaking.", next: "snitch", effect: { mental: -20 } }
-                ]
-            },
-            fight: {
-                text: "You throw a punch. Chaos erupts. Guards rush in, pinning you to the ground with batons. You are thrown into solitary confinement.",
-                choices: [
-                    { text: "Accept the punishment.", next: "solitary_end", effect: { mental: -30 } }
-                ]
-            },
-            punish: {
-                text: "A guard grabs your shoulder roughly. 'Are you deaf, inmate?' You are escorted to solitary confinement for disobeying orders.",
-                choices: [
-                    { text: "Reflect on your actions.", next: "solitary_end", effect: { mental: -20 } }
-                ]
-            },
-            snitch: {
-                text: "You point at Marcus. The guard smirks and takes him away. Later that night, the other inmates find out. You are attacked in your sleep.",
-                choices: [
-                    { text: "Survive the night...", next: "hospital_end", effect: { mental: -40 } }
-                ]
-            },
-            cell: {
-                text: "You are assigned to a cell with a gruff cellmate named 'Tiny'. He looks at you and says, 'You snore, I hit you.' Days pass, and you find a forbidden book on computing hidden in the library.",
-                choices: [
-                    { text: "Read the book to learn coding.", next: "coding_path", effect: { mental: 15 } },
-                    { text: "Trade the book for extra food.", next: "trade_path", effect: { mental: 5 } }
-                ]
-            },
-            coding_path: {
-                text: "You spend every night reading. You find an old tablet and start programming a simple game. The guards ignore you because you are quiet. You feel a sense of purpose.",
-                choices: [
-                    { text: "Stay focused and finish the project.", next: "good_end_1" },
-                    { text: "Teach a young inmate how to code.", next: "good_end_2", effect: { mental: 10 } }
-                ]
-            },
-            trade_path: {
-                text: "You trade the book to a gang leader for a week's worth of better meals. You survive easily, but you feel an emptiness inside. You are just surviving, not living.",
-                choices: [
-                    { text: "Keep surviving day by day.", next: "neutral_end" }
-                ]
-            },
-            solitary_end: {
-                text: "The isolation breaks you. The lack of human contact and sensory deprivation drive you to the brink of insanity. You are moved to the psychiatric ward.",
-                choices: [
-                    { text: "End of the line...", next: "bad_end_1" }
-                ]
-            },
-            hospital_end: {
-                text: "You wake up in the infirmary with a broken arm and stitches. The system failed to protect you. You realize it's a dog-eat-dog world in here.",
-                choices: [
-                    { text: "End of the line...", next: "bad_end_2" }
-                ]
-            },
-            // 结局节点
-            good_end_1: {
-                text: "🎉 GOOD ENDING: The Exporter\n\nAfter your release, you use the programming skills you taught yourself inside to land a job at a tech company. You build a platform to help former inmates find jobs. You broke the cycle.",
-                isEnd: true
-            },
-            good_end_2: {
-                text: "🎉 GOOD ENDING: The Mentor\n\nYou didn't just save yourself; you saved others. The younger inmates you taught went on to change their lives. Your legacy inside the prison was hope.",
-                isEnd: true
-            },
-            neutral_end: {
-                text: "😐 NEUTRAL ENDING: The Survivor\n\nYou served your time and walked out the gates. You didn't lose your mind, but you lost your spirit. The system didn't break you, but it didn't fix you either.",
-                isEnd: true
-            },
-            bad_end_1: {
-                text: "💔 BAD ENDING: Lost in the System\n\nSolitary confinement shattered your mind. You spend the rest of your sentence in a psychiatric cell, forgotten by the outside world. The system won.",
-                isEnd: true
-            },
-            bad_end_2: {
-                text: "💔 BAD ENDING: The Victim\n\nYou survived the beating, but you couldn't survive the system. The trauma haunts you forever. When you are released, you struggle to reintegrate into society.",
-                isEnd: true
-            }
-        };
+        // ===== 游戏配置 =====
+        // 州配置：基于搜索结果，不同州的教育/平板条件差异显著
+        // 参考：至少48州有平板（2024），但教育用途平板极少；部分州高等教育项目无设备
+        const states = [
+            { name: 'California', tablet: 'Free tablet (limited edu)', eduMod: 0, tabletMod: 0, note: 'CDCR provides tablets, but educational use is limited.' },
+            { name: 'Connecticut', tablet: 'Free tablet (no edu)', eduMod: -5, tabletMod: 0, note: 'Free tablets since 2020, but primarily for communication.' },
+            { name: 'Texas', tablet: 'No tablet for education', eduMod: -10, tabletMod: -10, note: 'Higher ed programs reported no device access in some facilities.' },
+            { name: 'New York', tablet: 'No tablet for education', eduMod: -5, tabletMod: -10, note: 'Device access varies; many programs lack tablets.' },
+            { name: 'Colorado', tablet: 'Free tablet (law library)', eduMod: 0, tabletMod: 5, note: 'Tablets include free electronic law library.' },
+            { name: 'Oregon', tablet: 'Tablet rollout (limited)', eduMod: 0, tabletMod: 5, note: '1:1 tablet rollout planned, educational programs included.' },
+            { name: 'Arkansas', tablet: 'No tablet for education', eduMod: -10, tabletMod: -15, note: 'No device access reported for higher ed programs.' },
+            { name: 'Massachusetts', tablet: 'Limited tablet access', eduMod: 5, tabletMod: -5, note: 'Some programs have tablet access; varies by facility.' }
+        ];
 
-        // 全局状态
+        // 年龄分段 → 学业背景
+        function getEduBackground(age) {
+            if (age <= 24) {
+                return { label: '高中辍学', mentalMod: -10, codeMod: -15, text: 'You dropped out of high school. The system sees you as a statistic.' };
+            } else if (age <= 35) {
+                return { label: '高中文凭/GED', mentalMod: 0, codeMod: -5, text: 'You have a high school diploma or GED. You can read, but coding feels foreign.' };
+            } else if (age <= 50) {
+                return { label: '部分大学课程', mentalMod: 5, codeMod: 5, text: 'You took some college courses before this. You understand basic logic.' };
+            } else {
+                return { label: '大学学位', mentalMod: 10, codeMod: 10, text: 'You have a college degree. You know how to learn—and how to navigate systems.' };
+            }
+        }
+
+        // ===== 游戏状态 =====
         let playerState = {
             age: 0,
+            state: null,
+            edu: null,
             days: 0,
             mental: 100,
             currentNode: 'start'
         };
 
-        // 获取 DOM 元素
+        // ===== 游戏节点 =====
+        const gameData = {
+            start: {
+                text: (s) => `You are ${s.age} years old. You've just entered the system in ${s.state.name}. ${s.edu.text} ${s.state.note} The heavy doors slam shut. What's your first move?`,
+                choices: [
+                    { text: "Observe quietly. Don't draw attention.", next: "observe", effect: { mental: -5 } },
+                    { text: "Find the education coordinator immediately.", next: "edu_office", effect: { mental: 5 } },
+                    { text: "Look tough. Establish dominance.", next: "fight", effect: { mental: -15 } }
+                ]
+            },
+            observe: {
+                text: "You keep your head down. You notice the tablet kiosks are mostly for phone calls. The "education room" is a converted closet with a few old books. A guard calls your name.",
+                choices: [
+                    { text: "Follow the guard to your cell.", next: "cell" },
+                    { text: "Ask about the tablet's educational apps.", next: "tablet_check", effect: { mental: -5 } }
+                ]
+            },
+            edu_office: {
+                text: "You find the education coordinator. She looks exhausted. 'We have a GED program,' she says. 'College courses? Only if you can pay or get a scholarship. And the tablets—' she laughs. 'Good luck getting one for school.'",
+                choices: [
+                    { text: "Ask about scholarships or outside programs.", next: "scholarship_hope", effect: { mental: 10 } },
+                    { text: "Give up on education. Focus on survival.", next: "survival_mode", effect: { mental: -5 } }
+                ]
+            },
+            tablet_check: {
+                text: (s) => {
+                    if (s.state.tabletMod > 0) {
+                        return "You ask a guard about educational apps on the tablet. He shrugs. 'There's a law library. Some reading material. But no coding apps.' Still, you have *something*.";
+                    } else {
+                        return "The guard laughs. 'Tablets are for calls and movies. If you want to learn, read a book.' You realize the tablet is a pay-per-use vending machine, not a learning tool.";
+                    }
+                },
+                choices: [
+                    { text: "Accept the reality. Find another way.", next: "cell", effect: { mental: -5 } },
+                    { text: "Complain to the administration.", next: "complain", effect: { mental: -10 } }
+                ]
+            },
+            scholarship_hope: {
+                text: "She mentions a pilot program: a local community college offers a few correspondence courses. No internet, no tablet—just printed packets. 'It's not much,' she says. 'But it's a start.'",
+                choices: [
+                    { text: "Sign up. It's better than nothing.", next: "coding_path", effect: { mental: 15 } },
+                    { text: "It's too slow. You need faster results.", next: "trade_path", effect: { mental: -5 } }
+                ]
+            },
+            survival_mode: {
+                text: "You stop thinking about education. You think about calories, territory, and who to trust. Tiny, your cellmate, says: 'Smart. Books don't protect you in here.'",
+                choices: [
+                    { text: "Learn the social rules. Survive.", next: "neutral_end" },
+                    { text: "Secretly read at night. Keep hope alive.", next: "coding_path", effect: { mental: 5 } }
+                ]
+            },
+            fight: {
+                text: "You throw a punch at the first person who looks at you wrong. Guards swarm. You're in solitary before dinner.",
+                choices: [
+                    { text: "Sit in the dark and think.", next: "solitary_end", effect: { mental: -25 } }
+                ]
+            },
+            complain: {
+                text: "You file a grievance about tablet access. The response comes three weeks later: 'Tablets are a privilege, not a right.' Nothing changes. You feel stupid for trying.",
+                choices: [
+                    { text: "Let it go. Move on.", next: "cell", effect: { mental: -10 } }
+                ]
+            },
+            cell: {
+                text: (s) => {
+                    if (s.state.tabletMod >= 0) {
+                        return "You're in a cell with Tiny. He has a contraband coding book—an old Python manual. 'You can borrow it,' he says. 'But you owe me.'";
+                    } else {
+                        return "You're in a cell with Tiny. The only reading material is a Bible and a worn-out western novel. 'No books here,' Tiny says. 'Just time.'";
+                    }
+                },
+                choices: [
+                    { text: "Take the book. Learn to code.", next: "coding_path", effect: { mental: 10 } },
+                    { text: "Refuse. Focus on getting through each day.", next: "neutral_end", effect: { mental: -5 } }
+                ]
+            },
+            coding_path: {
+                text: (s) => {
+                    const codeBonus = s.edu.codeMod;
+                    if (codeBonus >= 5) {
+                        return "You read the manual every night. Your college background makes it click faster. You start writing logic on paper. For the first time, your mind feels free.";
+                    } else if (codeBonus >= -5) {
+                        return "You struggle through the manual. It's slow. Some concepts don't make sense. But you keep going, one page at a time.";
+                    } else {
+                        return "You stare at the code. It looks like a foreign language. You dropped out for a reason. But you're too stubborn to quit. You copy every example by hand.";
+                    }
+                },
+                choices: [
+                    { text: "Keep going. Finish what you started.", next: "good_end_1" },
+                    { text: "Teach another inmate what you've learned.", next: "good_end_2", effect: { mental: 10 } },
+                    { text: "It's too hard. Give up.", next: "neutral_end", effect: { mental: -15 } }
+                ]
+            },
+            trade_path: {
+                text: "You trade the book for extra food and a better blanket. Survival is easier now. But the days blur together. You are safe, but empty.",
+                choices: [
+                    { text: "This is enough.", next: "neutral_end" }
+                ]
+            },
+            solitary_end: {
+                text: "Solitary confinement breaks something inside you. The silence screams. When they finally let you out, you're not the same person.",
+                choices: [
+                    { text: "End of the line...", next: "bad_end_1" }
+                ]
+            },
+            // ===== 结局 =====
+            good_end_1: {
+                text: (s) => `🎉 GOOD ENDING: The Self-Taught Coder\n\nAt ${s.age}, you left ${s.state.name} with a skill nobody could take away. The manual was outdated. The conditions were hostile. But you learned. After release, you found a job at a small tech company. They didn't ask about your record. They asked what you could build. You built a life.`,
+                isEnd: true
+            },
+            good_end_2: {
+                text: (s) => `🎉 GOOD ENDING: The Mentor\n\nYou didn't just learn—you taught. In the education room (that converted closet), you showed others what you figured out. Some of them will get out. Some won't. But they'll carry a piece of you with them. At ${s.age}, in ${s.state.name}, you found meaning where the system offered none.`,
+                isEnd: true
+            },
+            neutral_end: {
+                text: (s) => `😐 NEUTRAL ENDING: The Survivor\n\nYou served your time in ${s.state.name}. You didn't break. You didn't grow. You just… endured. At ${s.age}, you walked out with a bus ticket and a few dollars. The system didn't destroy you. But it didn't help you either. You're free. Now what?`,
+                isEnd: true
+            },
+            bad_end_1: {
+                text: (s) => `💔 BAD ENDING: Broken by the Box\n\nThe solitary unit in ${s.state.name} took everything. Your mind splintered. You spend the rest of your sentence in psychiatric custody. The system was designed to punish, not to heal. At ${s.age}, you are a number in a file.`,
+                isEnd: true
+            }
+        };
+
+        // ===== DOM =====
         const statsBar = document.getElementById('statsBar');
         const statAge = document.getElementById('statAge');
+        const statState = document.getElementById('statState');
+        const statEdu = document.getElementById('statEdu');
+        const statTablet = document.getElementById('statTablet');
         const statDays = document.getElementById('statDays');
         const statMental = document.getElementById('statMental');
         const storyText = document.getElementById('storyText');
         const choicesContainer = document.getElementById('choicesContainer');
 
-        // 初始化游戏
+        // ===== 初始化 =====
         function initGame() {
-            // 随机年龄 (16 - 60 岁)
             playerState.age = Math.floor(Math.random() * (60 - 16 + 1)) + 16;
+            playerState.state = states[Math.floor(Math.random() * states.length)];
+            playerState.edu = getEduBackground(playerState.age);
             playerState.days = 0;
-            playerState.mental = 100;
+            playerState.mental = 100 + playerState.edu.mentalMod;
+            if (playerState.mental > 100) playerState.mental = 100;
             playerState.currentNode = 'start';
 
-            // 根据年龄修改初始心理状态 (年龄越大，可能越容易崩溃)
-            if (playerState.age > 40) {
-                playerState.mental -= 10; 
-            }
-
-            statsBar.style.display = 'flex'; // 显示状态栏
+            statsBar.style.display = 'flex';
             updateStats();
-            loadNode(playerState.currentNode);
+            loadNode('start');
         }
 
-        // 更新状态栏
         function updateStats() {
             statAge.innerText = playerState.age;
+            statState.innerText = playerState.state.name;
+            statEdu.innerText = playerState.edu.label;
+            statTablet.innerText = playerState.state.tablet;
             statDays.innerText = playerState.days;
             statMental.innerText = playerState.mental;
-            
-            // 颜色提示
-            if (playerState.mental <= 30) {
-                statMental.className = 'text-danger';
-            } else {
-                statMental.className = 'text-success';
-            }
+            statMental.className = playerState.mental <= 30 ? 'text-danger' : (playerState.mental <= 60 ? 'text-warning' : 'text-success');
         }
 
-        // 加载节点
-        function loadNode(nodeKey) {
-            // 处理触发结局
-            if (nodeKey.includes('end')) {
-                statsBar.style.display = 'none'; // 结局隐藏状态栏
-            }
-
-            const node = gameData[nodeKey];
+        function loadNode(key) {
+            const node = gameData[key];
             if (!node) return;
 
-            // 如果是普通节点，每次选择推进天数
-            if (!node.isEnd && nodeKey !== 'start') {
+            if (!node.isEnd && key !== 'start') {
                 playerState.days++;
-                updateStats();
             }
 
-            // 渲染文本 (加一点打字机效果的错觉)
-            storyText.innerText = node.text;
+            // 动态文本
+            const text = typeof node.text === 'function' ? node.text(playerState) : node.text;
+            storyText.innerText = text;
 
-            // 检查是否精神崩溃 (mental <= 0 强制进入坏结局)
+            // 精神崩溃检查
             if (playerState.mental <= 0 && !node.isEnd) {
-                storyText.innerText = "Your mind completely snaps under the pressure of the system. You lose touch with reality...";
+                storyText.innerText = "Your mind collapses under the weight of the system. You can't go on.";
                 renderChoices([{ text: "End of the line...", next: "bad_end_1" }]);
                 return;
             }
 
-            // 渲染选项
+            updateStats();
             renderChoices(node.choices, node.isEnd);
         }
 
-        // 渲染选择按钮
         function renderChoices(choices, isEnd = false) {
-            choicesContainer.innerHTML = ''; // 清空旧按钮
-
+            choicesContainer.innerHTML = '';
             if (isEnd) {
-                // 结局界面显示重新开始按钮
-                const restartBtn = document.createElement('button');
-                restartBtn.className = 'restart-btn';
-                restartBtn.innerText = 'Play Again / 重新开始';
-                restartBtn.onclick = initGame;
-                choicesContainer.appendChild(restartBtn);
+                const btn = document.createElement('button');
+                btn.className = 'restart-btn';
+                btn.innerText = 'Play Again / 重新开始';
+                btn.onclick = initGame;
+                choicesContainer.appendChild(btn);
                 return;
             }
-
-            // 渲染普通选项
             choices.forEach(choice => {
                 const btn = document.createElement('button');
                 btn.className = 'choice-btn';
                 btn.innerText = choice.text;
-                
                 btn.onclick = () => {
-                    // 应用选项效果 (如扣除心理状态)
                     if (choice.effect && choice.effect.mental) {
                         playerState.mental += choice.effect.mental;
-                        // 限制范围
                         if (playerState.mental > 100) playerState.mental = 100;
                     }
-                    
-                    updateStats();
-                    
-                    // 延迟一点加载下一个节点，体验更好
                     btn.disabled = true;
-                    setTimeout(() => {
-                        loadNode(choice.next);
-                    }, 300);
+                    setTimeout(() => loadNode(choice.next), 250);
                 };
-
                 choicesContainer.appendChild(btn);
             });
         }
 
-        // 页面加载后初始化游戏
         window.onload = initGame;
 
-        // ================= 右侧边栏搜索 (保留你原本的搜索) =================
+        // ===== 搜索（保留） =====
         const searchInput = document.getElementById('searchInput');
-        const articleCards = document.querySelectorAll('.article-card'); // 在这个页面只搜索主卡片
-
+        const articleCards = document.querySelectorAll('.article-card');
         searchInput.addEventListener('input', (e) => {
-            const searchText = e.target.value.toLowerCase();
+            const t = e.target.value.toLowerCase();
             articleCards.forEach(card => {
-                const text = card.innerText.toLowerCase();
-                if (text.includes(searchText)) {
-                    card.style.display = 'block';
-                } else {
-                    card.style.display = 'none';
-                }
+                card.style.display = card.innerText.toLowerCase().includes(t) ? 'block' : 'none';
             });
         });
     </script>
