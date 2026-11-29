@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game - 我的小站</title>
+    <title>Game - Prison Survival</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* ================= 全局变量与基础设置 ================= */
@@ -15,6 +15,8 @@
             --accent-color: #e8a8a8;
             --border-radius: 12px;
             --transition: all 0.3s ease;
+            --danger: #d9534f;
+            --success: #5cb85c;
         }
 
         [data-theme="dark"] {
@@ -107,63 +109,77 @@
         .article-card {
             background: var(--card-bg); border-radius: var(--border-radius);
             padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            display: flex; flex-direction: column; gap: 20px;
         }
 
-        /* ================= 小游戏专属样式 ================= */
-        .game-container {
-            text-align: center;
-            padding: 20px;
+        /* ================= 游戏界面专属样式 ================= */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: var(--bg-color);
+            padding: 15px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            border: 1px dashed var(--accent-color);
+        }
+
+        .story-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            min-height: 120px;
+            padding: 15px;
+            background: rgba(232, 168, 168, 0.05);
+            border-radius: 8px;
+        }
+
+        .choices-container {
             display: flex;
             flex-direction: column;
-            align-items: center;
-            gap: 20px;
-        }
-        
-        .game-input-group {
-            display: flex;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 12px;
         }
 
-        .game-input {
-            padding: 10px 15px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            font-size: 1rem;
-            outline: none;
-            width: 150px;
-            text-align: center;
-            background: var(--bg-color);
+        .choice-btn {
+            padding: 15px 20px;
+            background-color: var(--bg-color);
             color: var(--text-main);
-            transition: var(--transition);
-        }
-        
-        .game-input:focus {
-            border-color: var(--accent-color);
-        }
-
-        .game-btn {
-            padding: 10px 20px;
-            background-color: var(--accent-color);
-            color: white;
-            border: none;
+            border: 1px solid #ddd;
             border-radius: 8px;
             font-size: 1rem;
             cursor: pointer;
             transition: var(--transition);
+            text-align: left;
         }
 
-        .game-btn:hover {
-            background-color: #d17a7a;
-            transform: translateY(-2px);
+        .choice-btn:hover {
+            background-color: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+            transform: translateX(5px);
         }
 
-        .game-message {
+        .choice-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .restart-btn {
+            align-self: center;
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
             font-size: 1.1rem;
-            font-weight: bold;
-            color: var(--accent-color);
-            min-height: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 10px;
         }
+        .restart-btn:hover { background-color: #d17a7a; }
+
+        .text-danger { color: var(--danger); }
+        .text-success { color: var(--success); }
 
         /* ================= 右侧边栏 ================= */
         .sidebar-right {
@@ -219,6 +235,7 @@
             .site-desc, .theme-toggle span { display: none; }
             .nav-menu { display: none; }
             .main-content { padding-top: 0; }
+            .stats-bar { flex-direction: column; gap: 10px; font-size: 1rem; text-align: center;}
         }
     </style>
 </head>
@@ -238,7 +255,6 @@
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
                 <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
                 <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
-                <!-- 注意这里加了 active 类名，表示当前在 Game 页面 -->
                 <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
 
@@ -248,27 +264,29 @@
             </div>
         </aside>
 
-        <!-- ================= 中间内容区 ================= -->
+        <!-- ================= 中间内容区 (游戏核心) ================= -->
         <main class="main-content">
             <div class="banner">
-                <h2>Mini Game Arcade</h2>
-                <p>Take a break and play a quick game!</p>
+                <h2>Prison Survival Simulator</h2>
+                <p>CMSC 224: Computing and Incarceration</p>
             </div>
 
-            <!-- 游戏卡片 -->
             <article class="article-card">
-                <h3 class="article-title" style="text-align: center;">Guess The Number 🎲</h3>
-                <div class="game-container">
-                    <p class="article-excerpt">I have picked a number between <strong>1 and 100</strong>. Can you guess what it is?</p>
-                    
-                    <div class="game-input-group">
-                        <input type="number" id="guessInput" class="game-input" placeholder="Enter number" min="1" max="100">
-                        <button class="game-btn" id="guessBtn">Guess</button>
-                    </div>
+                <!-- 状态栏 -->
+                <div class="stats-bar" id="statsBar" style="display: none;">
+                    <span>Age: <span id="statAge"></span></span>
+                    <span>Days Inside: <span id="statDays"></span></span>
+                    <span>Mental Health: <span id="statMental"></span>%</span>
+                </div>
 
-                    <div class="game-message" id="gameMessage">Good luck!</div>
-                    
-                    <button class="game-btn" id="resetBtn" style="background-color: var(--text-muted); margin-top: 15px;">Reset Game</button>
+                <!-- 剧情文本框 -->
+                <div class="story-text" id="storyText">
+                    <!-- 游戏文字内容会通过 JS 注入 -->
+                </div>
+
+                <!-- 选项按钮区域 -->
+                <div class="choices-container" id="choicesContainer">
+                    <!-- 选项按钮会通过 JS 注入 -->
                 </div>
             </article>
         </main>
@@ -324,76 +342,236 @@
             }
         });
 
-        // 2. 游戏逻辑 (猜数字)
-        let secretNumber = Math.floor(Math.random() * 100) + 1; // 1 到 100 的随机数
-        let attempts = 0;
+        // ================= 游戏核心逻辑 =================
+        
+        // 游戏数据节点
+        const gameData = {
+            start: {
+                text: "You hear the heavy iron doors slam shut behind you. The smell of bleach and sweat fills the air. You are in the intake room. What is your first move?",
+                choices: [
+                    { text: "Observe the guards and other inmates quietly.", next: "observe", effect: { mental: -5 } },
+                    { text: "Try to talk to the guy next to you.", next: "talk", effect: { mental: 5 } },
+                    { text: "Look tough and start a fight.", next: "fight", effect: { mental: -20 } }
+                ]
+            },
+            observe: {
+                text: "You keep your head down. You notice a group controlling the phone, and a lone older man reading a worn-out book. A guard calls your name.",
+                choices: [
+                    { text: "Follow the guard immediately.", next: "cell" },
+                    { text: "Ignore the guard to finish observing.", next: "punish", effect: { mental: -15 } }
+                ]
+            },
+            talk: {
+                text: "The man next to you, looking to be in his 50s, introduces himself as Marcus. He tells you he's been inside for 10 years. 'Rule number one: don't trust the guards,' he whispers.",
+                choices: [
+                    { text: "Ask him how to survive here.", next: "cell", effect: { mental: 10 } },
+                    { text: "Report him to the guard for rule-breaking.", next: "snitch", effect: { mental: -20 } }
+                ]
+            },
+            fight: {
+                text: "You throw a punch. Chaos erupts. Guards rush in, pinning you to the ground with batons. You are thrown into solitary confinement.",
+                choices: [
+                    { text: "Accept the punishment.", next: "solitary_end", effect: { mental: -30 } }
+                ]
+            },
+            punish: {
+                text: "A guard grabs your shoulder roughly. 'Are you deaf, inmate?' You are escorted to solitary confinement for disobeying orders.",
+                choices: [
+                    { text: "Reflect on your actions.", next: "solitary_end", effect: { mental: -20 } }
+                ]
+            },
+            snitch: {
+                text: "You point at Marcus. The guard smirks and takes him away. Later that night, the other inmates find out. You are attacked in your sleep.",
+                choices: [
+                    { text: "Survive the night...", next: "hospital_end", effect: { mental: -40 } }
+                ]
+            },
+            cell: {
+                text: "You are assigned to a cell with a gruff cellmate named 'Tiny'. He looks at you and says, 'You snore, I hit you.' Days pass, and you find a forbidden book on computing hidden in the library.",
+                choices: [
+                    { text: "Read the book to learn coding.", next: "coding_path", effect: { mental: 15 } },
+                    { text: "Trade the book for extra food.", next: "trade_path", effect: { mental: 5 } }
+                ]
+            },
+            coding_path: {
+                text: "You spend every night reading. You find an old tablet and start programming a simple game. The guards ignore you because you are quiet. You feel a sense of purpose.",
+                choices: [
+                    { text: "Stay focused and finish the project.", next: "good_end_1" },
+                    { text: "Teach a young inmate how to code.", next: "good_end_2", effect: { mental: 10 } }
+                ]
+            },
+            trade_path: {
+                text: "You trade the book to a gang leader for a week's worth of better meals. You survive easily, but you feel an emptiness inside. You are just surviving, not living.",
+                choices: [
+                    { text: "Keep surviving day by day.", next: "neutral_end" }
+                ]
+            },
+            solitary_end: {
+                text: "The isolation breaks you. The lack of human contact and sensory deprivation drive you to the brink of insanity. You are moved to the psychiatric ward.",
+                choices: [
+                    { text: "End of the line...", next: "bad_end_1" }
+                ]
+            },
+            hospital_end: {
+                text: "You wake up in the infirmary with a broken arm and stitches. The system failed to protect you. You realize it's a dog-eat-dog world in here.",
+                choices: [
+                    { text: "End of the line...", next: "bad_end_2" }
+                ]
+            },
+            // 结局节点
+            good_end_1: {
+                text: "🎉 GOOD ENDING: The Exporter\n\nAfter your release, you use the programming skills you taught yourself inside to land a job at a tech company. You build a platform to help former inmates find jobs. You broke the cycle.",
+                isEnd: true
+            },
+            good_end_2: {
+                text: "🎉 GOOD ENDING: The Mentor\n\nYou didn't just save yourself; you saved others. The younger inmates you taught went on to change their lives. Your legacy inside the prison was hope.",
+                isEnd: true
+            },
+            neutral_end: {
+                text: "😐 NEUTRAL ENDING: The Survivor\n\nYou served your time and walked out the gates. You didn't lose your mind, but you lost your spirit. The system didn't break you, but it didn't fix you either.",
+                isEnd: true
+            },
+            bad_end_1: {
+                text: "💔 BAD ENDING: Lost in the System\n\nSolitary confinement shattered your mind. You spend the rest of your sentence in a psychiatric cell, forgotten by the outside world. The system won.",
+                isEnd: true
+            },
+            bad_end_2: {
+                text: "💔 BAD ENDING: The Victim\n\nYou survived the beating, but you couldn't survive the system. The trauma haunts you forever. When you are released, you struggle to reintegrate into society.",
+                isEnd: true
+            }
+        };
 
-        const guessInput = document.getElementById('guessInput');
-        const guessBtn = document.getElementById('guessBtn');
-        const resetBtn = document.getElementById('resetBtn');
-        const gameMessage = document.getElementById('gameMessage');
+        // 全局状态
+        let playerState = {
+            age: 0,
+            days: 0,
+            mental: 100,
+            currentNode: 'start'
+        };
 
-        function checkGuess() {
-            const userGuess = parseInt(guessInput.value);
+        // 获取 DOM 元素
+        const statsBar = document.getElementById('statsBar');
+        const statAge = document.getElementById('statAge');
+        const statDays = document.getElementById('statDays');
+        const statMental = document.getElementById('statMental');
+        const storyText = document.getElementById('storyText');
+        const choicesContainer = document.getElementById('choicesContainer');
 
-            // 验证输入
-            if (isNaN(userGuess) || userGuess < 1 || userGuess > 100) {
-                gameMessage.innerText = "Please enter a valid number between 1 and 100!";
-                gameMessage.style.color = "red";
+        // 初始化游戏
+        function initGame() {
+            // 随机年龄 (16 - 60 岁)
+            playerState.age = Math.floor(Math.random() * (60 - 16 + 1)) + 16;
+            playerState.days = 0;
+            playerState.mental = 100;
+            playerState.currentNode = 'start';
+
+            // 根据年龄修改初始心理状态 (年龄越大，可能越容易崩溃)
+            if (playerState.age > 40) {
+                playerState.mental -= 10; 
+            }
+
+            statsBar.style.display = 'flex'; // 显示状态栏
+            updateStats();
+            loadNode(playerState.currentNode);
+        }
+
+        // 更新状态栏
+        function updateStats() {
+            statAge.innerText = playerState.age;
+            statDays.innerText = playerState.days;
+            statMental.innerText = playerState.mental;
+            
+            // 颜色提示
+            if (playerState.mental <= 30) {
+                statMental.className = 'text-danger';
+            } else {
+                statMental.className = 'text-success';
+            }
+        }
+
+        // 加载节点
+        function loadNode(nodeKey) {
+            // 处理触发结局
+            if (nodeKey.includes('end')) {
+                statsBar.style.display = 'none'; // 结局隐藏状态栏
+            }
+
+            const node = gameData[nodeKey];
+            if (!node) return;
+
+            // 如果是普通节点，每次选择推进天数
+            if (!node.isEnd && nodeKey !== 'start') {
+                playerState.days++;
+                updateStats();
+            }
+
+            // 渲染文本 (加一点打字机效果的错觉)
+            storyText.innerText = node.text;
+
+            // 检查是否精神崩溃 (mental <= 0 强制进入坏结局)
+            if (playerState.mental <= 0 && !node.isEnd) {
+                storyText.innerText = "Your mind completely snaps under the pressure of the system. You lose touch with reality...";
+                renderChoices([{ text: "End of the line...", next: "bad_end_1" }]);
                 return;
             }
 
-            attempts++;
-
-            if (userGuess === secretNumber) {
-                gameMessage.innerText = `🎉 Correct! You got it in ${attempts} attempts!`;
-                gameMessage.style.color = "#4CAF50"; // 绿色
-                guessBtn.disabled = true;
-                guessInput.disabled = true;
-            } else if (userGuess < secretNumber) {
-                gameMessage.innerText = "Too low! Try again. 📉";
-                gameMessage.style.color = "var(--text-main)";
-            } else {
-                gameMessage.innerText = "Too high! Try again. 📈";
-                gameMessage.style.color = "var(--text-main)";
-            }
-
-            guessInput.value = ''; // 清空输入框
-            guessInput.focus(); // 重新聚焦
+            // 渲染选项
+            renderChoices(node.choices, node.isEnd);
         }
 
-        // 绑定点击事件
-        guessBtn.addEventListener('click', checkGuess);
+        // 渲染选择按钮
+        function renderChoices(choices, isEnd = false) {
+            choicesContainer.innerHTML = ''; // 清空旧按钮
 
-        // 绑定回车键事件
-        guessInput.addEventListener('keypress', function (e) {
-            if (e.key === 'Enter') {
-                checkGuess();
+            if (isEnd) {
+                // 结局界面显示重新开始按钮
+                const restartBtn = document.createElement('button');
+                restartBtn.className = 'restart-btn';
+                restartBtn.innerText = 'Play Again / 重新开始';
+                restartBtn.onclick = initGame;
+                choicesContainer.appendChild(restartBtn);
+                return;
             }
-        });
 
-        // 重置游戏
-        resetBtn.addEventListener('click', () => {
-            secretNumber = Math.floor(Math.random() * 100) + 1;
-            attempts = 0;
-            guessInput.value = '';
-            guessInput.disabled = false;
-            guessBtn.disabled = false;
-            gameMessage.innerText = "Game reset! Try to guess the new number.";
-            gameMessage.style.color = "var(--accent-color)";
-            guessInput.focus();
-        });
+            // 渲染普通选项
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                
+                btn.onclick = () => {
+                    // 应用选项效果 (如扣除心理状态)
+                    if (choice.effect && choice.effect.mental) {
+                        playerState.mental += choice.effect.mental;
+                        // 限制范围
+                        if (playerState.mental > 100) playerState.mental = 100;
+                    }
+                    
+                    updateStats();
+                    
+                    // 延迟一点加载下一个节点，体验更好
+                    btn.disabled = true;
+                    setTimeout(() => {
+                        loadNode(choice.next);
+                    }, 300);
+                };
 
-        // 3. 实时搜索过滤 (保留你原本的搜索功能)
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        // 页面加载后初始化游戏
+        window.onload = initGame;
+
+        // ================= 右侧边栏搜索 (保留你原本的搜索) =================
         const searchInput = document.getElementById('searchInput');
-        const articleCards = document.querySelectorAll('.article-card');
+        const articleCards = document.querySelectorAll('.article-card'); // 在这个页面只搜索主卡片
 
         searchInput.addEventListener('input', (e) => {
             const searchText = e.target.value.toLowerCase();
             articleCards.forEach(card => {
-                const title = card.querySelector('.article-title').innerText.toLowerCase();
-                const excerpt = card.querySelector('.article-excerpt').innerText.toLowerCase();
-                if (title.includes(searchText) || excerpt.includes(searchText)) {
+                const text = card.innerText.toLowerCase();
+                if (text.includes(searchText)) {
                     card.style.display = 'block';
                 } else {
                     card.style.display = 'none';
