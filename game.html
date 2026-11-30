@@ -37,6 +37,7 @@
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
         .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
+        
         .sidebar-left {
             width: 200px; flex-shrink: 0; display: flex; flex-direction: column;
             align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh;
@@ -137,6 +138,11 @@
         .widget { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
         .widget-title { font-size: 1rem; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
         .widget-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background-color: var(--accent-color); border-radius: 2px; }
+        .widget ul li { margin-bottom: 12px; }
+        .widget ul a { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); display: flex; justify-content: space-between; }
+        .widget ul a:hover { color: var(--accent-color); padding-left: 5px; }
+        .tag { padding: 4px 10px; background: var(--bg-color); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer; }
+        .tag:hover { background: var(--accent-color); color: white; }
         @media (max-width: 1024px) { .sidebar-right { display: none; } }
         @media (max-width: 768px) {
             .layout { flex-direction: column; padding: 10px; gap: 10px; }
@@ -156,7 +162,7 @@
                 <img src="https://img.nga.cn/attach/0/23042516524083794.jpg" alt="Usagi" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Usagi'">
             </div>
             <div class="site-name">Christine</div>
-            <div class="site-desc">bard '31</div>
+            <div class="site-desc">Bard College '26</div>
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
@@ -208,12 +214,6 @@
 
         <aside class="sidebar-right">
             <div class="widget">
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="Search keywords...">
-                    <i class="fa-solid fa-magnifying-glass" style="color: #888;"></i>
-                </div>
-            </div>
-            <div class="widget">
                 <div class="widget-title">Digital Literacy</div>
                 <ul>
                     <li><a href="#">OS1: Key Concepts Review</a></li>
@@ -223,10 +223,10 @@
             </div>
             <div class="widget">
                 <div class="widget-title">Categories</div>
-                <div class="tags-container">
-                    <span class="tag">C++ <small>19</small></span>
-                    <span class="tag">AI <small>16</small></span>
-                    <span class="tag">Blog <small>12</small></span>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                    <span class="tag">C++</span>
+                    <span class="tag">AI</span>
+                    <span class="tag">Blog</span>
                 </div>
             </div>
         </aside>
@@ -302,11 +302,9 @@
                 tip = 'TIPS: Asian Americans are a tiny fraction of the prison population (~2%), but the "model minority" myth hides real judicial challenges.';
             }
 
-            // 初始年龄 16-24岁（青少年入狱）
             const startAge = Math.floor(Math.random() * (24 - 16 + 1)) + 16;
             const state = states[Math.floor(Math.random() * states.length)];
 
-            // 随机刑期
             const sentences = [
                 { label: '2 Years', years: 2, canLearn: false },
                 { label: '5 Years', years: 5, canLearn: true },
@@ -437,11 +435,9 @@
                 choices: (s) => {
                     let options = [];
                     if (s.canLearn) {
-                        // 只有在有CS1项目的州才显示这个选项
                         if (s.state.hasCS1) {
                             options.push({ text: "Apply for the structured CS1 program.", next: "structured_path", effect: { mental: 5 } });
                         }
-                        // 只有有平板的州才显示网课选项
                         if (s.state.tabletMod >= 0) {
                             options.push({ text: "Try to take online courses on a tablet.", next: "online_path", effect: { mental: 0 } });
                         }
@@ -577,4 +573,103 @@
                 isEnd: true
             },
             ending_prison_tutor: {
-                text: (s) => `🏛
+                text: (s) => `🏛️ ENDING: THE PRISON TUTOR (Age ${s.age})\n\nYou become a tutor in the prison education program. You teach other inmates what you learned. Your life is confined, but your mind is free. You've found meaning inside these walls.\n\nSome of your students will get out. Some won't. But they'll carry a piece of you with them.`,
+                isEnd: true
+            },
+            ending_life_inside: {
+                text: (s) => `🔒 ENDING: LOST IN THE SYSTEM (Age ${s.age})\n\nYou never leave. You keep learning, keep coding, keep hoping. But the walls are always there. You spend the rest of your life in the system, a forgotten genius with no way out.\n\nYour story is a statistic. No one will remember your name.`,
+                isEnd: true
+            },
+            ending_broken: {
+                text: (s) => `💔 ENDING: CRUSHED BY THE SYSTEM (Age ${s.age})\n\nYou give up. Education programs are full, tablets are expensive, jobs reject you. Every day you sit in the yard, staring at the razor wire.\n\nOn the day you leave, you stand at the prison gate, not knowing where to go. You have $${s.money}, a release certificate, and a criminal record no one wants to see.\n\nThe system didn't kill you. It just let you live, without possibility.`,
+                isEnd: true
+            },
+            neutral_end: {
+                text: (s) => `😐 ENDING: SURVIVOR (Age ${s.age})\n\nYou spend ${s.days} days in a ${s.state.name} prison. You didn't die, but you didn't get better. You just endured.\n\nAt release, you're given a bus pass from a non-profit. You're free. But you don't know where to go.\n\nThe system didn't destroy you. But it didn't give you anything either.`,
+                isEnd: true
+            }
+        };
+
+        // ===== Load Node =====
+        function loadNode(key) {
+            const node = gameData[key];
+            if (!node) return;
+
+            if (key === 'childhood' || key === 'arrest') {
+                showTips(currentTips);
+            } else if (key === 'edu_attempt') {
+                showTips('TIPS: About 40% of prisoners lack a high school diploma. Structured programs like CS1 dramatically improve outcomes, but are rare and depend heavily on state funding and policy.');
+            } else if (key === 'structured_path') {
+                showTips('TIPS: Programs like the CS1 course at San Quentin (California) are evidence-based and well-structured. But they depend on funding, staff, and political will. Most states don\'t have them.');
+            } else if (key === 'self_study_path') {
+                showTips('TIPS: Self-study is the hardest path. Prison libraries are often outdated and underfunded. Many inmates report having no access to modern educational materials.');
+            } else {
+                showTips(null);
+            }
+
+            // 处理年龄增长与天数计算
+            if (node.effect) {
+                if (node.effect.age) playerState.age += node.effect.age;
+                if (node.effect.mental) playerState.mental += node.effect.mental;
+                if (node.effect.money) playerState.money += node.effect.money;
+                if (node.effect.days) playerState.days += node.effect.days;
+            }
+            
+            // 确保心理健康值在合理范围内
+            if (playerState.mental > 100) playerState.mental = 100;
+            if (playerState.money < 0) playerState.money = 0;
+
+            storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
+
+            if (playerState.mental <= 0 && !node.isEnd) {
+                storyText.innerText = "Your mental health hits zero. You completely break down in prison and are transferred to the psychiatric ward. The system didn't kill you, but it took the last thing you had.";
+                renderChoices([{ text: "End.", next: "ending_broken" }]);
+                return;
+            }
+
+            updateStats();
+            const choices = typeof node.choices === 'function' ? node.choices(playerState) : node.choices;
+            renderChoices(choices, node.isEnd);
+        }
+
+        // ===== Render Choices =====
+        function renderChoices(choices, isEnd = false) {
+            choicesContainer.innerHTML = '';
+            if (isEnd) {
+                const btn = document.createElement('button');
+                btn.className = 'restart-btn';
+                btn.innerText = 'Play Again';
+                btn.onclick = () => {
+                    startScreen.style.display = 'block';
+                    gameScreen.style.display = 'none';
+                    tipsBox.style.display = 'none';
+                    playerState = {};
+                };
+                choicesContainer.appendChild(btn);
+                return;
+            }
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                btn.onclick = () => {
+                    // 应用 effect
+                    if (choice.effect) {
+                        if (choice.effect.age) playerState.age += choice.effect.age;
+                        if (choice.effect.mental) playerState.mental += choice.effect.mental;
+                        if (choice.effect.money) playerState.money += choice.effect.money;
+                        if (choice.effect.days) playerState.days += choice.effect.days;
+                    }
+                    if (playerState.mental > 100) playerState.mental = 100;
+                    if (playerState.money < 0) playerState.money = 0;
+                    
+                    updateStats();
+                    btn.disabled = true;
+                    setTimeout(() => loadNode(choice.next), 250);
+                };
+                choicesContainer.appendChild(btn);
+            });
+        }
+    </script>
+</body>
+</html>
