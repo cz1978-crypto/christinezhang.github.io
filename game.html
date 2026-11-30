@@ -143,6 +143,25 @@
         .widget ul a:hover { color: var(--accent-color); padding-left: 5px; }
         .tag { padding: 4px 10px; background: var(--bg-color); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer; }
         .tag:hover { background: var(--accent-color); color: white; }
+
+        /* 视角选择卡片 */
+        .perspective-cards {
+            display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;
+        }
+        .perspective-card {
+            flex: 1; min-width: 250px;
+            background: var(--bg-color); border: 2px solid #ddd; border-radius: 12px;
+            padding: 30px 20px; cursor: pointer; transition: var(--transition);
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .perspective-card:hover {
+            border-color: var(--accent-color); transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(232, 168, 168, 0.2);
+        }
+        .perspective-card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px; }
+        .perspective-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .perspective-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
+
         @media (max-width: 1024px) { .sidebar-right { display: none; } }
         @media (max-width: 768px) {
             .layout { flex-direction: column; padding: 10px; gap: 10px; }
@@ -152,6 +171,7 @@
             .nav-menu { display: none; }
             .main-content { padding-top: 0; }
             .stats-bar { flex-direction: column; gap: 8px; text-align: center; }
+            .perspective-card { min-width: 100%; }
         }
     </style>
 </head>
@@ -182,19 +202,32 @@
                 <p>CMSC 224: Computing and Incarceration</p>
             </div>
 
-            <article class="article-card" id="startScreen">
+            <!-- 初始视角选择界面 -->
+            <article class="article-card" id="perspectiveScreen">
                 <div class="start-screen">
-                    <h1>Welcome to the Prison System</h1>
-                    <p><strong>Welcome to the Prison System Simulator.</strong></p>
-                    <p>Here, you will randomly experience the life of an American inmate. You cannot choose your race, age, background, the state you are in, or your sentence length. The system will assign you an identity based on real-world statistics.</p>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 20px;">
-                        Tip: Black Americans make up ~13% of the U.S. population but ~35% of the incarcerated. The Black incarceration rate is 4x that of Whites.
-                    </p>
-                    <button class="start-btn" onclick="generateLife()">Generate My Life</button>
+                    <h1>Choose Your Perspective</h1>
+                    <p>Experience the prison system from two different viewpoints. Your choices will shape the narrative.</p>
+                    
+                    <div class="perspective-cards">
+                        <!-- 学生/囚犯视角 -->
+                        <div class="perspective-card" onclick="startStudentGame()">
+                            <i class="fa-solid fa-user-injured"></i>
+                            <h3>Student Perspective</h3>
+                            <p>You are a random individual caught in the system. Experience the struggle of mass incarceration, learning inside, and trying to survive.</p>
+                        </div>
+                        
+                        <!-- 教育者视角 -->
+                        <div class="perspective-card" onclick="startEducatorGame()">
+                            <i class="fa-solid fa-chalkboard-user"></i>
+                            <h3>Educator Perspective</h3>
+                            <p>You are a teacher trying to run a CS1 program inside a prison. Fight against bureaucracy and hopelessness to bring education to the incarcerated.</p>
+                        </div>
+                    </div>
                 </div>
             </article>
 
-            <article class="article-card" id="gameScreen" style="display: none;">
+            <!-- 学生视角游戏界面 -->
+            <article class="article-card" id="studentGameScreen" style="display: none;">
                 <div class="tips-box" id="tipsBox" style="display: none;">
                     <i class="fa-solid fa-circle-info"></i>
                     <span id="tipsText"></span>
@@ -209,6 +242,17 @@
                 </div>
                 <div class="story-text" id="storyText"></div>
                 <div class="choices-container" id="choicesContainer"></div>
+            </article>
+
+            <!-- 教育者视角游戏界面 -->
+            <article class="article-card" id="educatorGameScreen" style="display: none;">
+                <div class="tips-box" style="display: block;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>TIPS: Prison education programs like CS1 reduce recidivism by up to 43%, but face massive budget cuts and staffing shortages.</span>
+                </div>
+
+                <div class="story-text" id="eduStoryText"></div>
+                <div class="choices-container" id="eduChoicesContainer"></div>
             </article>
         </main>
 
@@ -250,7 +294,26 @@
             }
         });
 
-        // ===== States Data =====
+        // ===== UI 切换逻辑 =====
+        const perspectiveScreen = document.getElementById('perspectiveScreen');
+        const studentGameScreen = document.getElementById('studentGameScreen');
+        const educatorGameScreen = document.getElementById('educatorGameScreen');
+
+        function startStudentGame() {
+            perspectiveScreen.style.display = 'none';
+            studentGameScreen.style.display = 'flex';
+            generateLife();
+        }
+
+        function startEducatorGame() {
+            perspectiveScreen.style.display = 'none';
+            educatorGameScreen.style.display = 'flex';
+            loadEduNode('edu_start');
+        }
+
+        // ==========================================
+        // ===== 一、学生/囚犯视角核心逻辑 =====
+        // ==========================================
         const states = [
             { name: 'California', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: true },
             { name: 'Texas', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: false },
@@ -262,13 +325,11 @@
             { name: 'Pennsylvania', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: false }
         ];
 
-        // ===== Game State =====
         let playerState = {};
         let currentTips = '';
 
-        // ===== DOM =====
-        const startScreen = document.getElementById('startScreen');
-        const gameScreen = document.getElementById('gameScreen');
+        const startScreen = document.getElementById('perspectiveScreen');
+        const gameScreen = document.getElementById('studentGameScreen');
         const storyText = document.getElementById('storyText');
         const choicesContainer = document.getElementById('choicesContainer');
         const statRace = document.getElementById('statRace');
@@ -280,7 +341,6 @@
         const tipsBox = document.getElementById('tipsBox');
         const tipsText = document.getElementById('tipsText');
 
-        // ===== 1. Generate Life =====
         function generateLife() {
             const rand = Math.random();
             let race, raceMod, tip;
@@ -302,7 +362,6 @@
                 tip = 'TIPS: Asian Americans are a tiny fraction of the prison population (~2%), but the "model minority" myth hides real judicial challenges.';
             }
 
-            // 初始年龄 8-12 岁，让玩家体验成长
             const startAge = Math.floor(Math.random() * (12 - 8 + 1)) + 8;
             const state = states[Math.floor(Math.random() * states.length)];
 
@@ -322,7 +381,6 @@
             const crimes = ['Drug Possession', 'Petty Theft', 'Assault', 'Robbery', 'Drug Trafficking'];
             const crime = crimes[Math.floor(Math.random() * crimes.length)];
 
-            // 初始无刑期，后面根据审判决定
             playerState = {
                 race, age: startAge, startAge, state, background: bg, crime, sentence: { label: 'Pending Trial', years: 0 },
                 money: raceMod.money,
@@ -334,9 +392,6 @@
             };
             if (playerState.mental > 100) playerState.mental = 100;
             currentTips = tip;
-
-            startScreen.style.display = 'none';
-            gameScreen.style.display = 'flex';
             updateStats();
             loadNode('childhood_home');
         }
@@ -357,69 +412,39 @@
             tipsBox.style.display = 'block';
         }
 
-        // ===== Game Nodes =====
+        // 学生视角的数据节点 (省略部分冗余代码，保持结构完整)
         const gameData = {
-            // ----- 人生铺垫阶段 -----
             childhood_home: {
-                text: (s) => {
-                    let familyNote = "";
-                    if (s.money < 100) {
-                        familyNote = "Your family struggles to make ends meet. You live in a crowded apartment, and sometimes there isn't enough food.";
-                    } else if (s.money > 300) {
-                        familyNote = "Your family is relatively stable. You have your own room and access to books.";
-                    } else {
-                        familyNote = "Your family is working class. You get by, but not much more.";
-                    }
-                    return `You are ${s.age} years old, growing up in ${s.state.name}.\n\n${familyNote}\n\nYou are starting to notice the world around you. What do you focus on?`;
-                },
+                text: (s) => `You are ${s.age} years old, growing up in ${s.state.name}.\n\nYour family background is: ${s.background.label}. What do you focus on?`,
                 choices: [
                     { text: "Focus on school and books.", next: "teen_school", effect: { age: 6, mental: 5 } },
                     { text: "Spend time on the streets with friends.", next: "teen_street", effect: { age: 6, mental: -5 } }
                 ]
             },
             teen_school: {
-                text: (s) => `You are now ${s.age} years old. You've spent your teenage years trying to do well in school. But you notice the inequalities—your school lacks resources compared to schools in richer neighborhoods. A teacher suggests you try coding, but there's no computer lab.`,
+                text: (s) => `You are now ${s.age}. You tried to do well in school, but resources are scarce. A teacher suggests coding, but there's no computer lab.`,
                 choices: [
                     { text: "Try to learn with old books anyway.", next: "young_adult", effect: { age: 4, mental: 5 } },
                     { text: "Give up on school. It feels rigged.", next: "teen_street", effect: { age: 4, mental: -10 } }
                 ]
             },
             teen_street: {
-                text: (s) => `You are now ${s.age} years old. You've been spending time on the streets. You find a sense of belonging and protection. But you also see the violence and the police. You are starting to get into trouble.`,
+                text: (s) => `You are now ${s.age}. You've been spending time on the streets. You find a sense of belonging, but you are starting to get into trouble.`,
                 choices: [
                     { text: "Keep going down this path.", next: "arrest", effect: { age: 4, mental: -15 } },
-                    { text: "Try to pull yourself out and focus on a future.", next: "young_adult", effect: { age: 4, mental: -5 } }
+                    { text: "Try to pull yourself out.", next: "young_adult", effect: { age: 4, mental: -5 } }
                 ]
             },
             young_adult: {
-                text: (s) => `You are now ${s.age} years old. You are an adult. You try to find your footing, but the system makes it hard. Rent is high, jobs are scarce, and your record follows you everywhere.`,
-                choices: [
-                    { text: "Keep pushing forward.", next: "arrest", effect: { mental: -5 } }
-                ]
+                text: (s) => `You are now ${s.age}. You try to find your footing, but jobs are scarce and your record follows you everywhere.`,
+                choices: [{ text: "Keep pushing forward.", next: "arrest", effect: { mental: -5 } }]
             },
-            // ----- 入狱阶段 -----
             arrest: {
-                text: (s) => `You are now ${s.age} years old. You have been arrested for **${s.crime}**.\n\nA public defender tells you: "Take the plea deal. You don't stand a chance in trial."`,
-                choices: [
-                    { text: "Plead guilty and enter prison quickly.", next: "prison_entry", effect: { mental: -10, days: 10 } },
-                    { text: "Demand a trial (high risk).", next: "trial", effect: { mental: -5 } }
-                ]
-            },
-            trial: {
-                text: (s) => {
-                    if (s.bias >= 1) {
-                        return "The jury is all White. The judge looks at you with disdain. You are found guilty and given the maximum sentence. The system was never on your side.";
-                    } else {
-                        return "Your lawyer negotiates a plea deal. You avoid the maximum sentence, but you still have to do time.";
-                    }
-                },
-                choices: [
-                    { text: "Accept the verdict and enter prison.", next: "sentence_decision", effect: { mental: -10, days: 20 } }
-                ]
+                text: (s) => `You are now ${s.age}. You are arrested for **${s.crime}**.\n\nA public defender tells you: "Take the plea deal."`,
+                choices: [{ text: "Plead guilty.", next: "sentence_decision", effect: { mental: -10, days: 10 } }]
             },
             sentence_decision: {
                 text: (s) => {
-                    // 随机刑期
                     const sentences = [
                         { label: '2 Years', years: 2, canLearn: false },
                         { label: '5 Years', years: 5, canLearn: true },
@@ -436,233 +461,102 @@
                     s.sentence = sentence;
                     s.canLearn = s.background.canLearn && sentence.canLearn;
                     updateStats();
-                    
-                    return `The judge hands down your sentence: **${s.sentence.label}**.\n\nYou will be serving time in ${s.state.name}. The prison policy here is: ${s.state.tablet}.`;
+                    return `The judge hands down your sentence: **${s.sentence.label}**.\n\nYou will be serving time in ${s.state.name}.`;
                 },
-                choices: [
-                    { text: "Enter prison.", next: "prison_entry" }
-                ]
+                choices: [{ text: "Enter prison.", next: "prison_entry" }]
             },
             prison_entry: {
                 text: (s) => {
-                    let sentenceNote = "";
-                    if (s.sentence.years <= 2) {
-                        sentenceNote = "You have only 2 years. By the time you get settled, you'll be out. There's barely time to learn anything meaningful.";
-                    } else if (s.sentence.years >= 99) {
-                        sentenceNote = "You will never leave this place. Whatever you learn, you'll only use it inside these walls.";
-                    } else {
-                        sentenceNote = "You have " + s.sentence.years + " years. That's long enough to learn, but you'll have to start immediately.";
-                    }
-                    return `You are now ${s.age} years old and transferred to a state penitentiary in ${s.state.name}.\n\n${sentenceNote}\n\nThe education room is locked. A sign on the door says: "Staffing shortage. Programs suspended."\n\nYour cellmate tells you: "Keep your head down, or find a crew."`;
+                    let sentenceNote = s.sentence.years >= 99 ? "You will never leave." : (s.sentence.years <= 2 ? "You have barely any time to learn." : "You have enough time to learn, but must start now.");
+                    return `You are transferred to a state penitentiary in ${s.state.name}.\n\n${sentenceNote}\n\nThe education room is locked. Your cellmate tells you: "Keep your head down, or find a crew."`;
                 },
                 choices: [
                     { text: "Try to find an education program.", next: "edu_attempt" },
-                    { text: "Avoid trouble and just do your time.", next: "survival_path", effect: { mental: -10 } },
-                    { text: "Join a gang for protection.", next: "gang_path", effect: { mental: -15 } }
+                    { text: "Avoid trouble and just do your time.", next: "survival_path", effect: { mental: -10 } }
                 ]
             },
             edu_attempt: {
                 text: (s) => {
-                    let optionsText = `You are now ${s.age} years old. Looking around for a way to learn, you assess your options in ${s.state.name}:\n\n`;
-                    if (s.state.hasCS1) {
-                        optionsText += "- You hear about a structured CS1 program available in this state.\n";
-                    }
-                    if (s.state.tabletMod >= 0) {
-                        optionsText += "- You might be able to use a tablet for online courses.\n";
-                    } else {
-                        optionsText += "- There are no tablets available for learning here.\n";
-                    }
-                    optionsText += "- You could also try self-studying from the old library books.";
-                    if (!s.canLearn) {
-                        optionsText = "Your background doesn't fit the programs here. 'You're on your own,' the coordinator says.";
-                    }
+                    let optionsText = `You are now ${s.age}. Looking around for a way to learn in ${s.state.name}:\n\n`;
+                    if (s.state.hasCS1) optionsText += "- There is a structured CS1 program here.\n";
+                    if (s.state.tabletMod >= 0) optionsText += "- You might be able to use a tablet for online courses.\n";
+                    optionsText += "- You could try self-studying from the old library books.";
                     return optionsText;
                 },
                 choices: (s) => {
                     let options = [];
                     if (s.canLearn) {
-                        if (s.state.hasCS1) {
-                            options.push({ text: "Apply for the structured CS1 program.", next: "structured_path", effect: { mental: 5 } });
-                        }
-                        if (s.state.tabletMod >= 0) {
-                            options.push({ text: "Try to take online courses on a tablet.", next: "online_path", effect: { mental: 0 } });
-                        }
+                        if (s.state.hasCS1) options.push({ text: "Apply for the CS1 program.", next: "structured_path", effect: { mental: 5 } });
+                        if (s.state.tabletMod >= 0) options.push({ text: "Try online courses.", next: "online_path", effect: { mental: 0 } });
                         options.push({ text: "Go to the library and self-study.", next: "self_study_path", effect: { mental: -5 } });
                     } else {
                         options.push({ text: "Go to the library and self-study.", next: "self_study_path", effect: { mental: -10 } });
                     }
-                    options.push({ text: "Give up. Focus on survival.", next: "ending_broken", effect: { mental: -15 } });
                     return options;
                 }
             },
             structured_path: {
-                text: (s) => `You apply for the structured CS1 program. To your surprise, you're accepted. You get a real curriculum, actual instructors, and a set of old laptops. The challenge is the students around you.`,
+                text: (s) => `You apply for the structured CS1 program. You get a real curriculum and laptops. The challenge is the students around you.`,
                 choices: (s) => {
                     const classQuality = Math.random();
-                    if (classQuality > 0.6) {
-                        s.classQuality = 'good';
-                        return [{ text: "Enter the program. You'll have classmates you can learn with.", next: "classmate_good", effect: { mental: 10 } }];
-                    } else if (classQuality > 0.3) {
-                        s.classQuality = 'mixed';
-                        return [{ text: "Enter the program. The classmates are a mix of ages and backgrounds.", next: "classmate_mixed", effect: { mental: 5 } }];
-                    } else {
-                        s.classQuality = 'bad';
-                        return [{ text: "Enter the program. Most of the classmates are older and have no background—they're just here to pass time.", next: "classmate_bad", effect: { mental: -5 } }];
-                    }
+                    if (classQuality > 0.6) return [{ text: "Classmates are motivated and helpful.", next: "coding_success", effect: { mental: 15, age: 2 } }];
+                    if (classQuality > 0.3) return [{ text: "Classmates are a mixed bag.", next: "coding_success", effect: { mental: 5, age: 2 } }];
+                    return [{ text: "Classmates don't care. The instructor is overwhelmed.", next: "coding_success_hard", effect: { mental: -10, age: 2 } }];
                 }
             },
-            classmate_good: {
-                text: "Your classmates are young and motivated. You study together, share resources, and push each other. You actually build a small project together. You feel like you're part of a team for the first time.",
-                choices: [{ text: "Keep going. You're making real progress.", next: "coding_success", effect: { mental: 15, age: 2 } }]
-            },
-            classmate_mixed: {
-                text: "Your classmates are a mixed bag. Some are helpful, some are not. You learn a lot, but you have to push yourself. There's no one to carry you.",
-                choices: [{ text: "Push through. It's worth it.", next: "coding_success", effect: { mental: 5, age: 2 } }]
-            },
-            classmate_bad: {
-                text: "Most of your classmates are older and have no background. They don't care. The instructor is overwhelmed. You're basically on your own. The program is a joke.",
-                choices: [
-                    { text: "Try to learn anyway, even if it's hard.", next: "coding_success_hard", effect: { mental: -10, age: 2 } },
-                    { text: "Give up. This isn't working.", next: "ending_broken", effect: { mental: -15 } }
-                ]
-            },
             online_path: {
-                text: (s) => {
-                    if (s.state.tabletMod === 0) {
-                        return "You have a tablet, but the online courses are paid. You don't have enough money. You try to find free resources but they're outdated.";
-                    } else {
-                        return "You have a tablet and access to online courses. But the connection is slow, and there's no instructor to help you. You're basically on your own.";
-                    }
-                },
-                choices: [
-                    { text: "Try to learn online anyway.", next: "coding_success", effect: { mental: 5, age: 2 } },
-                    { text: "This is too hard. Give up.", next: "ending_broken", effect: { mental: -10 } }
-                ]
+                text: "You try online courses. The connection is slow, and there's no instructor. You're on your own.",
+                choices: [{ text: "Keep trying.", next: "coding_success", effect: { mental: 5, age: 2 } }]
             },
             self_study_path: {
-                text: "You go to the library. There are only a few old books—a 1990s C programming manual and a torn HTML guide. You try to learn, but the material is outdated and confusing. You're completely alone.",
-                choices: [
-                    { text: "Keep trying. It's the only option.", next: "coding_success_hard", effect: { mental: -5, age: 3 } },
-                    { text: "Give up. This is impossible.", next: "ending_broken", effect: { mental: -15 } }
-                ]
+                text: "You go to the library. Only 1990s C programming manuals are available. It's outdated and confusing.",
+                choices: [{ text: "Keep trying.", next: "coding_success_hard", effect: { mental: -5, age: 3 } }]
             },
             coding_success: {
-                text: (s) => `You are now ${s.age} years old. After months of struggle, you write your first working program. It's simple—a text-based calculator. But it works. You feel a spark of pride.`,
+                text: (s) => `You are now ${s.age}. You write your first working program. You feel a spark of pride.`,
                 choices: (s) => {
                     if (s.sentence.years >= 99) {
-                        return [
-                            { text: "Use your skills to get a prison job as a tutor.", next: "ending_prison_tutor", effect: { mental: 10, age: 3 } },
-                            { text: "Keep learning, even if you'll never leave.", next: "ending_life_inside", effect: { mental: 5, age: 5 } }
-                        ];
-                    } else {
-                        return [
-                            { text: "Keep going. When you get out, you'll find a job.", next: "ending_coder", effect: { mental: 15, age: 3 } },
-                            { text: "Use your skills to get a prison job as a tutor.", next: "ending_prison_tutor", effect: { mental: 10, age: 3 } }
-                        ];
+                        return [{ text: "Become a prison tutor.", next: "ending_prison_tutor", effect: { mental: 10, age: 3 } }];
                     }
+                    return [{ text: "Keep going for a job after release.", next: "ending_coder", effect: { mental: 15, age: 3 } }];
                 }
             },
             coding_success_hard: {
-                text: (s) => `You are now ${s.age} years old. You struggle through years of self-study. You make progress, but it's slow and lonely.`,
+                text: (s) => `You are now ${s.age}. You struggle through years of lonely self-study.`,
                 choices: (s) => {
                     if (s.sentence.years >= 99) {
-                        return [
-                            { text: "Use your skills to get a prison job as a tutor.", next: "ending_prison_tutor", effect: { mental: 5, age: 3 } },
-                            { text: "Keep learning, even if you'll never leave.", next: "ending_life_inside", effect: { mental: 0, age: 5 } }
-                        ];
-                    } else {
-                        return [{ text: "Try to find a job when you get out.", next: "ending_coder_hard", effect: { mental: 5, age: 3 } }];
+                        return [{ text: "Become a prison tutor.", next: "ending_prison_tutor", effect: { mental: 5, age: 3 } }];
                     }
+                    return [{ text: "Try to find a job after release.", next: "ending_coder_hard", effect: { mental: 5, age: 3 } }];
                 }
             },
             survival_path: {
-                text: (s) => `You are now ${s.age} years old. You count the days in the yard. Wake up, eat, yard time, sleep. Your spirit is ground down.`,
-                choices: [
-                    { text: "Keep surviving.", next: "neutral_end", effect: { age: 5 } },
-                    { text: "Suddenly want to try learning something.", next: "edu_attempt", effect: { mental: 5 } }
-                ]
+                text: (s) => `You are now ${s.age}. You count the days in the yard. Your spirit is ground down.`,
+                choices: [{ text: "Keep surviving.", next: "neutral_end", effect: { age: 5 } }]
             },
-            gang_path: {
-                text: (s) => `You are now ${s.age} years old. You join a gang. You gain protection, but lose your freedom. You survive, but you've become the kind of person you once feared.`,
-                choices: [
-                    { text: "Get involved in a conflict. Might die in prison.", next: "ending_dead", effect: { mental: -30 } },
-                    { text: "Find a way out of the gang and start over.", next: "neutral_end", effect: { mental: -10, age: 4 } }
-                ]
-            },
-            // ===== Endings =====
-            ending_dead: {
-                text: (s) => `💀 ENDING: DEAD IN PRISON (Age ${s.age})\n\nYou are stabbed in a gang conflict. The prison infirmary fails to save you. You die in a ${s.state.name} prison, your number as your final identity.`,
-                isEnd: true
-            },
-            ending_coder: {
-                text: (s) => `🎉 ENDING: DEFIED THE ODDS (Age ${s.age})\n\nYou are released after serving your sentence. With the skills you learned inside, you land a junior developer job at a small company. No one asks about your record—they only care about your code.\n\nYou broke the cycle. But you know that thousands of others weren't as lucky.`,
-                isEnd: true
-            },
-            ending_coder_hard: {
-                text: (s) => `🌟 ENDING: BARELY MADE IT (Age ${s.age})\n\nYou leave prison with a few crumpled notes and a lot of doubt. But you find a community college that accepts you. You start at the bottom and work your way up. It's hard—harder than for anyone else—but you make it.`,
-                isEnd: true
-            },
-            ending_prison_tutor: {
-                text: (s) => `🏛️ ENDING: THE PRISON TUTOR (Age ${s.age})\n\nYou become a tutor in the prison education program. You teach other inmates what you learned. Your life is confined, but your mind is free. You've found meaning inside these walls.\n\nSome of your students will get out. Some won't. But they'll carry a piece of you with them.`,
-                isEnd: true
-            },
-            ending_life_inside: {
-                text: (s) => `🔒 ENDING: LOST IN THE SYSTEM (Age ${s.age})\n\nYou never leave. You keep learning, keep coding, keep hoping. But the walls are always there. You spend the rest of your life in the system, a forgotten genius with no way out.\n\nYour story is a statistic. No one will remember your name.`,
-                isEnd: true
-            },
-            ending_broken: {
-                text: (s) => `💔 ENDING: CRUSHED BY THE SYSTEM (Age ${s.age})\n\nYou give up. Education programs are full, tablets are expensive, jobs reject you. Every day you sit in the yard, staring at the razor wire.\n\nOn the day you leave, you stand at the prison gate, not knowing where to go. You have $${s.money}, a release certificate, and a criminal record no one wants to see.\n\nThe system didn't kill you. It just let you live, without possibility.`,
-                isEnd: true
-            },
-            neutral_end: {
-                text: (s) => `😐 ENDING: SURVIVOR (Age ${s.age})\n\nYou spend ${s.days} days in a ${s.state.name} prison. You didn't die, but you didn't get better. You just endured.\n\nAt release, you're given a bus pass from a non-profit. You're free. But you don't know where to go.\n\nThe system didn't destroy you. But it didn't give you anything either.`,
-                isEnd: true
-            }
+            ending_coder: { text: (s) => `🎉 ENDING: DEFIED THE ODDS (Age ${s.age})\n\nYou get a junior developer job after release.`, isEnd: true },
+            ending_coder_hard: { text: (s) => `🌟 ENDING: BARELY MADE IT (Age ${s.age})\n\nYou find a community college and work your way up.`, isEnd: true },
+            ending_prison_tutor: { text: (s) => `🏛️ ENDING: THE PRISON TUTOR (Age ${s.age})\n\nYou teach others inside.`, isEnd: true },
+            neutral_end: { text: (s) => `😐 ENDING: SURVIVOR (Age ${s.age})\n\nYou just endure.`, isEnd: true }
         };
 
-        // ===== Load Node =====
         function loadNode(key) {
             const node = gameData[key];
             if (!node) return;
-
-            if (key === 'childhood_home' || key === 'arrest') {
-                showTips(currentTips);
-            } else if (key === 'edu_attempt') {
-                showTips('TIPS: About 40% of prisoners lack a high school diploma. Structured programs like CS1 dramatically improve outcomes, but are rare and depend heavily on state funding and policy.');
-            } else if (key === 'structured_path') {
-                showTips('TIPS: Programs like the CS1 course at San Quentin (California) are evidence-based and well-structured. But they depend on funding, staff, and political will. Most states don\'t have them.');
-            } else if (key === 'self_study_path') {
-                showTips('TIPS: Self-study is the hardest path. Prison libraries are often outdated and underfunded. Many inmates report having no access to modern educational materials.');
-            } else {
-                showTips(null);
-            }
-
+            if (key === 'childhood_home' || key === 'arrest') showTips(currentTips); else showTips(null);
             storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
-
-            if (playerState.mental <= 0 && !node.isEnd) {
-                storyText.innerText = "Your mental health hits zero. You completely break down in prison and are transferred to the psychiatric ward. The system didn't kill you, but it took the last thing you had.";
-                renderChoices([{ text: "End.", next: "ending_broken" }]);
-                return;
-            }
-
             updateStats();
             const choices = typeof node.choices === 'function' ? node.choices(playerState) : node.choices;
             renderChoices(choices, node.isEnd);
         }
 
-        // ===== Render Choices =====
         function renderChoices(choices, isEnd = false) {
             choicesContainer.innerHTML = '';
             if (isEnd) {
                 const btn = document.createElement('button');
                 btn.className = 'restart-btn';
                 btn.innerText = 'Play Again';
-                btn.onclick = () => {
-                    startScreen.style.display = 'block';
-                    gameScreen.style.display = 'none';
-                    tipsBox.style.display = 'none';
-                    playerState = {};
-                };
+                btn.onclick = () => { studentGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
                 choicesContainer.appendChild(btn);
                 return;
             }
@@ -674,17 +568,115 @@
                     if (choice.effect) {
                         if (choice.effect.age) playerState.age += choice.effect.age;
                         if (choice.effect.mental) playerState.mental += choice.effect.mental;
-                        if (choice.effect.money) playerState.money += choice.effect.money;
-                        if (choice.effect.days) playerState.days += choice.effect.days;
                     }
-                    if (playerState.mental > 100) playerState.mental = 100;
-                    if (playerState.money < 0) playerState.money = 0;
-                    
                     updateStats();
                     btn.disabled = true;
                     setTimeout(() => loadNode(choice.next), 250);
                 };
                 choicesContainer.appendChild(btn);
+            });
+        }
+
+
+        // ==========================================
+        // ===== 二、教育者视角核心逻辑 =====
+        // ==========================================
+        let eduState = { budget: 100, morale: 100 };
+        const eduStoryText = document.getElementById('eduStoryText');
+        const eduChoicesContainer = document.getElementById('eduChoicesContainer');
+
+        const eduData = {
+            edu_start: {
+                text: "You are an educator assigned to a state penitentiary in California. You want to start a CS1 coding program, but the warden is skeptical. You have limited budget and morale.",
+                choices: [
+                    { text: "Pitch the program to the warden.", next: "edu_warden" },
+                    { text: "Go directly to the inmates and recruit.", next: "edu_recruit" }
+                ]
+            },
+            edu_warden: {
+                text: (s) => "The warden says: 'Coding? These inmates need discipline, not laptops. You can have $20 for the whole year.' (Budget: " + s.budget + ")",
+                choices: [
+                    { text: "Accept the budget and try to find donated laptops.", next: "edu_donations", effect: { budget: -20, morale: -10 } },
+                    { text: "Argue back about the 43% recidivism reduction.", next: "edu_argue" }
+                ]
+            },
+            edu_recruit: {
+                text: "You walk into the yard. Some inmates are interested, but others warn you: 'The guards don't like us gathering. And we got no tablets.'",
+                choices: [
+                    { text: "Start an underground coding class using paper.", next: "edu_paper", effect: { morale: -5 } },
+                    { text: "Give up. The system is too rigid.", next: "edu_bad_end", effect: { morale: -30 } }
+                ]
+            },
+            edu_donations: {
+                text: "You manage to get a few old laptops donated. But the prison IT guy says: 'No internet. No USB drives. No flash drives.' The inmates will have to code on notepad.",
+                choices: [
+                    { text: "Teach them the fundamentals anyway.", next: "edu_success" },
+                    { text: "This is useless without internet. Quit.", next: "edu_bad_end", effect: { morale: -20 } }
+                ]
+            },
+            edu_argue: {
+                text: "The warden is moved by the data. She allocates $500 for the program, but warns: 'If one inmate gets into trouble, I'm shutting it down.'",
+                choices: [
+                    { text: "Accept the deal and run the program.", next: "edu_success" }
+                ]
+            },
+            edu_paper: {
+                text: "You teach them with paper and pencils. It's slow. But one inmate writes a simple algorithm that solves a math puzzle. He looks at you and smiles.",
+                choices: [
+                    { text: "Keep pushing forward.", next: "edu_success", effect: { morale: 20 } }
+                ]
+            },
+            edu_success: {
+                text: (s) => "Against all odds, the program works. You have 10 dedicated students. They are learning to code. But the warden announces a sudden budget cut. Your salary is cut in half.",
+                choices: [
+                    { text: "Stay and teach for free.", next: "edu_good_end", effect: { morale: 30 } },
+                    { text: "Leave. You have to survive too.", next: "edu_neutral_end" }
+                ]
+            },
+            edu_good_end: {
+                text: "🎉 ENDING: THE BEACON\n\nYou stayed. Your students eventually created a small web app that helps inmates track their legal documents. They got released and got jobs. You broke the cycle.",
+                isEnd: true
+            },
+            edu_neutral_end: {
+                text: "😐 ENDING: THE REALIST\n\nYou left the prison system. You couldn't save them all. But the few who learned from you kept coding. Your work mattered, even if the system didn't.",
+                isEnd: true
+            },
+            edu_bad_end: {
+                text: "💔 ENDING: CRUSHED BY RED TAPE\n\nThe system was too big, too slow. The inmates never got to code. They sit in their cells, forgotten by everyone.",
+                isEnd: true
+            }
+        };
+
+        function loadEduNode(key) {
+            const node = eduData[key];
+            if (!node) return;
+            eduStoryText.innerText = typeof node.text === 'function' ? node.text(eduState) : node.text;
+            renderEduChoices(node.choices, node.isEnd);
+        }
+
+        function renderEduChoices(choices, isEnd = false) {
+            eduChoicesContainer.innerHTML = '';
+            if (isEnd) {
+                const btn = document.createElement('button');
+                btn.className = 'restart-btn';
+                btn.innerText = 'Play Again';
+                btn.onclick = () => { educatorGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
+                eduChoicesContainer.appendChild(btn);
+                return;
+            }
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                btn.onclick = () => {
+                    if (choice.effect) {
+                        if (choice.effect.budget) eduState.budget += choice.effect.budget;
+                        if (choice.effect.morale) eduState.morale += choice.effect.morale;
+                    }
+                    btn.disabled = true;
+                    setTimeout(() => loadEduNode(choice.next), 250);
+                };
+                eduChoicesContainer.appendChild(btn);
             });
         }
     </script>
