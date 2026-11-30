@@ -47,11 +47,14 @@
             border: 3px dashed var(--accent-color); padding: 5px;
             margin-bottom: 15px; transition: var(--transition);
             background-color: #fff; display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
         }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
         .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
+        
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
         .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
+        
         .nav-menu { width: 100%; }
         .nav-menu a {
             display: flex; align-items: center; gap: 15px;
@@ -60,11 +63,13 @@
         }
         .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); }
         .nav-menu i { width: 20px; text-align: center; }
+        
         .theme-toggle {
             margin-top: auto; cursor: pointer; display: flex; align-items: center;
             gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition);
         }
         .theme-toggle:hover { color: var(--accent-color); }
+        
         .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
         .banner {
             background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
@@ -73,6 +78,7 @@
         }
         .banner h2 { font-weight: normal; margin-bottom: 5px; }
         .banner p { color: var(--text-muted); font-size: 0.9rem; }
+        
         .article-card {
             background: var(--card-bg); border-radius: var(--border-radius);
             padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
@@ -82,13 +88,23 @@
         .start-screen { text-align: center; padding: 40px 20px; }
         .start-screen h1 { font-size: 2rem; margin-bottom: 20px; color: var(--accent-color); }
         .start-screen p { color: var(--text-muted); margin-bottom: 15px; line-height: 1.8; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .start-btn {
-            padding: 15px 50px; background-color: var(--accent-color); color: white;
-            border: none; border-radius: 30px; font-size: 1.2rem; cursor: pointer;
-            transition: var(--transition); margin-top: 30px;
-            box-shadow: 0 4px 15px rgba(232, 168, 168, 0.4);
+        
+        .perspective-cards {
+            display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;
         }
-        .start-btn:hover { background-color: #d17a7a; transform: translateY(-3px); }
+        .perspective-card {
+            flex: 1; min-width: 220px;
+            background: var(--bg-color); border: 2px solid #ddd; border-radius: 12px;
+            padding: 30px 20px; cursor: pointer; transition: var(--transition);
+            display: flex; flex-direction: column; align-items: center; text-align: center;
+        }
+        .perspective-card:hover {
+            border-color: var(--accent-color); transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(232, 168, 168, 0.2);
+        }
+        .perspective-card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px; }
+        .perspective-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .perspective-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
 
         .stats-bar {
             display: flex; flex-wrap: wrap; justify-content: space-between;
@@ -131,6 +147,7 @@
         .text-danger { color: var(--danger); }
         .text-success { color: var(--success); }
         .text-warning { color: var(--warning); }
+        
         .sidebar-right {
             width: 280px; flex-shrink: 0; display: flex; flex-direction: column;
             gap: 20px; padding-top: 40px; position: sticky; top: 0; height: 100vh;
@@ -143,24 +160,6 @@
         .widget ul a:hover { color: var(--accent-color); padding-left: 5px; }
         .tag { padding: 4px 10px; background: var(--bg-color); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer; }
         .tag:hover { background: var(--accent-color); color: white; }
-
-        /* 视角选择卡片 */
-        .perspective-cards {
-            display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;
-        }
-        .perspective-card {
-            flex: 1; min-width: 250px;
-            background: var(--bg-color); border: 2px solid #ddd; border-radius: 12px;
-            padding: 30px 20px; cursor: pointer; transition: var(--transition);
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-        }
-        .perspective-card:hover {
-            border-color: var(--accent-color); transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(232, 168, 168, 0.2);
-        }
-        .perspective-card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px; }
-        .perspective-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-        .perspective-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
 
         @media (max-width: 1024px) { .sidebar-right { display: none; } }
         @media (max-width: 768px) {
@@ -179,10 +178,10 @@
     <div class="layout">
         <aside class="sidebar-left">
             <div class="avatar-box">
-                <img src="https://img.nga.cn/attach/0/23042516524083794.jpg" alt="Usagi" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Usagi'">
+                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
             </div>
             <div class="site-name">Christine</div>
-            <div class="site-desc">Bard College '26</div>
+            <div class="site-desc">Bard College '31</div>
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
@@ -206,7 +205,7 @@
             <article class="article-card" id="perspectiveScreen">
                 <div class="start-screen">
                     <h1>Choose Your Perspective</h1>
-                    <p>Experience the prison system from two different viewpoints. Your choices will shape the narrative.</p>
+                    <p>Experience the prison system from three different viewpoints. Your choices will shape the narrative.</p>
                     
                     <div class="perspective-cards">
                         <!-- 学生/囚犯视角 -->
@@ -221,6 +220,13 @@
                             <i class="fa-solid fa-chalkboard-user"></i>
                             <h3>Educator Perspective</h3>
                             <p>You are a teacher trying to run a CS1 program inside a prison. Fight against bureaucracy and hopelessness to bring education to the incarcerated.</p>
+                        </div>
+
+                        <!-- 管理者/狱警/典狱长视角 -->
+                        <div class="perspective-card" onclick="startManagerGame()">
+                            <i class="fa-solid fa-building-shield"></i>
+                            <h3>Staff / Warden</h3>
+                            <p>Play as a blue-collar guard or the Warden. Will you support education, use violence, or exploit inmates for profit?</p>
                         </div>
                     </div>
                 </div>
@@ -253,6 +259,22 @@
 
                 <div class="story-text" id="eduStoryText"></div>
                 <div class="choices-container" id="eduChoicesContainer"></div>
+            </article>
+
+            <!-- 管理者/系统视角游戏界面 -->
+            <article class="article-card" id="managerGameScreen" style="display: none;">
+                <div class="tips-box" style="display: block;">
+                    <i class="fa-solid fa-circle-info"></i>
+                    <span>TIPS: The prison industrial complex often incentivizes cheap labor over rehabilitation. Alabama's "Solutions" and similar systems reflect the darkest sides of corrections.</span>
+                </div>
+
+                <div class="stats-bar" id="managerStatsBar">
+                    <span class="stat-item"><i class="fa-solid fa-shield-halved"></i> Control / Security: <span id="mgrSecurity" class="text-success">100%</span></span>
+                    <span class="stat-item"><i class="fa-solid fa-sack-dollar"></i> Budget/Profit: <span id="mgrBudget" class="text-success">$1000</span></span>
+                </div>
+
+                <div class="story-text" id="mgrStoryText"></div>
+                <div class="choices-container" id="mgrChoicesContainer"></div>
             </article>
         </main>
 
@@ -298,6 +320,7 @@
         const perspectiveScreen = document.getElementById('perspectiveScreen');
         const studentGameScreen = document.getElementById('studentGameScreen');
         const educatorGameScreen = document.getElementById('educatorGameScreen');
+        const managerGameScreen = document.getElementById('managerGameScreen');
 
         function startStudentGame() {
             perspectiveScreen.style.display = 'none';
@@ -308,7 +331,15 @@
         function startEducatorGame() {
             perspectiveScreen.style.display = 'none';
             educatorGameScreen.style.display = 'flex';
+            eduState = { budget: 100, morale: 100 };
             loadEduNode('edu_start');
+        }
+
+        function startManagerGame() {
+            perspectiveScreen.style.display = 'none';
+            managerGameScreen.style.display = 'flex';
+            mgrState = { security: 100, budget: 1000 };
+            loadMgrNode('mgr_start');
         }
 
         // ==========================================
@@ -328,8 +359,6 @@
         let playerState = {};
         let currentTips = '';
 
-        const startScreen = document.getElementById('perspectiveScreen');
-        const gameScreen = document.getElementById('studentGameScreen');
         const storyText = document.getElementById('storyText');
         const choicesContainer = document.getElementById('choicesContainer');
         const statRace = document.getElementById('statRace');
@@ -347,19 +376,19 @@
             if (rand < 0.40) {
                 race = 'Black';
                 raceMod = { money: 50, mental: -10, bias: 2 };
-                tip = 'TIPS: Black Americans are ~13% of the U.S. population but ~35% of the incarcerated. The Black incarceration rate is 4x that of Whites.';
+                tip = 'TIPS: Black Americans are ~13% of the U.S. population but ~35% of the incarcerated.';
             } else if (rand < 0.70) {
                 race = 'White';
                 raceMod = { money: 400, mental: 10, bias: 0 };
-                tip = 'TIPS: Whites are ~63% of the U.S. population and ~30% of the prison population, but benefit from bail systems and legal resources.';
+                tip = 'TIPS: Whites benefit from bail systems and legal resources.';
             } else if (rand < 0.90) {
                 race = 'Hispanic';
                 raceMod = { money: 150, mental: 0, bias: 1 };
-                tip = 'TIPS: Hispanic incarceration rates are similar to Whites (~141 vs 149 per 100k), but some states enforce stricter immigration detention.';
+                tip = 'TIPS: Hispanic incarceration rates are similar to Whites.';
             } else {
                 race = 'Asian';
                 raceMod = { money: 300, mental: 5, bias: -1 };
-                tip = 'TIPS: Asian Americans are a tiny fraction of the prison population (~2%), but the "model minority" myth hides real judicial challenges.';
+                tip = 'TIPS: Asian Americans are a tiny fraction of the prison population.';
             }
 
             const startAge = Math.floor(Math.random() * (12 - 8 + 1)) + 8;
@@ -412,7 +441,6 @@
             tipsBox.style.display = 'block';
         }
 
-        // 学生视角的数据节点 (省略部分冗余代码，保持结构完整)
         const gameData = {
             childhood_home: {
                 text: (s) => `You are ${s.age} years old, growing up in ${s.state.name}.\n\nYour family background is: ${s.background.label}. What do you focus on?`,
@@ -677,6 +705,154 @@
                     setTimeout(() => loadEduNode(choice.next), 250);
                 };
                 eduChoicesContainer.appendChild(btn);
+            });
+        }
+
+        // ==========================================
+        // ===== 三、管理者/狱警/典狱长视角核心逻辑 =====
+        // ==========================================
+        let mgrState = { security: 100, budget: 1000 };
+        const mgrStoryText = document.getElementById('mgrStoryText');
+        const mgrChoicesContainer = document.getElementById('mgrChoicesContainer');
+        const mgrSecurity = document.getElementById('mgrSecurity');
+        const mgrBudget = document.getElementById('mgrBudget');
+
+        const mgrData = {
+            mgr_start: {
+                text: "You are part of the prison staff. The system is broken. Will you play as a Guard, or the Warden?",
+                choices: [
+                    { text: "I am a Guard just trying to feed my family.", next: "guard_start", effect: {} },
+                    { text: "I am the Warden managing the facility.", next: "warden_start", effect: {} }
+                ]
+            },
+            
+            // --- 狱警分支 (Guard) ---
+            guard_start: {
+                text: (s) => "You are a correctional officer. You didn't go to college; this job pays the bills. Today, an inmate asks to use a tablet for a coding class. The rulebook says 'no unauthorized tech', but the educator says it's legit. What do you do? (Control: " + s.security + "%)",
+                choices: [
+                    { text: "Help the inmate. Break the small rule for education.", next: "guard_help", effect: { security: -10 } },
+                    { text: "Report the inmate. Rules are rules.", next: "guard_strict", effect: { security: 10 } }
+                ]
+            },
+            guard_help: {
+                text: (s) => "You let them use the tablet. The inmate learns fast and thanks you. But your supervisor sees the log and chews you out for compromising security. Another inmate starts a fight in the yard.",
+                choices: [
+                    { text: "Defend your action. Education is good.", next: "guard_good_end", effect: { security: -5 } },
+                    { text: "To regain control, use force.", next: "guard_force", effect: { security: 20, budget: -100 } }
+                ]
+            },
+            guard_strict: {
+                text: (s) => "You report them. The inmate is sent to solitary confinement. The educator is furious. To assert dominance in the block, you decide to violently discipline a rowdy inmate. (Alabama Solution)",
+                choices: [
+                    { text: "Beat the inmate in front of others.", next: "guard_bad_end", effect: { security: -10 } },
+                    { text: "De-escalate and let the warden handle it.", next: "guard_neutral_end", effect: { security: 5 } }
+                ]
+            },
+            guard_force: {
+                text: (s) => "You use excessive force to quell the fight. The inmates fear you. Order is restored, but you feel sick to your stomach. The state is investigating the incident.",
+                choices: [
+                    { text: "Cover it up with your fellow officers.", next: "guard_dark_end" }
+                ]
+            },
+            guard_good_end: {
+                text: "🎉 ENDING: THE GOOD GUARD\n\nYou treated the inmates like humans. It cost you some respect from corrupt colleagues, but the inmate you helped got a job after release and wrote you a letter of thanks.",
+                isEnd: true
+            },
+            guard_bad_end: {
+                text: "💔 ENDING: THE 'ALABAMA SOLUTION'\n\nYour violence was filmed by a smuggled phone. You are prosecuted for civil rights violations. The inmates you beat are left with lifelong trauma. You realize you became a monster.",
+                isEnd: true
+            },
+            guard_neutral_end: {
+                text: "😐 ENDING: THE SURVIVOR\n\nYou kept your head down, followed the rules, and went home to your family. The system is still broken, but you kept your hands clean.",
+                isEnd: true
+            },
+            guard_dark_end: {
+                text: "☠️ ENDING: CORRUPTION\n\nYou covered up the violence. The culture of abuse continues. You keep your job, but the prison remains a dark, violent place.",
+                isEnd: true
+            },
+
+            // --- 典狱长分支 (Warden) ---
+            warden_start: {
+                text: (s) => "You are the Warden. A corporate contractor offers you a massive bribe: If you assign inmates to work in their call center for $1/hour, you get a cut. Alternatively, you can fund a real CS education program. (Budget: $" + s.budget + ")",
+                choices: [
+                    { text: "Take the bribe. Let's maximize profit (PIC).", next: "warden_pic", effect: { budget: 2000, security: -10 } },
+                    { text: "Reject the bribe. Focus on real education.", next: "warden_edu", effect: { budget: -300, security: -5 } }
+                ]
+            },
+            warden_pic: {
+                text: (s) => "You partner with the industrial complex. Inmates work in brutal conditions for pennies. Your budget is huge. But tension is rising. Inmates are planning a strike. (Budget: $" + s.budget + ")",
+                choices: [
+                    { text: "Crush the strike with lockdowns.", next: "warden_dictator_end", effect: { security: -20 } },
+                    { text: "Realize your mistake. Reinvest in education.", next: "warden_redemption", effect: { budget: -1000, security: -5 } }
+                ]
+            },
+            warden_edu: {
+                text: (s) => "You fight the industrial complex and fund the educator's CS program. The state government is unhappy you aren't maximizing profit. Your budget is tight. (Budget: $" + s.budget + ")",
+                choices: [
+                    { text: "Fund it anyway. Education reduces recidivism.", next: "warden_visionary_end", effect: { budget: -100 } },
+                    { text: "Ask tech companies for donations.", next: "warden_good_end", effect: { budget: 500 } }
+                ]
+            },
+            warden_redemption: {
+                text: (s) => "You stop the exploitation and fund education. The contractors are furious, but the inmates begin to thrive.",
+                choices: [
+                    { text: "Commit to the new path.", next: "warden_good_end", effect: { security: 10 } }
+                ]
+            },
+            warden_dictator_end: {
+                text: "☠️ ENDING: THE PROFITEER\n\nYou ran the prison like a slave camp. You made millions. But a massive riot broke out. The facility burned down, and you were indicted for corruption.",
+                isEnd: true
+            },
+            warden_visionary_end: {
+                text: "🎉 ENDING: THE VISIONARY WARDEN\n\nYou stood against the Prison Industrial Complex. It was hard, but the education program became a national model. Recidivism dropped by 40%.",
+                isEnd: true
+            },
+            warden_good_end: {
+                text: "🌟 ENDING: BALANCED JUSTICE\n\nYou secured private funding for the CS program and maintained a safe facility. You proved that prisons can be for reform, not just exploitation.",
+                isEnd: true
+            }
+        };
+
+        function updateMgrStats() {
+            mgrSecurity.innerText = mgrState.security + '%';
+            mgrSecurity.className = mgrState.security <= 30 ? 'text-danger' : (mgrState.security <= 60 ? 'text-warning' : 'text-success');
+            mgrBudget.innerText = '$' + mgrState.budget;
+            mgrBudget.className = mgrState.budget <= 200 ? 'text-danger' : (mgrState.budget <= 500 ? 'text-warning' : 'text-success');
+        }
+
+        function loadMgrNode(key) {
+            const node = mgrData[key];
+            if (!node) return;
+            updateMgrStats();
+            mgrStoryText.innerText = typeof node.text === 'function' ? node.text(mgrState) : node.text;
+            renderMgrChoices(node.choices, node.isEnd);
+        }
+
+        function renderMgrChoices(choices, isEnd = false) {
+            mgrChoicesContainer.innerHTML = '';
+            if (isEnd) {
+                const btn = document.createElement('button');
+                btn.className = 'restart-btn';
+                btn.innerText = 'Play Again';
+                btn.onclick = () => { managerGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
+                mgrChoicesContainer.appendChild(btn);
+                return;
+            }
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                btn.onclick = () => {
+                    if (choice.effect) {
+                        if (choice.effect.security) mgrState.security += choice.effect.security;
+                        if (choice.effect.budget) mgrState.budget += choice.effect.budget;
+                        if (mgrState.security > 100) mgrState.security = 100;
+                        if (mgrState.security < 0) mgrState.security = 0;
+                    }
+                    btn.disabled = true;
+                    setTimeout(() => loadMgrNode(choice.next), 250);
+                };
+                mgrChoicesContainer.appendChild(btn);
             });
         }
     </script>
