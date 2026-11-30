@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的小站 - Outdown Style</title>
+    <title>Christine's Website</title>
     <!-- 引入 FontAwesome 图标库 (用于侧边栏和搜索图标) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
@@ -77,12 +77,10 @@
             padding: 5px;
             margin-bottom: 15px;
             transition: var(--transition);
-            /* 确保背景为白色，因为乌萨奇是透明底 */
             background-color: #fff; 
             overflow: hidden;
         }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        /* 改为 contain 保证完整显示乌萨奇，不裁切 */
         .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
 
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
@@ -126,6 +124,7 @@
             flex-direction: column;
             gap: 20px;
             padding-top: 40px;
+            padding-bottom: 40px;
         }
 
         /* 顶部横幅 */
@@ -272,7 +271,7 @@
             }
             .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
             .site-desc, .theme-toggle span { display: none; }
-            .nav-menu { display: none; } /* 手机端隐藏导航，真实项目需做汉堡菜单 */
+            .nav-menu { display: none; } 
             .main-content { padding-top: 0; }
         }
     </style>
@@ -283,7 +282,6 @@
         <!-- ================= 左侧边栏 ================= -->
         <aside class="sidebar-left">
             <div class="avatar-box">
-                <!-- 乌萨奇头像替换成功 -->
                 <img src="https://upload.wikimedia.org/wikipedia/en/0/0b/Usagi_Chiikawa.png" alt="Usagi Avatar">
             </div>
             <div class="site-name">Christine</div>
@@ -308,7 +306,7 @@
         <main class="main-content">
             <!-- 顶部横幅 -->
             <div class="banner">
-                <h2>Welcome to My Portfolio</h2>
+                <h2>Welcome to Christine's website</h2>
                 <p>CMSC 224: Computing and Incarceration</p>
             </div>
 
@@ -316,17 +314,34 @@
             <article class="article-card">
                 <h3 class="article-title">Hi, I'm Christine!</h3>
                 <p class="article-excerpt">
-                    I am an undergraduate student at Bard College. This website is my final project for CMSC 224. 
-                    In this class, We talk about the relationship between computing and the incareration.
+                    I am an undergraduate student at Bard College, majoring in CS & Conservatory. This website is my final project for CMSC 224. 
+                    In this class, we talk about the relationship between computing and incarceration.
                 </p>
                 <p class="article-excerpt" style="font-size: 0.85rem; color: #888;">
                     *GenAI Disclaimer: All written content is my own. I used AI for coding assistance and layout debugging.
                 </p>
             </article>
             
+            <!-- 项目介绍卡片 -->
             <article class="article-card" style="margin-top: 20px;">
                 <h3 class="article-title">Explore My Work</h3>
-                <p class="article-excerpt">Use the navigation menu on the left to explore my readings, movie analyses, and central theme.</p>
+                <div class="article-excerpt">
+                    <p style="margin-bottom: 10px;">
+                        <strong>*生成式人工智能免责声明：</strong>所有文字内容均为本人thoughts。我仅使用deepseek人工智能帮助我完成了html编码。
+                    </p>
+                    <p style="margin-bottom: 10px;">
+                        At first, I plan to create a blog website but I realize it is too boring and my roommate recommend a website 
+                        <a href="https://1in8b.life/en/" target="_blank" style="color: var(--accent-color); text-decoration: underline;">https://1in8b.life/en/</a>. 
+                        It is a game where you cannot choose your born country but you might change your fate based on your choice. 
+                        So I decide to create a similar game under prison background: <strong>你不能选择出生和犯罪经历/入狱前的教育背景/性别/种族，但是你可以通过在狱中的选择拥有不同的ending。</strong>
+                    </p>
+                    <p style="margin-bottom: 10px;">
+                        Then I also considered whether I could use an educator/manager perspective to play this game, but I'm not sure if I can complete it.
+                    </p>
+                    <p>
+                        On this website, in the <strong>Reading</strong> and <strong>Movie</strong> sections, I have included the materials we've covered this semester and my ideas. Use the navigation menu on the left to explore!
+                    </p>
+                </div>
             </article>
         </main>
 
