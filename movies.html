@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,30 +12,105 @@
         body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background-color: var(--bg-color); color: var(--text-main); transition: background-color 0.4s ease, color 0.4s ease; display: flex; min-height: 100vh; }
         a { text-decoration: none; color: inherit; } ul { list-style: none; }
         .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
+        
         .sidebar-left { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh; }
-        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px dashed var(--accent-color); padding: 5px; margin-bottom: 15px; transition: var(--transition); }
-        .avatar-box:hover { transform: rotate(10deg) scale(1.05); } .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px dashed var(--accent-color); padding: 5px; margin-bottom: 15px; transition: var(--transition); background-color: #fff; display: flex; align-items: center; justify-content: center; }
+        .avatar-box:hover { transform: rotate(10deg) scale(1.05); } .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; } .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
         .nav-menu { width: 100%; } .nav-menu a { display: flex; align-items: center; gap: 15px; padding: 12px 20px; color: var(--text-muted); border-radius: 8px; transition: var(--transition); font-size: 0.95rem; }
         .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); } .nav-menu i { width: 20px; text-align: center; }
         .theme-toggle { margin-top: auto; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition); }
         .theme-toggle:hover { color: var(--accent-color); }
+        
         .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
         .banner { background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05)); border-radius: var(--border-radius); padding: 30px; text-align: center; color: var(--text-main); border: 1px solid rgba(232, 168, 168, 0.3); }
         .banner h2 { font-weight: normal; margin-bottom: 5px; } .banner p { color: var(--text-muted); font-size: 0.9rem; }
-        .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); cursor: pointer; }
+        
+        .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); cursor: default; margin-bottom: 20px; }
         .article-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
         .article-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; transition: var(--transition); }
         .article-card:hover .article-title { color: var(--accent-color); }
-        .article-excerpt { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6; }
-        .article-meta { display: flex; gap: 15px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px dashed #eee; padding-top: 15px; }
-        @media (max-width: 768px) { .layout { flex-direction: column; padding: 10px; gap: 10px; } .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } .site-desc, .theme-toggle span { display: none; } .nav-menu { display: none; } .main-content { padding-top: 0; } }
+        .article-excerpt { color: var(--text-main); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6; }
+        
+        /* 电影简介部分的弱化文字 */
+        .film-summary {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+            border-bottom: 1px dashed #eee;
+            padding-bottom: 15px;
+        }
+
+        /* 作业/证据卡片样式的专属设计 */
+        .evidence-box {
+            background: rgba(232, 168, 168, 0.05);
+            border-left: 4px solid var(--accent-color);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-top: 20px;
+        }
+        .evidence-title {
+            font-weight: bold;
+            font-size: 1.05rem;
+            color: var(--accent-color);
+            margin-bottom: 12px;
+        }
+        .evidence-text {
+            font-size: 0.95rem;
+            line-height: 1.7;
+            color: var(--text-main);
+            margin-bottom: 15px;
+        }
+        .quote-highlight {
+            font-style: italic;
+            color: var(--text-muted);
+            border-left: 2px solid #ddd;
+            padding-left: 15px;
+            margin: 10px 0 15px 0;
+        }
+
+        /* My Comment 专属样式 */
+        .my-comment-box {
+            background: var(--bg-color);
+            border: 1px dashed var(--accent-color);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        .my-comment-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .my-comment-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+        
+        .article-meta { display: flex; gap: 15px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px dashed #eee; padding-top: 15px; margin-top: 20px; }
+        
+        @media (max-width: 768px) { 
+            .layout { flex-direction: column; padding: 10px; gap: 10px; } 
+            .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } 
+            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } 
+            .site-desc, .theme-toggle span { display: none; } 
+            .nav-menu { display: none; } 
+            .main-content { padding-top: 0; } 
+        }
     </style>
 </head>
 <body>
     <div class="layout">
         <aside class="sidebar-left">
-            <div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar"></div>
+            <div class="avatar-box">
+                <img src="https://img.nga.cn/attach/0/23042516524083794.jpg" alt="Usagi" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Usagi'">
+            </div>
             <div class="site-name">Christine</div>
             <div class="site-desc">Bard College '26</div>
             <nav class="nav-menu">
@@ -43,40 +118,113 @@
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
                 <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
                 <a href="movies.html" class="active"><i class="fa-solid fa-film"></i> Movies</a>
-                <a href="links.html"><i class="fa-solid fa-user"></i> About</a>
+                <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
-            <div class="theme-toggle" id="themeBtn"><i class="fa-solid fa-tree" id="themeIcon"></i><span id="themeText">暗色模式</span></div>
+            <div class="theme-toggle" id="themeBtn">
+                <i class="fa-solid fa-tree" id="themeIcon"></i>
+                <span id="themeText">Dark Mode</span>
+            </div>
         </aside>
 
         <main class="main-content">
             <div class="banner">
-                <h2>Film Analysis</h2>
-                <p>Documentaries watched in this course</p>
+                <h2>Film Analysis & Coursework</h2>
+                <p>Documentaries and reflections from CMSC 224</p>
             </div>
 
+            <!-- ================= 电影 1：The 13th ================= -->
             <article class="article-card">
                 <h3 class="article-title">The 13th (2016) - Week 1</h3>
-                <p class="article-excerpt">
-                    This documentary fundamentally changed how I view the U.S. criminal justice system. It exposed how the 13th Amendment's exception clause ("neither slavery nor involuntary servitude, except as a punishment for crime") led directly to mass incarceration and the modern prison industrial complex. It connects heavily to our early course discussions on systemic racism in technology and policing.
+                
+                <p class="film-summary">
+                    <strong>Film Summary:</strong> This documentary fundamentally changed how I view the U.S. criminal justice system. It exposed how the 13th Amendment's exception clause ("neither slavery nor involuntary servitude, except as a punishment for crime") led directly to mass incarceration and the modern prison industrial complex. It connects heavily to our early course discussions on systemic racism in technology and policing.
                 </p>
-                <a href="https://www.imdb.com/title/tt5895028/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
+
+                <!-- Section B 作业内容 -->
+                <div class="evidence-box">
+                    <div class="evidence-title"><i class="fa-solid fa-file-lines"></i> Evidence 1: The Profit Motive of the Prison System</div>
+                    
+                    <div class="evidence-text">
+                        <strong>Summary of Statement:</strong> Companies that cooperate with jails make significant profits because the incarcerated population requires food, medical treatment, and other necessities. In this dynamic, criminals serve as a source of free or cheap labor, allowing companies to pay them far less than they would pay ordinary workers.
+                    </div>
+
+                    <div class="evidence-text">
+                        <strong>Argument Supported:</strong> The prison system operates as a highly successful business. It forms a structure where incarcerated individuals are exploited, yet all other parties profit—corporations cooperating with prisons, private prison owners, and ordinary consumers who enjoy the convenience of cheaply produced commodities.
+                    </div>
+
+                    <div class="evidence-text">
+                        <strong>Why I Chose This Example:</strong> I had never viewed prison in this light. I previously only understood it as a mechanism to punish bad people and make society better. This example, however, revealed the underlying conspiracy within the prison system. It made me realize that this profit-driven dynamic extends far beyond prisons. For instance, when I go to college, the bookstore, insurance companies, and dining services all profit. School is also a place where people make money; perhaps it isn't just a place to improve ourselves. Similarly, in hospitals, pharmaceutical and equipment companies profit, meaning the hospital's primary aim might not be solely to cure people. We are often told that we must accept education and go to college—but is this just a systemic lie to sustain the profit machine, much like how prisons do not truly nourish criminals?
+                    </div>
+                </div>
+
+                <!-- 个人感悟区（你可以直接在这里修改自己的话） -->
+                <div class="my-comment-box">
+                    <div class="my-comment-title"><i class="fa-solid fa-pen-nib"></i> My Reflection</div>
+                    <p class="my-comment-text">
+                        "This reflection opened my eyes to the 'Prison Industrial Complex.' It taught me to critically question the institutions I participate in daily. If education and healthcare can be monetized in the same way as incarceration, then our society's true priorities might lie in profit rather than human flourishing."
+                    </p>
+                </div>
+
+                <div class="article-meta">
+                    <a href="https://www.imdb.com/title/tt5895028/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
+                </div>
             </article>
 
-            <article class="article-card" style="margin-top: 20px;">
+            <!-- ================= 电影 2：The Alabama Solution ================= -->
+            <article class="article-card">
                 <h3 class="article-title">The Alabama Solution (2024) - Week 3</h3>
-                <p class="article-excerpt">
-                    This film provided a chilling look into the exploitation of prison labor. By documenting the conditions inside Alabama's prisons, it perfectly illustrated the "Prison Industrial Complex" concepts we discussed. It made me think deeply about how profit motives dictate the treatment of incarcerated individuals, and how technology companies might further exploit this cheap labor.
+                
+                <p class="film-summary">
+                    <strong>Film Summary:</strong> This film provided a chilling look into the exploitation of prison labor. By documenting the conditions inside Alabama's prisons, it perfectly illustrated the "Prison Industrial Complex" concepts we discussed. It made me think deeply about how profit motives dictate the treatment of incarcerated individuals, and how technology companies might further exploit this cheap labor.
                 </p>
-                <a href="https://www.imdb.com/title/tt31511727/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
+
+                <!-- Section C 作业内容 -->
+                <div class="evidence-box">
+                    <div class="evidence-title"><i class="fa-solid fa-quote-left"></i> Evidence 2: The Tragedy of Kalief Browder</div>
+                    
+                    <div class="quote-highlight">
+                        "The night of his arrest, Kalief Browder was walking home from a party with his friends in the Bronx, when he was stopped by police and charged with a petty crime that he didn't commit. They told him he could post bail for $10,000—his family couldn't pay it. During those three years in jail waiting for his trial, his mental health deteriorated. He suffered through beatings from both inmates and guards and attempted suicide several times. After almost three years, they dropped all charges, and he was set free. Two years after his release, Kalief Browder hanged himself at his home in the Bronx. He was 22 years old."
+                    </div>
+
+                    <div class="evidence-text">
+                        <strong>(a) What Resonated with Me:</strong> This quote deeply resonated with me because it demonstrates how pretrial incarceration destroys people. Incorrect conviction is only the first step; Kalief had to face a long, agonizing wait. For poor families, having no money for bail means that even if you are innocent, you waste years of your life. These years cause permanent damage to a person's mental and physical health. Therefore, I realize that teaching incarcerated individuals is extremely difficult in reality; it is hard to educate people who have already lost hope. They don't want to study because they have already given up on themselves.
+                    </div>
+
+                    <div class="evidence-text">
+                        <strong>(b) A New Perspective:</strong> This quote opened my mind to something I hadn't thought of before: the primary aim of prison might be for punishment and inducing despair, rather than changing people or making society better. People do not reflect on themselves when subjected to violent treatment. Some become angry and beat others; others lose hope and commit suicide. Prison is not just for punishment; it is an economic machine for profit (like bail). It needs to exist so that certain parties can make continuous profits.
+                    </div>
+                </div>
+
+                <!-- 个人感悟区（你可以直接在这里修改自己的话） -->
+                <div class="my-comment-box">
+                    <div class="my-comment-title"><i class="fa-solid fa-pen-nib"></i> My Reflection</div>
+                    <p class="my-comment-text">
+                        "Kalief's story is a devastating reminder of how the cash bail system traps the innocent. It also changed how I view education in prisons. You cannot teach someone who has been psychologically broken by the system. For education to work, the system must first stop actively destroying the human spirit."
+                    </p>
+                </div>
+
+                <div class="article-meta">
+                    <a href="https://www.imdb.com/title/tt31511727/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
+                </div>
             </article>
         </main>
     </div>
 
     <script>
-        const themeBtn = document.getElementById('themeBtn'); const themeIcon = document.getElementById('themeIcon'); const themeText = document.getElementById('themeText'); const htmlElement = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlElement = document.documentElement;
         themeBtn.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-theme') === 'dark') { htmlElement.removeAttribute('data-theme'); themeIcon.className = 'fa-solid fa-tree'; themeText.innerText = '暗色模式'; } 
-            else { htmlElement.setAttribute('data-theme', 'dark'); themeIcon.className = 'fa-solid fa-moon'; themeText.innerText = '亮色模式'; }
+            if (htmlElement.getAttribute('data-theme') === 'dark') {
+                htmlElement.removeAttribute('data-theme');
+                themeIcon.className = 'fa-solid fa-tree';
+                themeText.innerText = 'Dark Mode';
+            } else {
+                htmlElement.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fa-solid fa-moon';
+                themeText.innerText = 'Light Mode';
+            }
         });
     </script>
 </body>
