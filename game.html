@@ -1,24 +1,25 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game - The System</title>
+    <title>Christine's Portfolio - Outdown Style</title>
+    <!-- 引入 FontAwesome 图标库 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
+        /* ================= 全局变量与基础设置 ================= */
         :root {
             --bg-color: #fdf8f5;
             --text-main: #333;
             --text-muted: #888;
+            --sidebar-bg: transparent;
             --card-bg: #ffffff;
             --accent-color: #e8a8a8;
             --border-radius: 12px;
             --transition: all 0.3s ease;
-            --danger: #d9534f;
-            --success: #5cb85c;
-            --warning: #f0ad4e;
-            --info: #5bc0de;
         }
+
+        /* 暗黑模式变量 */
         [data-theme="dark"] {
             --bg-color: #1a1a1a;
             --text-main: #e0e0e0;
@@ -26,546 +27,386 @@
             --card-bg: #2a2a2a;
             --accent-color: #d17a7a;
         }
+
         * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
             font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
             transition: background-color 0.4s ease, color 0.4s ease;
-            display: flex; min-height: 100vh;
+            display: flex;
+            min-height: 100vh;
         }
+
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
-        .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
-        .sidebar-left {
-            width: 200px; flex-shrink: 0; display: flex; flex-direction: column;
-            align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh;
+
+        /* ================= 页面布局 ================= */
+        .layout {
+            display: flex;
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            gap: 30px;
         }
+
+        /* ================= 左侧边栏 ================= */
+        .sidebar-left {
+            width: 200px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 40px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+        }
+
         .avatar-box {
-            width: 120px; height: 120px; border-radius: 50%;
-            border: 3px dashed var(--accent-color); padding: 5px;
-            margin-bottom: 15px; transition: var(--transition);
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 3px dashed var(--accent-color);
+            padding: 5px;
+            margin-bottom: 15px;
+            transition: var(--transition);
+            background-color: #fff; /* 白色底以便透明图片显示 */
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        
+        /* 如果图片加载失败，这里会显示文字 */
+        .avatar-box img { 
+            width: 100%; 
+            height: 100%; 
+            border-radius: 50%; 
+            object-fit: contain; 
+            font-size: 12px;
+            color: #333;
+            text-align: center;
+        }
+
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
         .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
+
         .nav-menu { width: 100%; }
         .nav-menu a {
-            display: flex; align-items: center; gap: 15px;
-            padding: 12px 20px; color: var(--text-muted);
-            border-radius: 8px; transition: var(--transition); font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            color: var(--text-muted);
+            border-radius: 8px;
+            transition: var(--transition);
+            font-size: 0.95rem;
         }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); }
+        .nav-menu a:hover, .nav-menu a.active {
+            color: var(--accent-color);
+            background-color: rgba(232, 168, 168, 0.1);
+        }
         .nav-menu i { width: 20px; text-align: center; }
+
+        /* 暗黑模式按钮 */
         .theme-toggle {
-            margin-top: auto; cursor: pointer; display: flex; align-items: center;
-            gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition);
+            margin-top: auto;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-muted);
+            padding: 20px;
+            transition: var(--transition);
         }
         .theme-toggle:hover { color: var(--accent-color); }
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
+
+        /* ================= 中间内容区 ================= */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-top: 40px;
+        }
+
         .banner {
             background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
-            border-radius: var(--border-radius); padding: 30px; text-align: center;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            color: var(--text-main);
             border: 1px solid rgba(232, 168, 168, 0.3);
         }
         .banner h2 { font-weight: normal; margin-bottom: 5px; }
         .banner p { color: var(--text-muted); font-size: 0.9rem; }
+
         .article-card {
-            background: var(--card-bg); border-radius: var(--border-radius);
-            padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            display: flex; flex-direction: column; gap: 20px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            cursor: pointer;
         }
-        
-        /* 开始界面 */
-        .start-screen { text-align: center; padding: 40px 20px; }
-        .start-screen h1 { font-size: 2rem; margin-bottom: 20px; color: var(--accent-color); }
-        .start-screen p { color: var(--text-muted); margin-bottom: 15px; line-height: 1.8; max-width: 600px; margin-left: auto; margin-right: auto; }
-        .start-btn {
-            padding: 15px 50px; background-color: var(--accent-color); color: white;
-            border: none; border-radius: 30px; font-size: 1.2rem; cursor: pointer;
-            transition: var(--transition); margin-top: 30px;
-            box-shadow: 0 4px 15px rgba(232, 168, 168, 0.4);
+        .article-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
         }
-        .start-btn:hover { background-color: #d17a7a; transform: translateY(-3px); }
+        .article-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            transition: var(--transition);
+        }
+        .article-card:hover .article-title { color: var(--accent-color); }
+        .article-excerpt {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .article-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            border-top: 1px dashed #eee;
+            padding-top: 15px;
+        }
 
-        /* 状态栏 */
-        .stats-bar {
-            display: flex; flex-wrap: wrap; justify-content: space-between;
-            background: var(--bg-color); padding: 15px; border-radius: 8px;
-            font-weight: bold; font-size: 0.9rem; border: 1px dashed var(--accent-color);
-            gap: 8px; align-items: center;
+        /* ================= 右侧边栏 ================= */
+        .sidebar-right {
+            width: 280px;
+            flex-shrink: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-top: 40px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
         }
-        .stat-item { display: flex; align-items: center; gap: 5px; }
 
-        /* TIPS 弹窗 */
-        .tips-box {
-            background: rgba(91, 192, 222, 0.1);
-            border-left: 4px solid var(--info);
-            padding: 15px 20px; border-radius: 0 8px 8px 0;
-            font-size: 0.9rem; color: var(--text-main);
+        .widget {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+        }
+        .widget-title {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .widget-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 16px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
             margin-bottom: 10px;
         }
-        .tips-box i { color: var(--info); margin-right: 8px; }
+        .search-box input {
+            border: none;
+            background: transparent;
+            outline: none;
+            width: 100%;
+            padding: 5px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+        }
 
-        .story-text {
-            font-size: 1.05rem; line-height: 1.8; min-height: 140px;
-            padding: 15px; background: rgba(232, 168, 168, 0.05); border-radius: 8px;
-            white-space: pre-wrap;
+        .widget ul li { margin-bottom: 12px; }
+        .widget ul a {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
         }
-        .choices-container { display: flex; flex-direction: column; gap: 12px; }
-        .choice-btn {
-            padding: 15px 20px; background-color: var(--bg-color); color: var(--text-main);
-            border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;
-            cursor: pointer; transition: var(--transition); text-align: left;
+        .widget ul a:hover { color: var(--accent-color); padding-left: 5px;}
+
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
         }
-        .choice-btn:hover {
-            background-color: var(--accent-color); color: white;
-            border-color: var(--accent-color); transform: translateX(5px);
+        .tag {
+            padding: 4px 10px;
+            background: var(--bg-color);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            transition: var(--transition);
+            cursor: pointer;
         }
-        .choice-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .restart-btn {
-            align-self: center; padding: 12px 30px; background-color: var(--accent-color);
-            color: white; border: none; border-radius: 8px; font-size: 1.1rem;
-            cursor: pointer; transition: var(--transition); margin-top: 10px;
+        .tag:hover {
+            background: var(--accent-color);
+            color: white;
         }
-        .restart-btn:hover { background-color: #d17a7a; }
-        .text-danger { color: var(--danger); }
-        .text-success { color: var(--success); }
-        .text-warning { color: var(--warning); }
-        .sidebar-right {
-            width: 280px; flex-shrink: 0; display: flex; flex-direction: column;
-            gap: 20px; padding-top: 40px; position: sticky; top: 0; height: 100vh;
+
+        /* ================= 响应式设计 ================= */
+        @media (max-width: 1024px) {
+            .sidebar-right { display: none; }
         }
-        .widget { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-        .widget-title { font-size: 1rem; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-        .widget-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background-color: var(--accent-color); border-radius: 2px; }
-        @media (max-width: 1024px) { .sidebar-right { display: none; } }
         @media (max-width: 768px) {
             .layout { flex-direction: column; padding: 10px; gap: 10px; }
-            .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; }
+            .sidebar-left { 
+                width: 100%; height: auto; position: relative; flex-direction: row; 
+                justify-content: space-between; padding: 10px; align-items: center;
+            }
             .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
             .site-desc, .theme-toggle span { display: none; }
             .nav-menu { display: none; }
             .main-content { padding-top: 0; }
-            .stats-bar { flex-direction: column; gap: 8px; text-align: center; }
         }
     </style>
 </head>
 <body>
+
     <div class="layout">
+        <!-- ================= 左侧边栏 ================= -->
         <aside class="sidebar-left">
             <div class="avatar-box">
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar">
+                <!-- 乌萨奇头像 -->
+                <img src="https://img.nga.cn/attach/0/23042516524083794.jpg" alt="Usagi" onerror="this.src='https://api.dicebear.com/7.x/adventurer/svg?seed=Usagi'">
             </div>
             <div class="site-name">Christine</div>
             <div class="site-desc">bard '31</div>
+
             <nav class="nav-menu">
-                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+                <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
                 <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
                 <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
-                <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
+                <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
+
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">暗色模式</span>
+                <span id="themeText">Dark Mode</span>
             </div>
         </aside>
 
+        <!-- ================= 中间内容区 ================= -->
         <main class="main-content">
             <div class="banner">
-                <h2>Prison System Simulator</h2>
+                <h2>Welcome to My Portfolio</h2>
                 <p>CMSC 224: Computing and Incarceration</p>
             </div>
 
-            <!-- 开始界面 -->
-            <article class="article-card" id="startScreen">
-                <div class="start-screen">
-                    <h1>Welcome to the Prison System</h1>
-                    <p><strong>欢迎来到监狱系统模拟器。</strong></p>
-                    <p>在这里，你将随机体验一名美国罪犯的一生。</p>
-                    <p>你无法选择你的种族、年龄、出身背景，也无法选择你所在的州。系统将根据真实世界的统计数据，为你分配一个身份。</p>
-                    <p style="font-size: 0.9rem; color: var(--text-muted); margin-top: 20px;">
-                        提示：美国黑人仅占全国人口约 13%，却占被监禁人口的约 35%[citation:1]。黑人监禁率是白人的 4 倍[citation:3]。
-                    </p>
-                    <button class="start-btn" onclick="generateLife()">Generate My Life</button>
-                </div>
+            <article class="article-card">
+                <h3 class="article-title">Hi, I'm Christine!</h3>
+                <p class="article-excerpt">
+                    I am an undergraduate student at Bard College. This website is my final project for CMSC 224. 
+                    In this class, we explore the relationship between computing and incarceration.
+                </p>
+                <p class="article-excerpt" style="font-size: 0.85rem; color: #888;">
+                    *GenAI Disclaimer: All written content is my own. I used AI for coding assistance and layout debugging.
+                </p>
             </article>
-
-            <!-- 游戏界面 -->
-            <article class="article-card" id="gameScreen" style="display: none;">
-                <!-- 动态 TIPS 区域 -->
-                <div class="tips-box" id="tipsBox" style="display: none;">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span id="tipsText"></span>
-                </div>
-
-                <div class="stats-bar" id="statsBar">
-                    <span class="stat-item"><i class="fa-solid fa-user"></i> <span id="statRace"></span>, <span id="statAge"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-location-dot"></i> <span id="statState"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-tablet-screen-button"></i> <span id="statTablet"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-brain"></i> Mental: <span id="statMental"></span>%</span>
-                </div>
-                <div class="story-text" id="storyText"></div>
-                <div class="choices-container" id="choicesContainer"></div>
+            
+            <article class="article-card" style="margin-top: 20px;">
+                <h3 class="article-title">Explore My Work</h3>
+                <p class="article-excerpt">Use the navigation menu on the left to explore my readings, movie analyses, central theme, and the prison simulation game.</p>
             </article>
         </main>
 
+        <!-- ================= 右侧边栏 ================= -->
         <aside class="sidebar-right">
             <div class="widget">
                 <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="input keywords...">
+                    <input type="text" id="searchInput" placeholder="Search keywords...">
                     <i class="fa-solid fa-magnifying-glass" style="color: #888;"></i>
                 </div>
             </div>
+
             <div class="widget">
-                <div class="widget-title">digital literacy</div>
+                <div class="widget-title">Digital Literacy</div>
                 <ul>
-                    <li><a href="#">OS1：知识点梳理</a></li>
-                    <li><a href="#">mysql必知必会</a></li>
-                    <li><a href="#">built a AI robot for dad in Prison</a></li>
+                    <li><a href="#">OS1: Key Concepts Review</a></li>
+                    <li><a href="#">Must-Know MySQL</a></li>
+                    <li><a href="#">Built an AI Robot for Dad in Prison</a></li>
                 </ul>
             </div>
+
             <div class="widget">
-                <div class="widget-title">分类</div>
+                <div class="widget-title">Categories</div>
                 <div class="tags-container">
                     <span class="tag">C++ <small>19</small></span>
                     <span class="tag">AI <small>16</small></span>
                     <span class="tag">Blog <small>12</small></span>
+                    <span class="tag">CS146s <small>9</small></span>
+                    <span class="tag">Go <small>5</small></span>
                 </div>
             </div>
         </aside>
     </div>
 
+    <!-- ================= JavaScript 交互逻辑 ================= -->
     <script>
-        // ===== 暗黑模式 =====
+        // 1. 暗黑模式切换交互
         const themeBtn = document.getElementById('themeBtn');
         const themeIcon = document.getElementById('themeIcon');
         const themeText = document.getElementById('themeText');
         const htmlElement = document.documentElement;
+
         themeBtn.addEventListener('click', () => {
             if (htmlElement.getAttribute('data-theme') === 'dark') {
                 htmlElement.removeAttribute('data-theme');
                 themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = '暗色模式';
+                themeText.innerText = 'Dark Mode';
             } else {
                 htmlElement.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = '亮色模式';
+                themeText.innerText = 'Light Mode';
             }
         });
 
-        // ===== 州数据（参考真实平板/教育政策） =====
-        // 数据来源：Prison Policy Initiative 2024 (至少48州有平板，但多为付费通信)
-        const states = [
-            { name: 'California', tablet: 'Tablet (paid)', edu: 'Limited', tabletMod: 0 },
-            { name: 'Texas', tablet: 'Tablet (paid)', edu: 'Very Limited', tabletMod: -5 },
-            { name: 'New York', tablet: 'Tablet (paid)', edu: 'Moderate', tabletMod: 0 },
-            { name: 'Connecticut', tablet: 'Tablet (free)', edu: 'Limited', tabletMod: 5 },
-            { name: 'Arkansas', tablet: 'No Tablet', edu: 'None', tabletMod: -15 },
-            { name: 'Colorado', tablet: 'Tablet (law lib)', edu: 'Moderate', tabletMod: 5 },
-            { name: 'Massachusetts', tablet: 'Tablet (paid)', edu: 'Good', tabletMod: 0 },
-            { name: 'Pennsylvania', tablet: 'Tablet (paid)', edu: 'Limited', tabletMod: 0 }
-        ];
-
-        // ===== 游戏状态 =====
-        let playerState = {};
-        let currentTips = '';
-
-        // ===== DOM =====
-        const startScreen = document.getElementById('startScreen');
-        const gameScreen = document.getElementById('gameScreen');
-        const storyText = document.getElementById('storyText');
-        const choicesContainer = document.getElementById('choicesContainer');
-        const statRace = document.getElementById('statRace');
-        const statAge = document.getElementById('statAge');
-        const statState = document.getElementById('statState');
-        const statTablet = document.getElementById('statTablet');
-        const statMental = document.getElementById('statMental');
-        const tipsBox = document.getElementById('tipsBox');
-        const tipsText = document.getElementById('tipsText');
-
-        // ===== 1. 生成人生 =====
-        function generateLife() {
-            // 1. 随机种族（加权，体现系统性差异）
-            const rand = Math.random();
-            let race, raceMod, tip;
-            if (rand < 0.40) {
-                race = 'Black';
-                raceMod = { money: 50, mental: -10, bias: 2 };
-                tip = 'TIPS: 黑人占美国人口约13%，却占被监禁人口的约35%[citation:1]。黑人监禁率是白人的4倍[citation:3]。';
-            } else if (rand < 0.70) {
-                race = 'White';
-                raceMod = { money: 400, mental: 10, bias: 0 };
-                tip = 'TIPS: 白人占美国人口约63%，占监狱人口的约30%[citation:8]。但白人因保释制度和法律资源，往往获得更轻的判决。';
-            } else if (rand < 0.90) {
-                race = 'Hispanic';
-                raceMod = { money: 150, mental: 0, bias: 1 };
-                tip = 'TIPS: 拉丁裔监禁率与白人相近（约141 vs 149/10万），但在某些州面临更严格的移民拘留政策[citation:10]。';
-            } else {
-                race = 'Asian';
-                raceMod = { money: 300, mental: 5, bias: -1 };
-                tip = 'TIPS: 亚裔在美国监狱人口中占比极低（约2%），但“模范少数族裔”标签也掩盖了部分群体的司法困境[citation:2]。';
-            }
-
-            // 2. 随机年龄
-            const age = Math.floor(Math.random() * (55 - 18 + 1)) + 18;
-
-            // 3. 随机州
-            const state = states[Math.floor(Math.random() * states.length)];
-
-            // 4. 随机入狱前背景（决定能否通过学习改命）
-            const backgrounds = [
-                { label: '大学在读/毕业', eduLevel: 'high', mentalMod: 10, canLearn: true },
-                { label: '稳定工作经历', eduLevel: 'medium', mentalMod: 5, canLearn: true },
-                { label: '高中文凭', eduLevel: 'medium', mentalMod: 0, canLearn: true },
-                { label: '高中辍学/无业', eduLevel: 'low', mentalMod: -15, canLearn: false }
-            ];
-            // 种族影响背景概率：黑人更容易落入低教育/无业背景
-            let bg;
-            if (race === 'Black' && Math.random() < 0.5) {
-                bg = backgrounds[3]; // 高中辍学/无业
-            } else {
-                bg = backgrounds[Math.floor(Math.random() * backgrounds.length)];
-            }
-
-            // 5. 随机罪名
-            const crimes = [
-                'Drug Possession', 'Petty Theft', 'Assault', 'Robbery', 'Drug Trafficking'
-            ];
-            const crime = crimes[Math.floor(Math.random() * crimes.length)];
-
-            playerState = {
-                race, age, state, background: bg, crime,
-                money: raceMod.money,
-                mental: 100 + raceMod.mental + bg.mentalMod,
-                bias: raceMod.bias,
-                days: 0,
-                tabletMod: state.tabletMod,
-                canLearn: bg.canLearn
-            };
-            if (playerState.mental > 100) playerState.mental = 100;
-
-            currentTips = tip;
-
-            // 切换界面
-            startScreen.style.display = 'none';
-            gameScreen.style.display = 'flex';
-            updateStats();
-            loadNode('arrest');
-        }
-
-        // ===== 2. 更新状态栏 =====
-        function updateStats() {
-            statRace.innerText = playerState.race;
-            statAge.innerText = playerState.age;
-            statState.innerText = playerState.state.name;
-            statTablet.innerText = playerState.state.tablet;
-            statMental.innerText = playerState.mental;
-            statMental.className = playerState.mental <= 30 ? 'text-danger' : (playerState.mental <= 60 ? 'text-warning' : 'text-success');
-        }
-
-        // ===== 3. 显示 TIPS =====
-        function showTips(text) {
-            if (!text) { tipsBox.style.display = 'none'; return; }
-            tipsText.innerText = text;
-            tipsBox.style.display = 'block';
-        }
-
-        // ===== 4. 游戏节点 =====
-        const gameData = {
-            arrest: {
-                text: (s) => `你是一名 ${s.age} 岁的 ${s.race} 个体，生活在 ${s.state.name}。\n\n入狱前背景：${s.background.label}。\n\n你因 **${s.crime}** 被捕。公设辩护人看了你一眼，建议你认罪换取较轻刑期。\n\n${s.state.name} 的监狱平板政策：${s.state.tablet}。教育条件：${s.state.edu}。`,
-                choices: [
-                    { text: "认罪，尽快进入监狱服刑。", next: "prison_entry", effect: { mental: -10, days: 10 } },
-                    { text: "要求审判（风险高，但可能无罪）。", next: "trial", effect: { mental: -5 } }
-                ]
-            },
-            trial: {
-                text: (s) => {
-                    if (s.bias >= 1) {
-                        return "陪审团全是白人。法官冷冷地看着你。你被判处最高刑期。系统从未站在你这边。";
-                    } else {
-                        return "你的律师争取到了一个认罪协议。你避免了最高刑期，但仍然要服刑数年。";
-                    }
-                },
-                choices: [
-                    { text: "接受判决，进入监狱。", next: "prison_entry", effect: { mental: -10, days: 20 } }
-                ]
-            },
-            prison_entry: {
-                text: (s) => `你被转入 ${s.state.name} 的州立监狱。\n\n你注意到平板发放处排着长队。囚犯们告诉你，平板主要用于付费发邮件和听音乐，**教育软件几乎没有**。教育教室的门锁着，上面贴着“师资不足”。\n\n你的狱友告诉你这里的规则：“低头做人，或者找个靠山。”`,
-                choices: [
-                    { text: "尝试报名教育课程。", next: "edu_attempt" },
-                    { text: "远离麻烦，在院子里熬日子。", next: "survival_path", effect: { mental: -10 } },
-                    { text: "加入帮派寻求保护。", next: "gang_path", effect: { mental: -15 } }
-                ]
-            },
-            edu_attempt: {
-                text: (s) => {
-                    if (!s.canLearn) {
-                        return "你去找教育协调员。她翻了翻你的档案，叹了口气：“你连高中都没毕业，这里的课程你跟不上。而且平板要花钱买，你有钱吗？”\n\n你被赶了出来。你感到一阵熟悉的无力感——系统早就为你写好了结局。";
-                    } else if (s.tabletMod < 0) {
-                        return "你找到了教育协调员。她说：“我们这里没有平板可用于教育。只有纸质书，而且缺页严重。如果你真想学，只能靠自己。”\n\n你拿到一本残缺的编程入门书。你决定试试。";
-                    } else {
-                        return "教育协调员看了你的背景，点了点头：“你有基础，可以试试。不过平板要自己买，$200。课程是自学的，没人教你。”\n\n你摸了摸口袋里仅有的钱，犹豫了。";
-                    }
-                },
-                choices: (s) => {
-                    if (!s.canLearn) {
-                        return [
-                            { text: "放弃。也许这就是命。", next: "ending_broken", effect: { mental: -20 } },
-                            { text: "不甘心，去图书馆找书自学。", next: "self_study", effect: { mental: -5 } }
-                        ];
-                    } else if (s.tabletMod < 0) {
-                        return [
-                            { text: "拿着那本残缺的书，开始啃。", next: "coding_path", effect: { mental: 10 } },
-                            { text: "太难了，放弃。", next: "neutral_end", effect: { mental: -10 } }
-                        ];
-                    } else {
-                        return [
-                            { text: "花钱买平板，赌一把。", next: "coding_path", effect: { money: -200, mental: 15 } },
-                            { text: "太贵了。放弃学习，混日子。", next: "neutral_end", effect: { mental: -5 } }
-                        ];
-                    }
-                }
-            },
-            self_study: {
-                text: "你在监狱图书馆翻到一本 1990 年代的 C 语言教材。书页发黄，缺了第 3 章。你每天晚上借着走廊的灯光抄代码。你的狱友笑你疯了。",
-                choices: [
-                    { text: "坚持下去。", next: "coding_path_hard", effect: { mental: 5 } },
-                    { text: "把书扔了。不值得。", next: "ending_broken", effect: { mental: -15 } }
-                ]
-            },
-            coding_path: {
-                text: "几个月后，你写出了第一个能在平板上运行的小程序。一个简单的记账工具。你给狱友们看，他们第一次对你露出尊重的眼神。\n\n一个狱警路过，看了一眼屏幕。“你写的？”他问。",
-                choices: [
-                    { text: "点头。告诉他你全是自学的。", next: "ending_coder", effect: { mental: 15 } },
-                    { text: "把平板藏起来。不想惹麻烦。", next: "neutral_end", effect: { mental: -5 } }
-                ]
-            },
-            coding_path_hard: {
-                text: "你用了整整两年，才把那本残缺的书啃完。你没有平板，所有代码都写在卫生纸上。出狱那天，你口袋里装着一叠皱巴巴的纸。你不知道它们有没有用。",
-                choices: [
-                    { text: "带着它们走进社会。", next: "ending_coder_hard", effect: { mental: 10 } }
-                ]
-            },
-            survival_path: {
-                text: "你在院子里数着日子。每天醒来，吃饭，放风，睡觉。你的精神被磨平了。你不再想出去以后的事，因为想也没用。",
-                choices: [
-                    { text: "继续熬。", next: "neutral_end" },
-                    { text: "突然想试试学点什么。", next: "edu_attempt", effect: { mental: 5 } }
-                ]
-            },
-            gang_path: {
-                text: "你加入了帮派。你得到了保护，也失去了自由。他们让你运东西、传话、威胁新人。你活下来了，但你变成了自己曾经害怕的那种人。",
-                choices: [
-                    { text: "在一次冲突中动手，可能死在监狱里。", next: "ending_dead", effect: { mental: -30 } },
-                    { text: "找机会脱离帮派，重新做人。", next: "neutral_end", effect: { mental: -10 } }
-                ]
-            },
-            // ===== 结局 =====
-            ending_dead: {
-                text: (s) => `💀 结局：死于监狱\n\n在一次帮派冲突中，你被刺伤。监狱医务室没能救回你。你死在了 ${s.state.name} 的监狱里，编号是你最后的身份。\n\n系统没有记住你的名字。它只记录了你死的那天，监狱的死亡率又上升了 0.01%。`,
-                isEnd: true
-            },
-            ending_coder: {
-                text: (s) => `🎉 结局：逆天改命\n\n狱警把你的作品报了上去。一个非营利组织联系了你，提供出狱后的编程培训。你出狱那天，口袋里没有钱，但脑子里有代码。\n\n三年后，你在一家小公司做开发。没人问你坐过牢。他们只问你写过的代码。\n\n你活下来了。你赢了。但你知道，大多数人没有你这么幸运。`,
-                isEnd: true
-            },
-            ending_coder_hard: {
-                text: (s) => `🌟 结局：卫生纸上的代码\n\n出狱后，你把那些皱巴巴的卫生纸拿给一家社区学院的老师看。她看了很久，说：“你愿意来上课吗？我们可以帮你申请助学金。”\n\n你从社区大学读起，后来转学到四年制大学。你走得比所有人都慢，但你走出来了。\n\n你的故事被写进了当地的报纸。标题是：《他用卫生纸学会了编程》。`,
-                isEnd: true
-            },
-            ending_broken: {
-                text: (s) => `💔 结局：被系统碾碎\n\n你放弃了。教育课程进不去，平板买不起，工作没人要。你每天坐在院子里，盯着围墙上的铁丝网。\n\n出狱那天，你站在监狱门口，不知道往哪走。你身上有 $${s.money}，一张出狱证明，和一个没人愿意看的犯罪记录。\n\n系统没有杀死你。它只是让你活着，但不再有任何可能。`,
-                isEnd: true
-            },
-            neutral_end: {
-                text: (s) => `😐 结局：幸存者\n\n你在 ${s.state.name} 的监狱里待了 ${s.days} 天。你没有死，也没有变好。你只是熬过来了。\n\n出狱时，你拿着一张某非营利组织发的公交卡。你自由了。但你不知道该去哪里。\n\n系统没有毁掉你。但它也没有给你任何东西。`,
-                isEnd: true
-            }
-        };
-
-        // ===== 5. 加载节点 =====
-        function loadNode(key) {
-            const node = gameData[key];
-            if (!node) return;
-
-            // 在特定节点显示 TIPS
-            if (key === 'arrest') {
-                showTips(currentTips);
-            } else if (key === 'edu_attempt') {
-                showTips('TIPS: 约40%的州和联邦囚犯没有高中文凭[citation:5]。监狱教育项目能显著降低再犯率：完成副学士学位的再犯率仅13.7%，而总体再犯率约76%[citation:13]。但只有少数人有机会获得这样的教育。');
-            } else if (key === 'coding_path' || key === 'coding_path_hard') {
-                showTips('TIPS: 至少48个州有监狱平板，但平板主要用于付费通信和娱乐，教育功能极其有限[citation:11]。平板是监狱的商业模式，不是教育工具。');
-            } else {
-                showTips(null);
-            }
-
-            // 推进天数
-            if (!node.isEnd && key !== 'arrest') playerState.days += 5;
-
-            // 动态文本
-            storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
-
-            // 精神崩溃
-            if (playerState.mental <= 0 && !node.isEnd) {
-                storyText.innerText = "你的心理健康归零。你在狱中彻底崩溃，被转入精神病房。系统没有杀死你，但它拿走了你最后一点东西。";
-                renderChoices([{ text: "结束。", next: "ending_broken" }]);
-                return;
-            }
-
-            updateStats();
-            const choices = typeof node.choices === 'function' ? node.choices(playerState) : node.choices;
-            renderChoices(choices, node.isEnd);
-        }
-
-        // ===== 6. 渲染选项 =====
-        function renderChoices(choices, isEnd = false) {
-            choicesContainer.innerHTML = '';
-            if (isEnd) {
-                const btn = document.createElement('button');
-                btn.className = 'restart-btn';
-                btn.innerText = 'Play Again / 重新开始';
-                btn.onclick = () => {
-                    startScreen.style.display = 'block';
-                    gameScreen.style.display = 'none';
-                    tipsBox.style.display = 'none';
-                };
-                choicesContainer.appendChild(btn);
-                return;
-            }
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.className = 'choice-btn';
-                btn.innerText = choice.text;
-                btn.onclick = () => {
-                    if (choice.effect) {
-                        if (choice.effect.mental) playerState.mental += choice.effect.mental;
-                        if (choice.effect.money) playerState.money += choice.effect.money;
-                        if (choice.effect.days) playerState.days += choice.effect.days;
-                    }
-                    if (playerState.mental > 100) playerState.mental = 100;
-                    if (playerState.money < 0) playerState.money = 0;
-                    updateStats();
-                    btn.disabled = true;
-                    setTimeout(() => loadNode(choice.next), 250);
-                };
-                choicesContainer.appendChild(btn);
-            });
-        }
-
-        // ===== 搜索（保留） =====
+        // 2. 实时搜索过滤交互
         const searchInput = document.getElementById('searchInput');
         const articleCards = document.querySelectorAll('.article-card');
+
         searchInput.addEventListener('input', (e) => {
-            const t = e.target.value.toLowerCase();
+            const searchText = e.target.value.toLowerCase();
+
             articleCards.forEach(card => {
-                card.style.display = card.innerText.toLowerCase().includes(t) ? 'block' : 'none';
+                const title = card.querySelector('.article-title').innerText.toLowerCase();
+                const excerpt = card.querySelector('.article-excerpt').innerText.toLowerCase();
+                
+                if (title.includes(searchText) || excerpt.includes(searchText)) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.4s ease forwards';
+                } else {
+                    card.style.display = 'none';
+                }
             });
         });
+
+        const style = document.createElement('style');
+        style.innerHTML = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
     </script>
 </body>
 </html>
