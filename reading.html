@@ -19,19 +19,26 @@
         .nav-menu { width: 100%; } .nav-menu a { display: flex; align-items: center; gap: 15px; padding: 12px 20px; color: var(--text-muted); border-radius: 8px; transition: var(--transition); font-size: 0.95rem; }
         .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); } .nav-menu i { width: 20px; text-align: center; }
         .theme-toggle { margin-top: auto; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition); }
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
-        .banner { background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05)); border-radius: var(--border-radius); padding: 30px; text-align: center; color: var(--text-main); border: 1px solid rgba(232, 168, 168, 0.3); }
+        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; padding-bottom: 60px; }
+        .banner { background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05)); border-radius: var(--border-radius); padding: 30px; text-align: center; color: var(--text-main); border: 1px solid rgba(232, 168, 168, 0.3); margin-bottom: 10px;}
+        
+        /* 新增：章节标题样式 */
+        .section-title { font-size: 1.5rem; color: var(--accent-color); margin: 30px 0 10px 0; padding-bottom: 8px; border-bottom: 2px solid rgba(232, 168, 168, 0.3); font-weight: bold; }
+        
         .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); cursor: pointer; }
         .article-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-        .article-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; transition: var(--transition); }
+        .article-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; transition: var(--transition); }
         .article-excerpt { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6; }
+        
         @media (max-width: 768px) { .layout { flex-direction: column; padding: 10px; gap: 10px; } .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } .site-desc, .theme-toggle span { display: none; } .nav-menu { display: none; } .main-content { padding-top: 0; } }
     </style>
 </head>
 <body>
     <div class="layout">
         <aside class="sidebar-left">
-            <div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine31" alt="Avatar"></div>
+            <!-- 修改了头像的 seed 为 Mei，风格更贴近亚裔女孩 -->
+            <div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar"></div>
             <div class="site-name">Christine</div><div class="site-desc">Bard College '31</div>
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
@@ -49,101 +56,98 @@
                 <p>Articles I have read for CMSC 224</p>
             </div>
 
-            <!-- Week 1 -->
+            <!-- 第一部分：Understanding the Current System: Incentives and Exploitation -->
+            <h2 class="section-title">Part 1: Understanding the Current System</h2>
+
             <article class="article-card">
-                <h3 class="article-title">Week 1: Introduction to Computing Ethics</h3>
-                <p class="article-excerpt">Foundational reading on the ethical responsibilities of computer scientists in modern society.</p>
+                <h3 class="article-title">Week 1: Course Introduction</h3>
+                <p class="article-excerpt">Overview of the course and introduction to the intersection of computing and the carceral state.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 2 -->
             <article class="article-card">
-                <h3 class="article-title">Week 2: The Digital Divide</h3>
-                <p class="article-excerpt">Exploring how access to technology and the internet exacerbates existing social inequalities.</p>
+                <h3 class="article-title">Week 2: Background: Incarceration in the U.S.</h3>
+                <p class="article-excerpt">Historical context and the current landscape of mass incarceration.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 3 -->
             <article class="article-card">
-                <h3 class="article-title">Week 3: Algorithmic Bias</h3>
-                <p class="article-excerpt">Case studies on how machine learning models can perpetuate racial and gender bias in criminal justice systems.</p>
+                <h3 class="article-title">Week 3: The Prison Industrial Complex</h3>
+                <p class="article-excerpt">Exploring the economic and political relationships that fuel the growth of the prison system.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 4 -->
             <article class="article-card">
-                <h3 class="article-title">Week 4: Data Privacy in the Digital Age</h3>
-                <p class="article-excerpt">Understanding the implications of data collection and surveillance on individual autonomy.</p>
+                <h3 class="article-title">Week 4: Tech in Prisons/Jails and Profit Exploitation</h3>
+                <p class="article-excerpt">Examining how technology is used to generate revenue through fees and exploitative contracts.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 5 -->
             <article class="article-card">
                 <h3 class="article-title">Week 5: Prison/Jail-Issued Tablets</h3>
                 <p class="article-excerpt">My reflection on how tablets are used as tools for surveillance and profit rather than education.</p>
                 <a href="https://www.prisonpolicy.org/" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 6 -->
+
+            <!-- 第二部分：How Computing Impacts Experiences of Incarceration -->
+            <h2 class="section-title">Part 2: How Computing Impacts Experiences</h2>
+
             <article class="article-card">
-                <h3 class="article-title">Week 6: Open Source and Social Good</h3>
-                <p class="article-excerpt">How open-source software communities are contributing to public interest technology and civic engagement.</p>
+                <h3 class="article-title">Week 6: Cell Phones, Internet and Social Media Pt. 1</h3>
+                <p class="article-excerpt">The implications of contraband cell phones and access to the outside world.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 7 -->
             <article class="article-card">
-                <h3 class="article-title">Week 7: Privacy & Surveillance</h3>
+                <h3 class="article-title">Week 7: Cell Phones, Internet and Social Media Pt. 2</h3>
                 <p class="article-excerpt">Analyzing how constant digital monitoring impacts the mental health of incarcerated individuals.</p>
                 <a href="你的文章链接" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 8 -->
             <article class="article-card">
-                <h3 class="article-title">Week 8: Access to Education in Prisons</h3>
-                <p class="article-excerpt">The role of technology in expanding educational opportunities for incarcerated people.</p>
+                <h3 class="article-title">Week 8: Privacy & Surveillance</h3>
+                <p class="article-excerpt">Understanding the extent and ethics of digital surveillance within correctional facilities.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 9 -->
             <article class="article-card">
-                <h3 class="article-title">Week 9: Tech Workers and Unionization</h3>
-                <p class="article-excerpt">The ethical debates and labor movements surrounding big tech companies and their workers.</p>
+                <h3 class="article-title">Week 9: Digital Literacy during Incarceration & Reentry</h3>
+                <p class="article-excerpt">The challenges of navigating digital spaces post-incarceration and programs addressing the gap.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 10 -->
+
+            <!-- 第三部分：How Incarceration Impacts Participation in Computing -->
+            <h2 class="section-title">Part 3: Incarceration Impacts on Computing</h2>
+
             <article class="article-card">
-                <h3 class="article-title">Week 10: Environmental Impact of Computing</h3>
-                <p class="article-excerpt">Examining the carbon footprint of data centers and the environmental cost of artificial intelligence.</p>
+                <h3 class="article-title">Week 10: Technology for Education</h3>
+                <p class="article-excerpt">The role of digital tools in expanding educational opportunities within prison walls.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 11 -->
             <article class="article-card">
-                <h3 class="article-title">Week 11: The Gig Economy and Algorithms</h3>
-                <p class="article-excerpt">How algorithmic management affects the rights and well-being of gig workers worldwide.</p>
+                <h3 class="article-title">Week 11: Learning STEM while Incarcerated</h3>
+                <p class="article-excerpt">Challenges and successes in teaching science, technology, engineering, and math in prisons.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 12 -->
             <article class="article-card">
-                <h3 class="article-title">Week 12: Accessibility and Inclusive Design</h3>
-                <p class="article-excerpt">The importance of designing technology that is accessible to people with disabilities.</p>
+                <h3 class="article-title">Week 12: Computing Higher Education in Prison</h3>
+                <p class="article-excerpt">Expanding access to college-level computer science courses for incarcerated students.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 13 -->
             <article class="article-card">
-                <h3 class="article-title">Week 13: Misinformation and Social Media</h3>
-                <p class="article-excerpt">How social media platforms amplify misinformation and what technologists can do to combat it.</p>
+                <h3 class="article-title">Week 13: Vocational Training for Computing Careers</h3>
+                <p class="article-excerpt">Preparing individuals for tech-adjacent jobs through practical skill-building and certifications.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
-            <!-- Week 14 -->
             <article class="article-card">
-                <h3 class="article-title">Week 14: Final Reflections on Computing Ethics</h3>
-                <p class="article-excerpt">Synthesizing the semester's lessons and considering our future responsibilities as tech professionals.</p>
+                <h3 class="article-title">Week 14: Remote Work During Incarceration</h3>
+                <p class="article-excerpt">Exploring the potential of remote employment to provide fair wages and job readiness.</p>
                 <a href="#" target="_blank" style="color: var(--accent-color); font-weight: bold;">Read the Article ↗</a>
             </article>
 
