@@ -557,4 +557,117 @@
             gang_path: {
                 text: "You join a gang. You gain protection, but lose your freedom. They make you run items, pass messages, intimidate newcomers. You survive, but you've become the kind of person you once feared.",
                 choices: [
-                    { text: "Get involved in a
+                    { text: "Get involved in a conflict. Might die in prison.", next: "ending_dead", effect: { mental: -30 } },
+                    { text: "Find a way out of the gang and start over.", next: "neutral_end", effect: { mental: -10 } }
+                ]
+            },
+            // ===== Endings =====
+            ending_dead: {
+                text: (s) => `💀 ENDING: DEAD IN PRISON\n\nYou are stabbed in a gang conflict. The prison infirmary fails to save you. You die in a ${s.state.name} prison, your number as your final identity.\n\nThe system doesn't remember your name. It only records that on the day you died, the prison mortality rate rose by 0.01%.`,
+                isEnd: true
+            },
+            ending_coder: {
+                text: (s) => `🎉 ENDING: DEFIED THE ODDS\n\nYou are released after serving your sentence. With the skills you learned inside, you land a junior developer job at a small company. No one asks about your record—they only care about your code.\n\nYou broke the cycle. But you know that thousands of others weren't as lucky.`,
+                isEnd: true
+            },
+            ending_coder_hard: {
+                text: (s) => `🌟 ENDING: BARELY MADE IT\n\nYou leave prison with a few crumpled notes and a lot of doubt. But you find a community college that accepts you. You start at the bottom and work your way up. It's hard—harder than for anyone else—but you make it.\n\nYou're proof that self-study can work, even when everything is against you.`,
+                isEnd: true
+            },
+            ending_prison_tutor: {
+                text: (s) => `🏛️ ENDING: THE PRISON TUTOR\n\nYou become a tutor in the prison education program. You teach other inmates what you learned. Your life is confined, but your mind is free. You've found meaning inside these walls.\n\nSome of your students will get out. Some won't. But they'll carry a piece of you with them.`,
+                isEnd: true
+            },
+            ending_life_inside: {
+                text: (s) => `🔒 ENDING: LOST IN THE SYSTEM\n\nYou never leave. You keep learning, keep coding, keep hoping. But the walls are always there. You spend the rest of your life in the system, a forgotten genius with no way out.\n\nYour story is a statistic. No one will remember your name.`,
+                isEnd: true
+            },
+            ending_broken: {
+                text: (s) => `💔 ENDING: CRUSHED BY THE SYSTEM\n\nYou give up. Education programs are full, tablets are expensive, jobs reject you. Every day you sit in the yard, staring at the razor wire.\n\nOn the day you leave, you stand at the prison gate, not knowing where to go. You have $${s.money}, a release certificate, and a criminal record no one wants to see.\n\nThe system didn't kill you. It just let you live, without possibility.`,
+                isEnd: true
+            },
+            neutral_end: {
+                text: (s) => `😐 ENDING: SURVIVOR\n\nYou spend ${s.days} days in a ${s.state.name} prison. You didn't die, but you didn't get better. You just endured.\n\nAt release, you're given a bus pass from a non-profit. You're free. But you don't know where to go.\n\nThe system didn't destroy you. But it didn't give you anything either.`,
+                isEnd: true
+            }
+        };
+
+        // ===== Load Node =====
+        function loadNode(key) {
+            const node = gameData[key];
+            if (!node) return;
+
+            if (key === 'arrest') {
+                showTips(currentTips);
+            } else if (key === 'edu_attempt') {
+                showTips('TIPS: About 40% of prisoners lack a high school diploma. Structured programs like CS1 dramatically improve outcomes, but are rare and depend heavily on state funding and policy.');
+            } else if (key === 'structured_path') {
+                showTips('TIPS: Programs like the CS1 course at San Quentin (California) are evidence-based and well-structured. But they depend on funding, staff, and political will. Most states don\'t have them.');
+            } else if (key === 'self_study_path') {
+                showTips('TIPS: Self-study is the hardest path. Prison libraries are often outdated and underfunded. Many inmates report having no access to modern educational materials.');
+            } else {
+                showTips(null);
+            }
+
+            if (!node.isEnd && key !== 'arrest') playerState.days += 5;
+
+            storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
+
+            if (playerState.mental <= 0 && !node.isEnd) {
+                storyText.innerText = "Your mental health hits zero. You completely break down in prison and are transferred to the psychiatric ward. The system didn't kill you, but it took the last thing you had.";
+                renderChoices([{ text: "End.", next: "ending_broken" }]);
+                return;
+            }
+
+            updateStats();
+            const choices = typeof node.choices === 'function' ? node.choices(playerState) : node.choices;
+            renderChoices(choices, node.isEnd);
+        }
+
+        // ===== Render Choices =====
+        function renderChoices(choices, isEnd = false) {
+            choicesContainer.innerHTML = '';
+            if (isEnd) {
+                const btn = document.createElement('button');
+                btn.className = 'restart-btn';
+                btn.innerText = 'Play Again';
+                btn.onclick = () => {
+                    startScreen.style.display = 'block';
+                    gameScreen.style.display = 'none';
+                    tipsBox.style.display = 'none';
+                };
+                choicesContainer.appendChild(btn);
+                return;
+            }
+            choices.forEach(choice => {
+                const btn = document.createElement('button');
+                btn.className = 'choice-btn';
+                btn.innerText = choice.text;
+                btn.onclick = () => {
+                    if (choice.effect) {
+                        if (choice.effect.mental) playerState.mental += choice.effect.mental;
+                        if (choice.effect.money) playerState.money += choice.effect.money;
+                        if (choice.effect.days) playerState.days += choice.effect.days;
+                    }
+                    if (playerState.mental > 100) playerState.mental = 100;
+                    if (playerState.money < 0) playerState.money = 0;
+                    updateStats();
+                    btn.disabled = true;
+                    setTimeout(() => loadNode(choice.next), 250);
+                };
+                choicesContainer.appendChild(btn);
+            });
+        }
+
+        // ===== Search =====
+        const searchInput = document.getElementById('searchInput');
+        const articleCards = document.querySelectorAll('.article-card');
+        searchInput.addEventListener('input', (e) => {
+            const t = e.target.value.toLowerCase();
+            articleCards.forEach(card => {
+                card.style.display = card.innerText.toLowerCase().includes(t) ? 'block' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
