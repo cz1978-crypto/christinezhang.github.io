@@ -1,15 +1,21 @@
 # christinecmsc224
 
 Week 1:
-Figured out how to add collaborators.
+Chatted with Emma and decided to create my own blog. 
 Browsed some examples of other people's personal websites.
-Looked at the personal blog websites of Emma, Annabel
 
 Week 2:
-create pink background with different sections
-Created several sections: Movies, Readings, Theme, and Home.
-Added the movies I've watched to the Movie section, and placed reading materials in the Reading section.
+Created a pink background with different sections.
+Set up several sections: Movies, Readings, Theme, and Home.
+Added the movies I’ve watched to the "Movies" section and placed reading materials in the "Readings" section.
 
 Week 3:
-Consider to create a game like The Sims
-This game will include some knowledge I learned in Emma‘s course
+Nothing on GitHub, but a new idea...
+Considering the creation of a game similar to The Sims.
+This game will incorporate some of the knowledge I’ve gained from the course
+Want more people to reflect on what it’s like to learn while in prison. 
+
+Week 4: 
+Started working on the game
+New ideas again：could I potentially add more perspectives, such as that of a prison educator?
+complete more requirement of project
