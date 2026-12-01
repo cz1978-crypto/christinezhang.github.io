@@ -70,7 +70,7 @@
         }
         .theme-toggle:hover { color: var(--accent-color); }
         
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; padding-bottom: 40px;}
         .banner {
             background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
             border-radius: var(--border-radius); padding: 30px; text-align: center;
@@ -211,14 +211,14 @@
                         <!-- 学生/囚犯视角 -->
                         <div class="perspective-card" onclick="startStudentGame()">
                             <i class="fa-solid fa-user-injured"></i>
-                            <h3>Student Perspective</h3>
+                            <h3>Incarcerated Person</h3>
                             <p>You are a random individual caught in the system. Experience the struggle of mass incarceration, learning inside, and trying to survive.</p>
                         </div>
                         
                         <!-- 教育者视角 -->
                         <div class="perspective-card" onclick="startEducatorGame()">
                             <i class="fa-solid fa-chalkboard-user"></i>
-                            <h3>Educator Perspective</h3>
+                            <h3>Educator</h3>
                             <p>You are a teacher trying to run a CS1 program inside a prison. Fight against bureaucracy and hopelessness to bring education to the incarcerated.</p>
                         </div>
 
@@ -232,7 +232,7 @@
                 </div>
             </article>
 
-            <!-- 学生视角游戏界面 -->
+            <!-- 囚犯视角游戏界面 -->
             <article class="article-card" id="studentGameScreen" style="display: none;">
                 <div class="tips-box" id="tipsBox" style="display: none;">
                     <i class="fa-solid fa-circle-info"></i>
@@ -254,7 +254,7 @@
             <article class="article-card" id="educatorGameScreen" style="display: none;">
                 <div class="tips-box" style="display: block;">
                     <i class="fa-solid fa-circle-info"></i>
-                    <span>TIPS: Prison education programs like CS1 reduce recidivism by up to 43%, but face massive budget cuts and staffing shortages.</span>
+                    <span id="eduStateDisplay"></span>
                 </div>
 
                 <div class="story-text" id="eduStoryText"></div>
@@ -265,7 +265,7 @@
             <article class="article-card" id="managerGameScreen" style="display: none;">
                 <div class="tips-box" style="display: block;">
                     <i class="fa-solid fa-circle-info"></i>
-                    <span>TIPS: The prison industrial complex often incentivizes cheap labor over rehabilitation. Alabama's "Solutions" and similar systems reflect the darkest sides of corrections.</span>
+                    <span id="mgrRoleDisplay"></span>
                 </div>
 
                 <div class="stats-bar" id="managerStatsBar">
@@ -331,7 +331,29 @@
         function startEducatorGame() {
             perspectiveScreen.style.display = 'none';
             educatorGameScreen.style.display = 'flex';
-            eduState = { budget: 100, morale: 100 };
+            
+            // 随机分配一个州
+            const states = [
+                { name: 'California', hasCS1: true },
+                { name: 'Texas', hasCS1: false },
+                { name: 'New York', hasCS1: false },
+                { name: 'Connecticut', hasCS1: false },
+                { name: 'Arkansas', hasCS1: false },
+                { name: 'Colorado', hasCS1: false },
+                { name: 'Massachusetts', hasCS1: true },
+                { name: 'Pennsylvania', hasCS1: false }
+            ];
+            const randomState = states[Math.floor(Math.random() * states.length)];
+            
+            eduState = { budget: 100, morale: 100, state: randomState.name, hasCS1: randomState.hasCS1 };
+            
+            // 根据州更新提示语
+            if (eduState.hasCS1) {
+                document.getElementById('eduStateDisplay').innerText = `TIPS: You are an educator in ${eduState.state}. Good news: This state has an established CS1 program framework, making it slightly easier to start.`;
+            } else {
+                document.getElementById('eduStateDisplay').innerText = `TIPS: You are an educator in ${eduState.state}. Warning: This state lacks a formal CS1 infrastructure. You will face more red tape.`;
+            }
+            
             loadEduNode('edu_start');
         }
 
@@ -343,7 +365,7 @@
         }
 
         // ==========================================
-        // ===== 一、学生/囚犯视角核心逻辑 =====
+        // ===== 一、囚犯视角核心逻辑 =====
         // ==========================================
         const states = [
             { name: 'California', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: true },
@@ -609,20 +631,25 @@
         // ==========================================
         // ===== 二、教育者视角核心逻辑 =====
         // ==========================================
-        let eduState = { budget: 100, morale: 100 };
+        let eduState = { budget: 100, morale: 100, state: '', hasCS1: false };
         const eduStoryText = document.getElementById('eduStoryText');
         const eduChoicesContainer = document.getElementById('eduChoicesContainer');
 
         const eduData = {
             edu_start: {
-                text: "You are an educator assigned to a state penitentiary in California. You want to start a CS1 coding program, but the warden is skeptical. You have limited budget and morale.",
+                text: (s) => `You are an educator assigned to a state penitentiary in ${s.state}. You want to start a CS1 coding program, but the warden is skeptical. You have limited budget and morale.`,
                 choices: [
                     { text: "Pitch the program to the warden.", next: "edu_warden" },
                     { text: "Go directly to the inmates and recruit.", next: "edu_recruit" }
                 ]
             },
             edu_warden: {
-                text: (s) => "The warden says: 'Coding? These inmates need discipline, not laptops. You can have $20 for the whole year.' (Budget: " + s.budget + ")",
+                text: (s) => {
+                    if (s.hasCS1) {
+                        return `The warden says: 'Coding? Well, the state already has a framework for this, so I guess I have to let you try. But I'm only giving you $20.' (Budget: ${s.budget})`;
+                    }
+                    return `The warden says: 'Coding? These inmates need discipline, not laptops. We don't have any programs for this. You can have $20 for the whole year.' (Budget: ${s.budget})`;
+                },
                 choices: [
                     { text: "Accept the budget and try to find donated laptops.", next: "edu_donations", effect: { budget: -20, morale: -10 } },
                     { text: "Argue back about the 43% recidivism reduction.", next: "edu_argue" }
@@ -716,6 +743,7 @@
         const mgrChoicesContainer = document.getElementById('mgrChoicesContainer');
         const mgrSecurity = document.getElementById('mgrSecurity');
         const mgrBudget = document.getElementById('mgrBudget');
+        const mgrRoleDisplay = document.getElementById('mgrRoleDisplay');
 
         const mgrData = {
             mgr_start: {
@@ -728,7 +756,10 @@
             
             // --- 狱警分支 (Guard) ---
             guard_start: {
-                text: (s) => "You are a correctional officer. You didn't go to college; this job pays the bills. Today, an inmate asks to use a tablet for a coding class. The rulebook says 'no unauthorized tech', but the educator says it's legit. What do you do? (Control: " + s.security + "%)",
+                text: (s) => {
+                    mgrRoleDisplay.innerText = "TIPS: You are a Correctional Officer (Guard). You didn't go to college; this job pays the bills. Today, an inmate asks to use a tablet for a coding class.";
+                    return `The rulebook says 'no unauthorized tech', but the educator says it's legit. What do you do? (Control: ${s.security}%)`;
+                },
                 choices: [
                     { text: "Help the inmate. Break the small rule for education.", next: "guard_help", effect: { security: -10 } },
                     { text: "Report the inmate. Rules are rules.", next: "guard_strict", effect: { security: 10 } }
@@ -742,9 +773,12 @@
                 ]
             },
             guard_strict: {
-                text: (s) => "You report them. The inmate is sent to solitary confinement. The educator is furious. To assert dominance in the block, you decide to violently discipline a rowdy inmate. (Alabama Solution)",
+                text: (s) => {
+                    mgrRoleDisplay.innerText = "TIPS: The 'Alabama Solution' refers to brutal, violent enforcement tactics used to maintain control.";
+                    return "You report them. The inmate is sent to solitary confinement. The educator is furious. To assert dominance in the block, you decide to violently discipline a rowdy inmate. What do you do?";
+                },
                 choices: [
-                    { text: "Beat the inmate in front of others.", next: "guard_bad_end", effect: { security: -10 } },
+                    { text: "Beat the inmate in front of others (Alabama Solution).", next: "guard_bad_end", effect: { security: -10 } },
                     { text: "De-escalate and let the warden handle it.", next: "guard_neutral_end", effect: { security: 5 } }
                 ]
             },
@@ -773,7 +807,10 @@
 
             // --- 典狱长分支 (Warden) ---
             warden_start: {
-                text: (s) => "You are the Warden. A corporate contractor offers you a massive bribe: If you assign inmates to work in their call center for $1/hour, you get a cut. Alternatively, you can fund a real CS education program. (Budget: $" + s.budget + ")",
+                text: (s) => {
+                    mgrRoleDisplay.innerText = "TIPS: You are the Warden. You must balance the prison's budget, security, and the moral implications of the Prison Industrial Complex.";
+                    return `A corporate contractor offers you a massive bribe: If you assign inmates to work in their call center for $1/hour, you get a cut. Alternatively, you can fund a real CS education program. (Budget: $${s.budget})`;
+                },
                 choices: [
                     { text: "Take the bribe. Let's maximize profit (PIC).", next: "warden_pic", effect: { budget: 2000, security: -10 } },
                     { text: "Reject the bribe. Focus on real education.", next: "warden_edu", effect: { budget: -300, security: -5 } }
@@ -824,6 +861,12 @@
             const node = mgrData[key];
             if (!node) return;
             updateMgrStats();
+            
+            // 每次进入新节点时，重置/更新提示文本
+            if (key !== 'guard_start' && key !== 'warden_start' && key !== 'guard_strict') {
+                mgrRoleDisplay.innerText = "TIPS: The prison industrial complex often incentivizes cheap labor over rehabilitation. Alabama's 'Solutions' and similar systems reflect the darkest sides of corrections.";
+            }
+
             mgrStoryText.innerText = typeof node.text === 'function' ? node.text(mgrState) : node.text;
             renderMgrChoices(node.choices, node.isEnd);
         }
