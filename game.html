@@ -191,7 +191,7 @@
             </nav>
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">Dark Mode</span>
+                <span id="themeText">Night Mode</span>
             </div>
         </aside>
 
@@ -308,11 +308,11 @@
             if (htmlElement.getAttribute('data-theme') === 'dark') {
                 htmlElement.removeAttribute('data-theme');
                 themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Dark Mode';
+                themeText.innerText = 'Night Mode';
             } else {
                 htmlElement.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Light Mode';
+                themeText.innerText = 'Day Mode';
             }
         });
 
@@ -418,7 +418,7 @@
             const startAge = Math.floor(Math.random() * (22 - 15 + 1)) + 15;
             const state = states[Math.floor(Math.random() * states.length)];
 
-            // ===== 随机生成具体的背景故事 (呼应你的要求) =====
+            // ===== 随机生成具体的背景故事 =====
             const backstories = [
                 {
                     text: `You grew up in a low-income family in ${state.name}. Your parents worked multiple jobs but could barely put food on the table. To help out, you started selling drugs on the street corner.`,
@@ -439,7 +439,7 @@
                     crime: 'Drug Possession',
                     mentalMod: -5,
                     label: 'Middle Class / Bad Influence',
-                    tipAdd: 'Addiction doesn't discriminate by class, but wealthier families can afford better lawyers.'
+                    tipAdd: 'Addiction doesn\'t discriminate by class, but wealthier families can afford better lawyers.'
                 },
                 {
                     text: `You were falsely accused. You were just in the wrong place at the wrong time, but your overworked public defender told you to take a plea deal.`,
@@ -520,7 +520,8 @@
                         sentence = sentences[Math.floor(Math.random() * sentences.length)];
                     }
                     s.sentence = sentence;
-                    s.canLearn = s.background.canLearn && sentence.canLearn;
+                    // 修复：直接使用刑期的 canLearn
+                    s.canLearn = sentence.canLearn;
                     updateStats();
                     return `The judge hands down your sentence: **${s.sentence.label}**.\n\nYou will be serving time in ${s.state.name}.`;
                 },
@@ -605,7 +606,6 @@
             const node = gameData[key];
             if (!node) return;
             
-            // 只有在特定节点才展示 Tips
             if (key === 'childhood_home' || key === 'arrest' || key === 'prison_entry') showTips(currentTips); else showTips(null);
             
             storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
