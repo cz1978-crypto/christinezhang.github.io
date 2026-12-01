@@ -13,10 +13,12 @@
         a { text-decoration: none; color: inherit; }
         ul { list-style: none; }
         .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
+        
         .sidebar-left { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh; }
-        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px dashed var(--accent-color); padding: 5px; margin-bottom: 15px; transition: var(--transition); }
+        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px dashed var(--accent-color); padding: 5px; margin-bottom: 15px; transition: var(--transition); background-color: #fff; overflow: hidden; }
         .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
+        
         .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
         .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
         .nav-menu { width: 100%; }
@@ -25,33 +27,47 @@
         .nav-menu i { width: 20px; text-align: center; }
         .theme-toggle { margin-top: auto; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition); }
         .theme-toggle:hover { color: var(--accent-color); }
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; }
+        
+        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; padding-bottom: 40px; }
         .banner { background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05)); border-radius: var(--border-radius); padding: 30px; text-align: center; color: var(--text-main); border: 1px solid rgba(232, 168, 168, 0.3); }
         .banner h2 { font-weight: normal; margin-bottom: 5px; }
         .banner p { color: var(--text-muted); font-size: 0.9rem; }
+        
         .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); cursor: pointer; }
         .article-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
         .article-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; transition: var(--transition); }
         .article-card:hover .article-title { color: var(--accent-color); }
         .article-excerpt { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6; }
-        @media (max-width: 768px) { .layout { flex-direction: column; padding: 10px; gap: 10px; } .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } .site-desc, .theme-toggle span { display: none; } .nav-menu { display: none; } .main-content { padding-top: 0; } }
+        
+        @media (max-width: 768px) { 
+            .layout { flex-direction: column; padding: 10px; gap: 10px; } 
+            .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } 
+            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } 
+            .site-desc, .theme-toggle span { display: none; } 
+            .nav-menu { display: none; } 
+            .main-content { padding-top: 0; } 
+        }
     </style>
 </head>
 <body>
     <div class="layout">
         <aside class="sidebar-left">
-            <div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Christine" alt="Avatar"></div>
+            <div class="avatar-box">
+                <!-- 就是最开始 reading.html 里确认过的那个亚裔小女孩 -->
+                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
+            </div>
             <div class="site-name">Christine</div>
-            <div class="site-desc">Bard College '26</div>
+            <div class="site-desc">Bard College '31</div>
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html" class="active"><i class="fa-solid fa-lightbulb"></i> Theme</a>
                 <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
                 <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
-                <a href="links.html"><i class="fa-solid fa-user"></i> About</a>
+                <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
             <div class="theme-toggle" id="themeBtn">
-                <i class="fa-solid fa-tree" id="themeIcon"></i><span id="themeText">暗色模式</span>
+                <i class="fa-solid fa-tree" id="themeIcon"></i>
+                <span id="themeText">暗色模式</span>
             </div>
         </aside>
 
@@ -73,10 +89,21 @@
         </main>
     </div>
     <script>
-        const themeBtn = document.getElementById('themeBtn'); const themeIcon = document.getElementById('themeIcon'); const themeText = document.getElementById('themeText'); const htmlElement = document.documentElement;
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+        const htmlElement = document.documentElement;
+        
         themeBtn.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-theme') === 'dark') { htmlElement.removeAttribute('data-theme'); themeIcon.className = 'fa-solid fa-tree'; themeText.innerText = '暗色模式'; } 
-            else { htmlElement.setAttribute('data-theme', 'dark'); themeIcon.className = 'fa-solid fa-moon'; themeText.innerText = '亮色模式'; }
+            if (htmlElement.getAttribute('data-theme') === 'dark') { 
+                htmlElement.removeAttribute('data-theme'); 
+                themeIcon.className = 'fa-solid fa-tree'; 
+                themeText.innerText = '暗色模式'; 
+            } else { 
+                htmlElement.setAttribute('data-theme', 'dark'); 
+                themeIcon.className = 'fa-solid fa-moon'; 
+                themeText.innerText = '亮色模式'; 
+            }
         });
     </script>
 </body>
