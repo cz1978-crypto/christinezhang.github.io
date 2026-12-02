@@ -290,15 +290,15 @@
             <nav class="nav-menu">
             <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
             <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-            <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Reading</a>
-            <a href="thoughts.html"><i class="fa-solid fa-film"></i> Movies</a>
+            <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
+            <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
             <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
 
             <!-- 交互：暗黑模式切换 -->
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">暗色模式</span>
+                <span id="themeText">Dark Mode</span>
             </div>
         </aside>
 
@@ -337,17 +337,17 @@
                     </p>
 
                     <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Reading Part:
+                        Material & Evidence Part:
                     </p>
                     <p style="margin-bottom: 25px;">
-                        In the Reading section, I have included the articles we covered this semester and my personal ideas & reflections.
+                        In the Material & Evidence section, I have included the articles we covered this semester and my personal ideas & reflections.
                     </p>
 
                     <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Movie Part:
+                        Thoughts & Ideas Part:
                     </p>
                     <p style="margin-bottom: 25px;">
-                        In the Movie section, I reflected on the movies we watched in class, include some notes & thoughts about movies.
+                        In the Thoughts & Ideas section, I reflected on the movies we watched in class, include some notes & thoughts about movies.
                     </p>
 
                     <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
@@ -423,11 +423,11 @@
             if (htmlElement.getAttribute('data-theme') === 'dark') {
                 htmlElement.removeAttribute('data-theme');
                 themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Night Mode';
+                themeText.innerText = 'Dark Mode';
             } else {
                 htmlElement.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Day Mode';
+                themeText.innerText = 'Light Mode';
             }
         });
 
