@@ -469,36 +469,53 @@
         }
 
 
-        /* ================= 标签 ================= */
+        /* ================= Project Presentation ================= */
 
-        .tags-container {
-            display: flex;
-
-            flex-wrap: wrap;
-
-            gap: 8px;
-        }
-
-        .tag {
-            padding: 4px 10px;
-
-            background: var(--bg-color);
-
-            border-radius: 12px;
-
-            font-size: 0.8rem;
-
+        .presentation-description {
             color: var(--text-muted);
 
-            transition: var(--transition);
+            font-size: 0.85rem;
 
-            cursor: pointer;
+            line-height: 1.6;
+
+            margin-bottom: 15px;
         }
 
-        .tag:hover {
-            background: var(--accent-color);
+        .presentation-link {
+            display: inline-flex;
 
-            color: white;
+            align-items: center;
+
+            gap: 8px;
+
+            color: var(--accent-color);
+
+            font-size: 0.85rem;
+
+            font-weight: bold;
+
+            transition: var(--transition);
+        }
+
+        .presentation-link:hover {
+            padding-left: 5px;
+        }
+
+
+        /* ================= Project Questions ================= */
+
+        .project-question {
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
+            line-height: 1.7;
+
+            margin-bottom: 12px;
+        }
+
+        .project-question:last-child {
+            margin-bottom: 0;
         }
 
 
@@ -665,7 +682,7 @@
             <p class="article-excerpt">
 
                 I am an undergraduate student at Bard College,
-                majoring in CS & Conservatory.
+                majoring in CS &amp; Conservatory.
                 This website is my final project for CMSC 224.
 
             </p>
@@ -687,6 +704,8 @@
             <div class="article-excerpt">
 
 
+                <!-- GenAI Disclaimer -->
+
                 <p
                     style="
                     margin-bottom: 12px;
@@ -701,14 +720,17 @@
 
                 <p style="margin-bottom: 25px;">
 
-                    All the text content represents my own
-                    thoughts & ideas.
-                    I used the DeepSeek AI to assist with
-                    the HTML coding.
+                    All the ideas, content, and game design represent
+                    my own thoughts and ideas. At first, I used DeepSeek AI,
+                    and I used ChatGPT to assist with the HTML coding for
+                    the game part. I also used AI to translate some of
+                    my thoughts from Chinese into English.
 
                 </p>
 
 
+
+                <!-- Theme Part -->
 
                 <p
                     style="
@@ -724,15 +746,21 @@
 
                 <p style="margin-bottom: 25px;">
 
-                    This section explores the core paradox
-                    of carceral technology:
-                    how computing influences incarceration,
-                    and conversely, how the prison environment
-                    restricts and shapes computing and digital literacy.
+                    This section explores my main theme for the project:
+                    even when people start from different starting points,
+                    the small decisions made by educators, administrators,
+                    and students themselves can shape their futures
+                    in different ways.
+
+                    It also explores my vision of a prison system that
+                    could become more self-sustaining through more
+                    accessible and high-quality education.
 
                 </p>
 
 
+
+                <!-- Material & Evidence Part -->
 
                 <p
                     style="
@@ -741,20 +769,23 @@
                     color: var(--accent-color);
                     ">
 
-                    Material & Evidence Part:
+                    Material &amp; Evidence Part:
 
                 </p>
 
 
                 <p style="margin-bottom: 25px;">
 
-                    In the Material & Evidence section,
-                    I have included the articles we covered
-                    this semester and my personal ideas & reflections.
+                    In the Material &amp; Evidence section, I have included
+                    the articles we covered each week this semester and
+                    selected some of the evidence from my assignments
+                    that I found especially meaningful.
 
                 </p>
 
 
+
+                <!-- Thoughts & Ideas Part -->
 
                 <p
                     style="
@@ -763,20 +794,23 @@
                     color: var(--accent-color);
                     ">
 
-                    Thoughts & Ideas Part:
+                    Thoughts &amp; Ideas Part:
 
                 </p>
 
 
                 <p style="margin-bottom: 25px;">
 
-                    In the Thoughts & Ideas section,
-                    I reflected on the movies we watched in class,
-                    include some notes & thoughts about movies.
+                    In the Thoughts &amp; Ideas section, I recorded some
+                    of my class notes, interesting ideas from my classmates,
+                    my own connections between different topics, additional
+                    materials shared by Emma, and my personal reflections.
 
                 </p>
 
 
+
+                <!-- Game Part -->
 
                 <p
                     style="
@@ -790,11 +824,11 @@
                 </p>
 
 
-                <p style="margin-bottom: 10px;">
+                <p style="margin-bottom: 15px;">
 
-                    At first, I planned to create a standard
-                    blog website, but I realized it was too boring.
-                    My roommate and I find a interesting website
+                    At first, I planned to create a standard blog website,
+                    but I realized it was too boring. My roommate and I
+                    found an interesting website
 
                     <a
                         href="https://1in8b.life/en/"
@@ -804,21 +838,21 @@
                         text-decoration: underline;
                         ">
 
-                        https://1in8b.life/en/
+                        1in8b.life
 
                     </a>.
 
-                    It is a game where you cannot choose
-                    your born country, but you might change
-                    your fate based on your choices.
+                    It is a game where you cannot choose your country
+                    of birth, but you might change your fate based on
+                    the choices you make.
 
                 </p>
 
 
-                <p style="margin-bottom: 10px;">
+                <p style="margin-bottom: 15px;">
 
-                    So I decided to create a similar game
-                    with a prison background:
+                    So I decided to create a similar game with
+                    a prison background:
 
                 </p>
 
@@ -830,24 +864,23 @@
                     margin-bottom: 20px;
                     ">
 
-                    <li style="margin-bottom: 5px;">
+                    <li style="margin-bottom: 8px;">
 
-                        You cannot choose your birth
-                        or criminal background.
+                        You cannot choose your birth or criminal background.
 
                     </li>
 
-                    <li style="margin-bottom: 5px;">
+                    <li style="margin-bottom: 8px;">
 
-                        You cannot choose your pre-incarceration
-                        education, gender, or race.
+                        You cannot choose your pre-incarceration education,
+                        gender, or race.
 
                     </li>
 
                     <li>
 
-                        But you can achieve different endings
-                        based on your choices in prison.
+                        But you can achieve different endings based on
+                        the choices you make while in prison.
 
                     </li>
 
@@ -856,12 +889,17 @@
 
                 <p style="margin-bottom: 20px;">
 
-                    Then I also considered whether I could use
-                    an educator/manager perspective to play this game,
-                    but I'm not sure if I can complete it.
+                    I also considered whether I could create an
+                    educator/administrator perspective for the game,
+                    but I was not sure if I could complete it.
+                    It looks like I managed to finish it, but honestly,
+                    I was too lazy to make it into a fully developed game.
 
                 </p>
 
+
+
+                <!-- Ending -->
 
                 <p style="font-weight: bold;">
 
@@ -882,7 +920,7 @@
     <aside class="sidebar-right">
 
 
-        <!-- 搜索 -->
+        <!-- ================= Search ================= -->
 
         <div class="widget">
 
@@ -901,40 +939,109 @@
             </div>
 
 
-            <!-- 搜索结果会出现在这里 -->
-
             <div id="searchResults"></div>
 
         </div>
 
 
 
-        <!-- digital literacy -->
+        <!-- ================= Project Presentation ================= -->
 
         <div class="widget">
 
             <div class="widget-title">
-                digital literacy
+                Project Presentation
+            </div>
+
+            <p class="presentation-description">
+
+                My presentation for the
+                CMSC 224 final project.
+
+            </p>
+
+            <a
+                href="project-presentation.pdf"
+                target="_blank"
+                class="presentation-link">
+
+                <i class="fa-solid fa-file-pdf"></i>
+
+                View Project Presentation
+
+            </a>
+
+        </div>
+
+
+
+        <!-- ================= Project Focus ================= -->
+
+        <div class="widget">
+
+            <div class="widget-title">
+                Project Focus
             </div>
 
             <ul>
 
                 <li>
-                    <a href="#">
-                        OS1：知识点梳理
+
+                    <a href="theme.html">
+
+                        <span>
+                            Theme
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
                     </a>
+
                 </li>
 
-                <li>
-                    <a href="#">
-                        mysql必知必会
-                    </a>
-                </li>
 
                 <li>
-                    <a href="#">
-                        built a AI robot for dad in Prison
+
+                    <a href="evidence.html">
+
+                        <span>
+                            Material &amp; Evidence
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
                     </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="thoughts.html">
+
+                        <span>
+                            Thoughts &amp; Ideas
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
+                </li>
+
+
+                <li>
+
+                    <a href="game.html">
+
+                        <span>
+                            Prison Simulator Game
+                        </span>
+
+                        <i class="fa-solid fa-arrow-right"></i>
+
+                    </a>
+
                 </li>
 
             </ul>
@@ -943,37 +1050,32 @@
 
 
 
-        <!-- 分类 -->
+        <!-- ================= Questions ================= -->
 
         <div class="widget">
 
             <div class="widget-title">
-                分类
+                Questions I Explore
             </div>
 
-            <div class="tags-container">
+            <p class="project-question">
 
-                <span class="tag">
-                    C++ <small>19</small>
-                </span>
+                Who gets to choose their starting point?
 
-                <span class="tag">
-                    AI <small>16</small>
-                </span>
+            </p>
 
-                <span class="tag">
-                    Blog <small>12</small>
-                </span>
+            <p class="project-question">
 
-                <span class="tag">
-                    Cs146s <small>9</small>
-                </span>
+                How can education change someone's future
+                after incarceration?
 
-                <span class="tag">
-                    Go <small>5</small>
-                </span>
+            </p>
 
-            </div>
+            <p class="project-question">
+
+                How do small decisions shape larger systems?
+
+            </p>
 
         </div>
 
@@ -1031,6 +1133,7 @@
 
             themeText.innerText =
                 "Light Mode";
+
         }
 
     });
@@ -1039,7 +1142,7 @@
 
     /* =================================================
        2. SEARCH
-       
+
        搜索：
        Theme
        Material & Evidence
@@ -1100,6 +1203,7 @@
                 searchResults.innerHTML = "";
 
                 return;
+
             }
 
 
