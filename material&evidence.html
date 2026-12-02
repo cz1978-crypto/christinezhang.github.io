@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christine - Reading</title>
+    <title>Christine - Material & Evidence</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root { 
@@ -35,6 +35,7 @@
         .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); margin-bottom: 20px; cursor: default; }
         .article-card:hover { box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
         .article-title { font-size: 1.2rem; font-weight: bold; margin-bottom: 10px; color: var(--accent-color); }
+        .article-date { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 10px; }
         
         /* 内容排版 */
         .content-text { font-size: 0.95rem; line-height: 1.6; color: var(--text-main); margin-bottom: 15px; }
@@ -69,25 +70,26 @@
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-                <a href="reading.html" class="active"><i class="fa-solid fa-book-open"></i> Reading</a>
-                <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
+                <!-- 改名了 -->
+                <a href="reading.html" class="active"><i class="fa-solid fa-book-open"></i> Material & Evidence</a>
+                <a href="movies.html"><i class="fa-solid fa-film"></i> Thoughts & Extra</a>
                 <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
-            <!-- 英文切换按钮 -->
             <div class="theme-toggle" id="themeBtn"><i class="fa-solid fa-tree" id="themeIcon"></i><span id="themeText">Dark Mode</span></div>
         </aside>
 
         <main class="main-content">
             <div class="banner">
-                <h2>Reading List & Evidence</h2>
-                <p>Articles and homework from CMSC 224</p>
+                <h2>Material & Evidence</h2>
+                <p>CMSC 224: Computing and Incarceration</p>
             </div>
 
             <!-- 第一部分 -->
-            <h2 class="section-title">Part 1: Understanding the Current System</h2>
+            <h2 class="section-title">Part 1: Understanding the System</h2>
 
             <article class="article-card">
                 <h3 class="article-title">Week 1: Course Introduction</h3>
+                <p class="article-date">8/31/2026</p>
                 <div class="content-text">
                     <p>No extra articles assigned. Discussed the pros and cons of technology in prisons (remote work, wearables, Zoom, online college).</p>
                 </div>
@@ -95,9 +97,10 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 2: Background: Incarceration in the U.S.</h3>
+                <p class="article-date">9/7/2026</p>
                 <div class="content-text">
                     <p>Discussion on the guide for communicating about people involved in the carceral system.</p>
-                    <a href="https://www.prisonpolicy.org/reports/pie2024.html" target="_blank" class="reading-link">Extra Reading: Elderbroom.B (Prison Policy Initiative) ↗</a>
+                    <a href="https://www.prisonpolicy.org/reports/pie2024.html" target="_blank" class="reading-link">Extra Reading: Elderbroom.B (Prison Policy Initiative) ↗</a><br>
                     <a href="https://www.netflix.com/title/80091741" target="_blank" class="reading-link">Documentary: 13th (Netflix) ↗</a>
                 </div>
                 <div class="evidence-box">
@@ -108,6 +111,7 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 3: The Prison Industrial Complex</h3>
+                <p class="article-date">9/14/2026</p>
                 <div class="content-text">
                     <p>Author profile presentation on Angela Davis.</p>
                     <a href="https://www.penguinrandomhouse.com/books/292128/are-prisons-obsolete-by-angela-y-davis/" target="_blank" class="reading-link">Book: Are Prisons Obsolete? by Angela Davis ↗</a>
@@ -120,6 +124,7 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 4: Tech in Prisons/Jails and Profit Exploitation</h3>
+                <p class="article-date">9/21/2026</p>
                 <div class="content-text">
                     <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3253760" target="_blank" class="reading-link">The Company Store and the Literally Captive Market (Stephen Raher) ↗</a><br>
                     <a href="https://prisonjournalismproject.org/2023/03/22/my-new-prison-tablet-makes-my-bad-habit-legit/" target="_blank" class="reading-link">My New Prison Tablet Makes my Bad habit Legit (Ali Moseley) ↗</a>
@@ -141,8 +146,9 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 5: Prison/Jail-Issued Tablets</h3>
+                <p class="article-date">9/28/2026</p>
                 <div class="content-text">
-                    <a href="https://dl.acm.org/doi/10.1145/3411764.3445044" target="_blank" class="reading-link">CHI 2021 - "You Gotta Watch What You Say": Surveillance of Communication and its impact on Incarcerated Individuals ↗</a>
+                    <a href="https://dl.acm.org/doi/pdf/10.1145/3411764.3445055" target="_blank" class="reading-link">CHI 2021 - "You Gotta Watch What You Say" (PDF) ↗</a>
                 </div>
                 <div class="evidence-box">
                     <div class="evidence-title">My Evidence: Add to the Article</div>
@@ -152,12 +158,13 @@
             </article>
 
             <!-- 第二部分 -->
-            <h2 class="section-title">Part 2: How Computing Impacts Experiences of Incarceration</h2>
+            <h2 class="section-title">Part 2: How Computing Impacts Experiences</h2>
 
             <article class="article-card">
                 <h3 class="article-title">Week 6: Cell Phones, Internet and Social Media Pt. 1</h3>
+                <p class="article-date">10/5/2026</p>
                 <div class="content-text">
-                    <a href="https://www.jstor.org/stable/26873243" target="_blank" class="reading-link">Critiquing Critical Pedagogies Inside the Prison Classroom: A Dialogue Between Student and Teacher (Castro-Brown, 2017) ↗</a>
+                    <a href="https://www.jstor.org/stable/26873243" target="_blank" class="reading-link">Critiquing Critical Pedagogies Inside the Prison Classroom (Castro-Brown, 2017) ↗</a>
                 </div>
                 <div class="evidence-box">
                     <div class="evidence-title">My Evidence / Notes</div>
@@ -167,13 +174,15 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 7: Fall Break</h3>
+                <p class="article-date">10/12/2026</p>
                 <div class="content-text"><p>No class this week.</p></div>
             </article>
 
             <article class="article-card">
                 <h3 class="article-title">Week 8: Privacy & Surveillance (The Alabama Solution)</h3>
+                <p class="article-date">10/19/2026</p>
                 <div class="content-text">
-                    <p>Watched the documentary <em>The Alabama Solution</em> (Continued from Week 6).</p>
+                    <p>Watched the documentary <em>The Alabama Solution</em>.</p>
                     <a href="https://www.imdb.com/title/tt31511727/" target="_blank" class="reading-link">The Alabama Solution (IMDb) ↗</a>
                 </div>
                 <div class="evidence-box">
@@ -184,8 +193,9 @@
 
             <article class="article-card">
                 <h3 class="article-title">Week 9: Digital Literacy during Incarceration & Reentry</h3>
+                <p class="article-date">10/26/2026</p>
                 <div class="content-text">
-                    <a href="https://dl.acm.org/doi/10.1145/3290605.3300379" target="_blank" class="reading-link">CHI 2019 - Digital Literacy Intervention (Ogbonnaya-Ogburu et al.) ↗</a>
+                    <a href="https://dl.acm.org/doi/pdf/10.1145/3290605.3300315" target="_blank" class="reading-link">CHI 2019 - Digital Literacy Intervention (PDF) ↗</a>
                 </div>
                 <div class="evidence-box">
                     <div class="evidence-title">Connecting Jail Visit to Prior Course Writing</div>
@@ -198,10 +208,11 @@ This article talks about the challenges of education in Prison Classrooms. But I
             </article>
 
             <!-- 第三部分 -->
-            <h2 class="section-title">Part 3: How Incarceration Impacts Participation in Computing</h2>
+            <h2 class="section-title">Part 3: Incarceration Impacts on Computing</h2>
 
             <article class="article-card">
                 <h3 class="article-title">Week 10: Technology for Education; GenAI</h3>
+                <p class="article-date">11/2/2026</p>
                 <div class="content-text">
                     <a href="https://www.prisonpolicy.org/reports/usp.html" target="_blank" class="reading-link">"It's Useless, to Put it Politely" (MP - for-profit college) ↗</a>
                 </div>
@@ -223,6 +234,7 @@ Linda at Site A had just finished a research paper on forensic science. Her pape
 
             <article class="article-card">
                 <h3 class="article-title">Week 11: Learning STEM while Incarcerated</h3>
+                <p class="article-date">11/9/2026</p>
                 <div class="content-text">
                     <a href="https://allianceforhighereducationinprison.org/" target="_blank" class="reading-link">Opportunity Gaps in HEP (Alliance for Higher Education in Prison) ↗</a>
                 </div>
@@ -234,6 +246,7 @@ Linda at Site A had just finished a research paper on forensic science. Her pape
 
             <article class="article-card">
                 <h3 class="article-title">Week 12: Computing Higher Education in Prison</h3>
+                <p class="article-date">11/16/2026</p>
                 <div class="content-text">
                     <a href="https://dl.acm.org/doi/10.1145/3545945.3569786" target="_blank" class="reading-link">Hogan CS1 Aman (ACM Technical Symposium) ↗</a>
                 </div>
@@ -251,6 +264,7 @@ Linda at Site A had just finished a research paper on forensic science. Her pape
 
             <article class="article-card">
                 <h3 class="article-title">Week 13: Vocational Training for Computing Careers</h3>
+                <p class="article-date">11/23/2026</p>
                 <div class="content-text">
                     <a href="https://prisonjournalismproject.org/2023/05/04/why-prison-tech-training-is-stuck-in-the-past/" target="_blank" class="reading-link">Why Prison Tech Training is Stuck in the Past (PJP Dennis article) ↗</a><br>
                     <a href="https://perseverenow.org/" target="_blank" class="reading-link">Persevere ↗</a>
@@ -265,6 +279,7 @@ Linda at Site A had just finished a research paper on forensic science. Her pape
 
             <article class="article-card">
                 <h3 class="article-title">Week 14: Remote Work During Incarceration</h3>
+                <p class="article-date">11/30/2026</p>
                 <div class="content-text">
                     <a href="https://www.air.org/project/education-action-work-based-learning-prison" target="_blank" class="reading-link">Work-based learning in prison (AIR Report, 2025) ↗</a><br>
                     <a href="https://www.prisonpolicy.org/blog/2023/08/15/preston-thorpe/" target="_blank" class="reading-link">Preston Thorpe Blog post ↗</a>
@@ -286,7 +301,6 @@ Two things mentioned in this speech I feel are very interesting:<br>
         const themeText = document.getElementById('themeText'); 
         const htmlElement = document.documentElement;
         
-        // 初始化检查本地存储的主题（可选），这里直接默认写英文按钮
         themeBtn.addEventListener('click', () => {
             if (htmlElement.getAttribute('data-theme') === 'dark') { 
                 htmlElement.removeAttribute('data-theme'); 
