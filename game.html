@@ -1,916 +1,758 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Game - The System</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root {
-            --bg-color: #fdf8f5;
-            --text-main: #333;
-            --text-muted: #888;
-            --card-bg: #ffffff;
-            --accent-color: #e8a8a8;
-            --border-radius: 12px;
-            --transition: all 0.3s ease;
-            --danger: #d9534f;
-            --success: #5cb85c;
-            --warning: #f0ad4e;
-            --info: #5bc0de;
-        }
-        [data-theme="dark"] {
-            --bg-color: #1a1a1a;
-            --text-main: #e0e0e0;
-            --text-muted: #999;
-            --card-bg: #2a2a2a;
-            --accent-color: #d17a7a;
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            transition: background-color 0.4s ease, color 0.4s ease;
-            display: flex; min-height: 100vh;
-        }
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
-        .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
-        
-        .sidebar-left {
-            width: 200px; flex-shrink: 0; display: flex; flex-direction: column;
-            align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh;
-        }
-        .avatar-box {
-            width: 120px; height: 120px; border-radius: 50%;
-            border: 3px dashed var(--accent-color); padding: 5px;
-            margin-bottom: 15px; transition: var(--transition);
-            background-color: #fff; display: flex; align-items: center; justify-content: center;
-            overflow: hidden;
-        }
-        .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
-        
-        .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-        .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
-        
-        .nav-menu { width: 100%; }
-        .nav-menu a {
-            display: flex; align-items: center; gap: 15px;
-            padding: 12px 20px; color: var(--text-muted);
-            border-radius: 8px; transition: var(--transition); font-size: 0.95rem;
-        }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); }
-        .nav-menu i { width: 20px; text-align: center; }
-        
-        .theme-toggle {
-            margin-top: auto; cursor: pointer; display: flex; align-items: center;
-            gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition);
-        }
-        .theme-toggle:hover { color: var(--accent-color); }
-        
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; padding-bottom: 40px;}
-        .banner {
-            background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
-            border-radius: var(--border-radius); padding: 30px; text-align: center;
-            border: 1px solid rgba(232, 168, 168, 0.3);
-        }
-        .banner h2 { font-weight: normal; margin-bottom: 5px; }
-        .banner p { color: var(--text-muted); font-size: 0.9rem; }
-        
-        .article-card {
-            background: var(--card-bg); border-radius: var(--border-radius);
-            padding: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            display: flex; flex-direction: column; gap: 20px;
-        }
-        
-        .start-screen { text-align: center; padding: 40px 20px; }
-        .start-screen h1 { font-size: 2rem; margin-bottom: 20px; color: var(--accent-color); }
-        .start-screen p { color: var(--text-muted); margin-bottom: 15px; line-height: 1.8; max-width: 600px; margin-left: auto; margin-right: auto; }
-        
-        .perspective-cards {
-            display: flex; gap: 20px; justify-content: center; margin-top: 30px; flex-wrap: wrap;
-        }
-        .perspective-card {
-            flex: 1; min-width: 220px;
-            background: var(--bg-color); border: 2px solid #ddd; border-radius: 12px;
-            padding: 30px 20px; cursor: pointer; transition: var(--transition);
-            display: flex; flex-direction: column; align-items: center; text-align: center;
-        }
-        .perspective-card:hover {
-            border-color: var(--accent-color); transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(232, 168, 168, 0.2);
-        }
-        .perspective-card i { font-size: 2.5rem; color: var(--accent-color); margin-bottom: 15px; }
-        .perspective-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
-        .perspective-card p { font-size: 0.9rem; color: var(--text-muted); line-height: 1.5; }
-
-        .stats-bar {
-            display: flex; flex-wrap: wrap; justify-content: space-between;
-            background: var(--bg-color); padding: 15px; border-radius: 8px;
-            font-weight: bold; font-size: 0.9rem; border: 1px dashed var(--accent-color);
-            gap: 8px; align-items: center;
-        }
-        .stat-item { display: flex; align-items: center; gap: 5px; }
-
-        .tips-box {
-            background: rgba(91, 192, 222, 0.1);
-            border-left: 4px solid var(--info);
-            padding: 15px 20px; border-radius: 0 8px 8px 0;
-            font-size: 0.9rem; color: var(--text-main); margin-bottom: 10px;
-        }
-        .tips-box i { color: var(--info); margin-right: 8px; }
-
-        .story-text {
-            font-size: 1.05rem; line-height: 1.8; min-height: 140px;
-            padding: 15px; background: rgba(232, 168, 168, 0.05); border-radius: 8px;
-            white-space: pre-wrap;
-        }
-        .choices-container { display: flex; flex-direction: column; gap: 12px; }
-        .choice-btn {
-            padding: 15px 20px; background-color: var(--bg-color); color: var(--text-main);
-            border: 1px solid #ddd; border-radius: 8px; font-size: 1rem;
-            cursor: pointer; transition: var(--transition); text-align: left;
-        }
-        .choice-btn:hover {
-            background-color: var(--accent-color); color: white;
-            border-color: var(--accent-color); transform: translateX(5px);
-        }
-        .choice-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
-        .restart-btn {
-            align-self: center; padding: 12px 30px; background-color: var(--accent-color);
-            color: white; border: none; border-radius: 8px; font-size: 1.1rem;
-            cursor: pointer; transition: var(--transition); margin-top: 10px;
-        }
-        .restart-btn:hover { background-color: #d17a7a; }
-        .text-danger { color: var(--danger); }
-        .text-success { color: var(--success); }
-        .text-warning { color: var(--warning); }
-        
-        .sidebar-right {
-            width: 280px; flex-shrink: 0; display: flex; flex-direction: column;
-            gap: 20px; padding-top: 40px; position: sticky; top: 0; height: 100vh;
-        }
-        .widget { background: var(--card-bg); border-radius: var(--border-radius); padding: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-        .widget-title { font-size: 1rem; font-weight: bold; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-        .widget-title::before { content: ''; display: inline-block; width: 4px; height: 16px; background-color: var(--accent-color); border-radius: 2px; }
-        .widget ul li { margin-bottom: 12px; }
-        .widget ul a { color: var(--text-muted); font-size: 0.9rem; transition: var(--transition); display: flex; justify-content: space-between; }
-        .widget ul a:hover { color: var(--accent-color); padding-left: 5px; }
-        .tag { padding: 4px 10px; background: var(--bg-color); border-radius: 12px; font-size: 0.8rem; color: var(--text-muted); transition: var(--transition); cursor: pointer; }
-        .tag:hover { background: var(--accent-color); color: white; }
-
-        @media (max-width: 1024px) { .sidebar-right { display: none; } }
-        @media (max-width: 768px) {
-            .layout { flex-direction: column; padding: 10px; gap: 10px; }
-            .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; }
-            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
-            .site-desc, .theme-toggle span { display: none; }
-            .nav-menu { display: none; }
-            .main-content { padding-top: 0; }
-            .stats-bar { flex-direction: column; gap: 8px; text-align: center; }
-            .perspective-card { min-width: 100%; }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prison System Simulator</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{
+  --bg-color:#fdf8f5;--text-main:#333;--text-muted:#888;--card-bg:#fff;
+  --accent-color:#e8a8a8;--border-radius:14px;--line:#eadede;
+  --success:#5b9b75;--warning:#c28b43;--danger:#c65d5d;
+}
+[data-theme="dark"]{
+  --bg-color:#1b1b1d;--text-main:#e8e4e2;--text-muted:#aaa;
+  --card-bg:#29292c;--accent-color:#d17f88;--line:#454044;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-color);color:var(--text-main);min-height:100vh;transition:.25s}
+a{color:inherit;text-decoration:none}
+.layout{display:flex;width:100%;max-width:1400px;margin:auto;padding:20px;gap:28px}
+.sidebar-left{width:200px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:35px;position:sticky;top:0;height:95vh}
+.avatar-box{width:112px;height:112px;border-radius:50%;border:3px dashed var(--accent-color);padding:5px;margin-bottom:14px;background:white;overflow:hidden}
+.avatar-box img{width:100%;height:100%;border-radius:50%;object-fit:contain}
+.site-name{font-size:1.2rem;font-weight:bold;margin-bottom:5px}
+.site-desc{font-size:.85rem;color:var(--text-muted);margin-bottom:35px}
+.nav-menu{width:100%}
+.nav-menu a{display:flex;align-items:center;gap:13px;padding:12px 15px;color:var(--text-muted);border-radius:9px;font-size:.94rem;transition:.2s}
+.nav-menu a:hover,.nav-menu a.active{color:var(--accent-color);background:rgba(232,168,168,.12)}
+.nav-menu i{width:20px;text-align:center}
+.theme-toggle{margin-top:auto;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text-muted);padding:18px}
+.main-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding:35px 0}
+.banner{background:linear-gradient(135deg,rgba(232,168,168,.24),rgba(232,168,168,.05));border:1px solid rgba(232,168,168,.35);border-radius:var(--border-radius);padding:28px;text-align:center}
+.banner h1{font-size:1.65rem;font-weight:600;margin-bottom:7px}
+.banner p{color:var(--text-muted);font-size:.92rem}
+.article-card{background:var(--card-bg);border-radius:var(--border-radius);padding:28px;box-shadow:0 4px 18px rgba(0,0,0,.035);display:flex;flex-direction:column;gap:18px}
+.start-screen{text-align:center;padding:22px 10px}
+.start-screen h2{font-size:1.8rem;color:var(--accent-color);margin-bottom:12px}
+.intro{max-width:720px;margin:0 auto;color:var(--text-muted);line-height:1.75}
+.perspective-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.perspective-card{background:var(--bg-color);border:1.5px solid var(--line);border-radius:13px;padding:25px 18px;cursor:pointer;transition:.2s;text-align:center}
+.perspective-card:hover{border-color:var(--accent-color);transform:translateY(-4px);box-shadow:0 8px 20px rgba(232,168,168,.16)}
+.perspective-card i{font-size:2rem;color:var(--accent-color);margin-bottom:13px}
+.perspective-card h3{margin-bottom:9px;font-size:1.08rem}
+.perspective-card p{font-size:.88rem;color:var(--text-muted);line-height:1.55}
+.game-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.game-heading h2{font-size:1.35rem}
+.role-label{font-size:.82rem;color:var(--accent-color);font-weight:bold;letter-spacing:.04em;text-transform:uppercase}
+.tips-box{background:rgba(91,192,222,.09);border-left:4px solid #6bb8cc;padding:13px 16px;border-radius:0 8px 8px 0;color:var(--text-muted);font-size:.9rem;line-height:1.55}
+.stats-bar{display:flex;flex-wrap:wrap;gap:10px}
+.stat-item{background:var(--bg-color);border:1px solid var(--line);border-radius:9px;padding:9px 12px;font-size:.83rem}
+.stat-item strong{color:var(--accent-color)}
+.progress-wrap{height:7px;background:var(--line);border-radius:20px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--accent-color);transition:width .25s}
+.story-text{font-size:1rem;line-height:1.85;min-height:150px;padding:20px;background:rgba(232,168,168,.07);border:1px solid rgba(232,168,168,.13);border-radius:10px;white-space:pre-wrap}
+.choices-container{display:flex;flex-direction:column;gap:11px}
+.choice-btn{width:100%;padding:14px 17px;background:var(--bg-color);color:var(--text-main);border:1px solid var(--line);border-radius:9px;font-size:.95rem;line-height:1.5;text-align:left;cursor:pointer;transition:.18s}
+.choice-btn:hover{background:var(--accent-color);border-color:var(--accent-color);color:white;transform:translateX(3px)}
+.choice-btn:disabled{opacity:.5;cursor:not-allowed}
+.ending-panel{padding:20px;border:1px solid var(--line);border-radius:10px;background:var(--bg-color);line-height:1.75}
+.ending-panel h3{margin-bottom:8px;color:var(--accent-color)}
+.ending-note{font-size:.86rem;color:var(--text-muted);margin-top:10px}
+.action-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.restart-btn,.back-btn{border:0;border-radius:9px;padding:12px 22px;cursor:pointer;font-size:.94rem}
+.restart-btn{background:var(--accent-color);color:white}
+.back-btn{background:var(--bg-color);color:var(--text-main);border:1px solid var(--line)}
+.sidebar-right{width:245px;flex-shrink:0;padding-top:35px}
+.widget{background:var(--card-bg);border-radius:var(--border-radius);padding:19px;margin-bottom:17px;box-shadow:0 4px 15px rgba(0,0,0,.025)}
+.widget-title{font-weight:bold;margin-bottom:12px}
+.widget p{font-size:.88rem;color:var(--text-muted);line-height:1.6}
+.hidden{display:none!important}
+@media(max-width:1050px){.sidebar-right{display:none}}
+@media(max-width:760px){
+ .layout{display:block;padding:10px}.sidebar-left{width:100%;height:auto;position:static;display:flex;flex-direction:row;justify-content:space-between;padding:8px;gap:10px}
+ .avatar-box{width:46px;height:46px;margin:0}.site-desc{display:none}.site-name{margin:0}.nav-menu{display:none}
+ .theme-toggle{margin:0;padding:8px}.main-content{padding:15px 0}.perspective-cards{grid-template-columns:1fr}
+ .article-card{padding:17px}.story-text{min-height:120px}
+}
+</style>
 </head>
 <body>
-    <div class="layout">
-        <aside class="sidebar-left">
-            <div class="avatar-box">
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
-            </div>
-            <div class="site-name">Christine</div>
-            <div class="site-desc">Bard College '31</div>
-            <nav class="nav-menu">
-                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-                <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
-                <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
-                <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
-            </nav>
-            <div class="theme-toggle" id="themeBtn">
-                <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">Dark Mode</span>
-            </div>
-        </aside>
+<div class="layout">
+  <aside class="sidebar-left">
+    <div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Christine's avatar"></div>
+    <div class="site-name">Christine</div>
+    <div class="site-desc">Bard College '31</div>
+    <nav class="nav-menu">
+      <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+      <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
+      <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
+      <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
+      <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
+    </nav>
+    <div class="theme-toggle" id="themeBtn"><i class="fa-solid fa-moon" id="themeIcon"></i><span id="themeText">Dark Mode</span></div>
+  </aside>
 
-        <main class="main-content">
-            <div class="banner">
-                <h2>Prison System Simulator</h2>
-                <p>CMSC 224: Computing and Incarceration</p>
-            </div>
+  <main class="main-content">
+    <header class="banner">
+      <h1>Prison System Simulator</h1>
+      <p>CMSC 224 · Computing, Education, Technology, and Power</p>
+    </header>
 
-            <!-- 初始视角选择界面 -->
-            <article class="article-card" id="perspectiveScreen">
-                <div class="start-screen">
-                    <h1>Choose Your Perspective</h1>
-                    <p>Experience the prison system from three different viewpoints. Your choices will shape the narrative.</p>
-                    
-                    <div class="perspective-cards">
-                        <!-- 学生/囚犯视角 -->
-                        <div class="perspective-card" onclick="startStudentGame()">
-                            <i class="fa-solid fa-user-injured"></i>
-                            <h3>Incarcerated Person</h3>
-                            <p>You are a random individual caught in the system. Experience the struggle of mass incarceration, learning inside, and trying to survive.</p>
-                        </div>
-                        
-                        <!-- 教育者视角 -->
-                        <div class="perspective-card" onclick="startEducatorGame()">
-                            <i class="fa-solid fa-chalkboard-user"></i>
-                            <h3>Educator</h3>
-                            <p>You are a teacher trying to run a CS1 program inside a prison. Fight against bureaucracy and hopelessness to bring education to the incarcerated.</p>
-                        </div>
+    <section class="article-card" id="perspectiveScreen">
+      <div class="start-screen">
+        <h2>Choose Your Perspective</h2>
+        <p class="intro">The same institution can look very different depending on where you stand. Explore how personal decisions, access to resources, institutional rules, and unequal opportunities shape people's lives. This is a fictional simulation, not a prediction of any individual's outcome.</p>
+        <div class="perspective-cards">
+          <div class="perspective-card" role="button" tabindex="0" onclick="startStudentGame()" onkeydown="if(event.key==='Enter')startStudentGame()">
+            <i class="fa-solid fa-user-graduate"></i><h3>Incarcerated Student</h3>
+            <p>Can education change your future when access to technology, family support, and reentry opportunities are unequal?</p>
+          </div>
+          <div class="perspective-card" role="button" tabindex="0" onclick="startEducatorGame()" onkeydown="if(event.key==='Enter')startEducatorGame()">
+            <i class="fa-solid fa-chalkboard-user"></i><h3>Educator</h3>
+            <p>Can you build a respectful, useful, and equitable learning environment inside a restrictive institution?</p>
+          </div>
+          <div class="perspective-card" role="button" tabindex="0" onclick="startStaffGame()" onkeydown="if(event.key==='Enter')startStaffGame()">
+            <i class="fa-solid fa-building-shield"></i><h3>Prison Staff</h3>
+            <p>You will be randomly assigned as a correctional officer or a facility manager. What will you do with your authority?</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-                        <!-- 管理者/狱警/典狱长视角 -->
-                        <div class="perspective-card" onclick="startManagerGame()">
-                            <i class="fa-solid fa-building-shield"></i>
-                            <h3>Staff / Warden</h3>
-                            <p>Play as a blue-collar guard or the Warden. Will you support education, use violence, or exploit inmates for profit?</p>
-                        </div>
-                    </div>
-                </div>
-            </article>
+    <section class="article-card hidden" id="gameScreen">
+      <div class="game-heading"><div><div class="role-label" id="roleLabel">Perspective</div><h2 id="gameTitle">Your Story</h2></div><button class="back-btn" onclick="returnToMenu()"><i class="fa-solid fa-arrow-left"></i> Change perspective</button></div>
+      <div class="tips-box" id="scenarioTip"></div>
+      <div class="stats-bar" id="statsBar"></div>
+      <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="story-text" id="storyText" aria-live="polite"></div>
+      <div class="choices-container" id="choicesContainer"></div>
+      <div class="ending-panel hidden" id="endingPanel"></div>
+      <div class="action-row hidden" id="endingActions"><button class="restart-btn" onclick="restartCurrentGame()">Play this perspective again</button><button class="back-btn" onclick="returnToMenu()">Choose another perspective</button></div>
+    </section>
+  </main>
 
-            <!-- 囚犯视角游戏界面 -->
-            <article class="article-card" id="studentGameScreen" style="display: none;">
-                <div class="tips-box" id="tipsBox" style="display: block;">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span id="tipsText"></span>
-                </div>
+  <aside class="sidebar-right">
+    <div class="widget"><div class="widget-title">A question to consider</div><p>How much control does a person really have over their future when the resources and opportunities around them are unequally distributed?</p></div>
+    <div class="widget"><div class="widget-title">About this simulation</div><p>Characters and scenarios are fictional composites created for reflection. Outcomes are shaped by multiple factors rather than a single “good” or “bad” choice.</p></div>
+  </aside>
+</div>
 
-                <div class="stats-bar" id="statsBar">
-                    <span class="stat-item"><i class="fa-solid fa-user"></i> <span id="statRace"></span>, <span id="statAge"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-location-dot"></i> <span id="statState"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-clock"></i> <span id="statSentence"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-tablet-screen-button"></i> <span id="statTablet"></span></span>
-                    <span class="stat-item"><i class="fa-solid fa-brain"></i> Mental: <span id="statMental"></span>%</span>
-                </div>
-                <div class="story-text" id="storyText"></div>
-                <div class="choices-container" id="choicesContainer"></div>
-            </article>
+<script>
+const $ = id => document.getElementById(id);
+const perspectiveScreen = $("perspectiveScreen");
+const gameScreen = $("gameScreen");
 
-            <!-- 教育者视角游戏界面 -->
-            <article class="article-card" id="educatorGameScreen" style="display: none;">
-                <div class="tips-box" style="display: block;">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span id="eduStateDisplay"></span>
-                </div>
+$("themeBtn").addEventListener("click", () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  if (dark) {
+    document.documentElement.removeAttribute("data-theme");
+    $("themeIcon").className = "fa-solid fa-moon";
+    $("themeText").innerText = "Dark Mode";
+  } else {
+    document.documentElement.setAttribute("data-theme", "dark");
+    $("themeIcon").className = "fa-solid fa-sun";
+    $("themeText").innerText = "Light Mode";
+  }
+});
 
-                <div class="story-text" id="eduStoryText"></div>
-                <div class="choices-container" id="eduChoicesContainer"></div>
-            </article>
+let currentMode = "";
+let currentStep = 0;
+let studentState = null;
+let educatorState = null;
+let staffState = null;
 
-            <!-- 管理者/系统视角游戏界面 -->
-            <article class="article-card" id="managerGameScreen" style="display: none;">
-                <div class="tips-box" style="display: block;">
-                    <i class="fa-solid fa-circle-info"></i>
-                    <span id="mgrRoleDisplay"></span>
-                </div>
+function showGame(mode, title, role, tip) {
+  currentMode = mode;
+  currentStep = 0;
+  perspectiveScreen.classList.add("hidden");
+  gameScreen.classList.remove("hidden");
+  $("gameTitle").innerText = title;
+  $("roleLabel").innerText = role;
+  $("scenarioTip").innerText = tip;
+  $("endingPanel").classList.add("hidden");
+  $("endingActions").classList.add("hidden");
+  $("choicesContainer").classList.remove("hidden");
+}
+function returnToMenu() {
+  gameScreen.classList.add("hidden");
+  perspectiveScreen.classList.remove("hidden");
+}
+function restartCurrentGame() {
+  if (currentMode === "student") startStudentGame();
+  else if (currentMode === "educator") startEducatorGame();
+  else startStaffGame();
+}
+function updateProgress(step, total) {
+  $("progressFill").style.width = Math.min(100, (step / total) * 100) + "%";
+}
+function showStats(items) {
+  $("statsBar").innerHTML = items.map(item =>
+    `<span class="stat-item">${item[0]} <strong>${item[1]}</strong></span>`
+  ).join("");
+}
+function renderScene(text, choices, onChoose) {
+  $("storyText").innerText = text;
+  const container = $("choicesContainer");
+  container.innerHTML = "";
+  $("endingPanel").classList.add("hidden");
+  $("endingActions").classList.add("hidden");
+  container.classList.remove("hidden");
+  choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.className = "choice-btn";
+    button.innerText = choice.text;
+    button.addEventListener("click", () => {
+      [...container.querySelectorAll("button")].forEach(b => b.disabled = true);
+      onChoose(choice, index);
+    });
+    container.appendChild(button);
+  });
+}
+function showEnding(title, body, reflection) {
+  $("storyText").innerText = "Your decisions have led to this outcome.";
+  $("choicesContainer").classList.add("hidden");
+  $("endingPanel").classList.remove("hidden");
+  $("endingPanel").innerHTML = `<h3>${title}</h3><p>${body}</p><p class="ending-note"><strong>Think about:</strong> ${reflection}</p>`;
+  $("endingActions").classList.remove("hidden");
+  $("progressFill").style.width = "100%";
+}
 
-                <div class="stats-bar" id="managerStatsBar">
-                    <span class="stat-item"><i class="fa-solid fa-shield-halved"></i> Control / Security: <span id="mgrSecurity" class="text-success">100%</span></span>
-                    <span class="stat-item"><i class="fa-solid fa-sack-dollar"></i> Budget/Profit: <span id="mgrBudget" class="text-success">$1000</span></span>
-                </div>
+// STUDENT PERSPECTIVE
+function startStudentGame() {
+  const sentence = [
+    {label:"A short sentence",life:false,release:true},
+    {label:"A long sentence",life:false,release:true},
+    {label:"A life sentence",life:true,release:false}
+  ][Math.floor(Math.random()*3)];
 
-                <div class="story-text" id="mgrStoryText"></div>
-                <div class="choices-container" id="mgrChoicesContainer"></div>
-            </article>
-        </main>
+  const family = Math.random() < .5;
+  const programPartner = Math.random() < .5;
+  const learningAbility = 1 + Math.floor(Math.random()*3);
 
-        <aside class="sidebar-right">
-            <div class="widget">
-                <div class="widget-title">Digital Literacy</div>
-                <ul>
-                    <li><a href="#">OS1: Key Concepts Review</a></li>
-                    <li><a href="#">Must-Know MySQL</a></li>
-                    <li><a href="#">Built an AI Robot for Dad in Prison</a></li>
-                </ul>
-            </div>
-            <div class="widget">
-                <div class="widget-title">Categories</div>
-                <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-                    <span class="tag">C++</span>
-                    <span class="tag">AI</span>
-                    <span class="tag">Blog</span>
-                </div>
-            </div>
-        </aside>
-    </div>
+  const profile = [
+    "Before incarceration, you had some access to computers and reliable internet.",
+    "Before incarceration, you had limited access to technology and few people who could help you navigate education.",
+    "You are curious and motivated, but your previous schooling was interrupted."
+  ][Math.floor(Math.random()*3)];
 
-    <script>
-        // ===== Dark Mode =====
-        const themeBtn = document.getElementById('themeBtn');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
-        const htmlElement = document.documentElement;
-        themeBtn.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-theme') === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Dark Mode';
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Light Mode';
-            }
-        });
+  studentState = {
+    sentence, family, programPartner, learningAbility,
+    profile, resource:0, teaching:0, effort:0, skill:0,
+    mental:70, tablet:false, courseFit:false,
+    jobPlan:false, gangRisk:false, violenceRisk:false
+  };
 
-        // ===== UI 切换逻辑 =====
-        const perspectiveScreen = document.getElementById('perspectiveScreen');
-        const studentGameScreen = document.getElementById('studentGameScreen');
-        const educatorGameScreen = document.getElementById('educatorGameScreen');
-        const managerGameScreen = document.getElementById('managerGameScreen');
+  showGame("student","A Student's Path","Incarcerated Student",
+    "Your starting conditions are partly outside your control. Some opportunities will be revealed only as your story develops.");
+  studentStep1();
+}
 
-        function startStudentGame() {
-            perspectiveScreen.style.display = 'none';
-            studentGameScreen.style.display = 'flex';
-            generateLife();
+function studentStats() {
+  showStats([
+    ["Sentence",studentState.sentence.label],
+    ["Learning resources",studentState.resource],
+    ["Skills",studentState.skill],
+    ["Well-being",studentState.mental + "%"]
+  ]);
+}
+
+function studentStep1() {
+  currentStep=1; updateProgress(1,6); studentStats();
+  renderScene(
+    `You are entering a correctional facility. ${studentState.profile}
+
+Your sentence is ${studentState.sentence.label.toLowerCase()}. You meet another incarcerated person who tells you that education programs exist, but access depends on availability, staff decisions, and institutional rules.
+
+What will you do first?`,
+    [
+      {text:"Ask how to apply for the education program.",action:"apply"},
+      {text:"Keep your head down and focus on getting through each day.",action:"survive"},
+      {text:"Join a group for protection, even though it may involve risks.",action:"group"}
+    ], c=>{
+      if(c.action==="apply"){studentState.effort+=1;studentState.mental-=2;}
+      if(c.action==="survive"){studentState.mental+=3;}
+      if(c.action==="group"){studentState.gangRisk=true;studentState.mental-=8;}
+      studentStep2();
+    }
+  );
+}
+
+function studentStep2() {
+  currentStep=2; updateProgress(2,6); studentStats();
+
+  const access = Math.random();
+  let opportunity;
+
+  if(access < .34){
+    opportunity={kind:"cs1"};
+  }else if(access < .72){
+    opportunity={kind:"online"};
+  }else{
+    opportunity={kind:"none"};
+  }
+
+  studentState.opportunity=opportunity.kind;
+
+  let story="";
+  if(opportunity.kind==="cs1"){
+    story="A structured CS1 course has an opening. It has an instructor and a planned curriculum, but the class has limited seats.";
+  }else if(opportunity.kind==="online"){
+    story="You are allowed to use a tablet for selected online lessons. The connection is slow, some websites are blocked, and access hours are limited.";
+  }else{
+    story="You want to study, but there is no consistent teacher and no reliable tablet or online access. The library has a few older books.";
+  }
+
+  renderScene(story+"\n\nHow will you respond?",
+    [
+      {text:"Apply immediately and commit time to learning.",action:"commit"},
+      {text:"Try to study independently with whatever materials are available.",action:"self"},
+      {text:"Decide that the available resources are too limited for now.",action:"pause"}
+    ], c=>{
+      if(c.action==="commit"){
+        studentState.effort+=2;
+        studentState.mental-=3;
+        if(opportunity.kind==="cs1"){
+          studentState.teaching+=2;
+          studentState.resource+=2;
+          studentState.courseFit=true;
+        }else if(opportunity.kind==="online"){
+          studentState.resource+=1;
+          studentState.tablet=true;
         }
+      }
+      if(c.action==="self"){
+        studentState.effort+=1;
+        studentState.resource+=opportunity.kind==="none"?0:1;
+        studentState.mental-=1;
+      }
+      if(c.action==="pause")studentState.mental+=2;
+      studentStep3();
+    });
+}
 
-        function startEducatorGame() {
-            perspectiveScreen.style.display = 'none';
-            educatorGameScreen.style.display = 'flex';
-            
-            // 随机分配一个州
-            const states = [
-                { name: 'California', hasCS1: true },
-                { name: 'Texas', hasCS1: false },
-                { name: 'New York', hasCS1: false },
-                { name: 'Connecticut', hasCS1: false },
-                { name: 'Arkansas', hasCS1: false },
-                { name: 'Colorado', hasCS1: false },
-                { name: 'Massachusetts', hasCS1: true },
-                { name: 'Pennsylvania', hasCS1: false }
-            ];
-            const randomState = states[Math.floor(Math.random() * states.length)];
-            
-            eduState = { budget: 100, morale: 100, state: randomState.name, hasCS1: randomState.hasCS1 };
-            
-            // 根据州更新提示语
-            if (eduState.hasCS1) {
-                document.getElementById('eduStateDisplay').innerText = `TIPS: You are an educator in ${eduState.state}. Good news: This state has an established CS1 program framework, making it slightly easier to start.`;
-            } else {
-                document.getElementById('eduStateDisplay').innerText = `TIPS: You are an educator in ${eduState.state}. Warning: This state lacks a formal CS1 infrastructure. You will face more red tape.`;
-            }
-            
-            loadEduNode('edu_start');
-        }
+function studentStep3() {
+  currentStep=3; updateProgress(3,6); studentStats();
+  renderScene(
+    "You have been studying for several months. Your progress depends not only on motivation, but also on access to instruction, usable materials, time, and a stable learning environment.\n\nA new opportunity appears. What matters most to you now?",
+    [
+      {text:"Ask for feedback and practice consistently, even when progress is slow.",action:"practice"},
+      {text:"Focus on advanced material and try to learn as much as possible on your own.",action:"advanced"},
+      {text:"Stop studying for now because the interruptions make it difficult.",action:"stop"}
+    ], c=>{
+      if(c.action==="practice"){
+        studentState.effort+=2;
+        studentState.skill+=studentState.resource+studentState.teaching+1;
+        studentState.mental-=2;
+      }
+      if(c.action==="advanced"){
+        studentState.effort+=2;
+        studentState.skill+=studentState.resource+studentState.learningAbility;
+        studentState.mental-=6;
+      }
+      if(c.action==="stop")studentState.mental+=1;
+      studentStep4();
+    });
+}
 
-        function startManagerGame() {
-            perspectiveScreen.style.display = 'none';
-            managerGameScreen.style.display = 'flex';
-            mgrState = { security: 100, budget: 1000 };
-            loadMgrNode('mgr_start');
-        }
+function studentStep4() {
+  currentStep=4; updateProgress(4,6); studentStats();
+  renderScene(
+    "Your education program is discussing what happens after release. Some programs have connections to reentry organizations or employers; others focus only on instruction. You do not know whether your program has those connections yet.\n\nWhat would you do?",
+    [
+      {text:"Ask for career guidance, credentials, and help connecting learning to jobs.",action:"plan"},
+      {text:"Focus only on completing the course; deal with employment later.",action:"course"},
+      {text:"Try to build a portfolio or practical project with the resources available.",action:"portfolio"}
+    ], c=>{
+      if(c.action==="plan"){
+        studentState.jobPlan=true;
+        studentState.skill+=1;
+        studentState.effort+=1;
+      }
+      if(c.action==="course")studentState.skill+=1;
+      if(c.action==="portfolio"){
+        studentState.skill+=2;
+        studentState.effort+=1;
+      }
+      studentStep5();
+    });
+}
 
-        // ==========================================
-        // ===== 一、囚犯视角核心逻辑 =====
-        // ==========================================
-        const states = [
-            { name: 'California', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: true },
-            { name: 'Texas', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: false },
-            { name: 'New York', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: false },
-            { name: 'Connecticut', tablet: 'Tablet (free)', tabletMod: 5, hasCS1: false },
-            { name: 'Arkansas', tablet: 'No Tablet', tabletMod: -15, hasCS1: false },
-            { name: 'Colorado', tablet: 'Tablet (law lib)', tabletMod: 5, hasCS1: false },
-            { name: 'Massachusetts', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: true },
-            { name: 'Pennsylvania', tablet: 'Tablet (paid)', tabletMod: 0, hasCS1: false }
-        ];
+function studentStep5() {
+  currentStep=5; updateProgress(5,6); studentStats();
 
-        let playerState = {};
-        let currentTips = '';
+  const familyText = studentState.family
+    ? "Your family may be able to offer temporary housing or practical support after release."
+    : "Your family is not in a position to provide housing or financial support after release.";
 
-        const storyText = document.getElementById('storyText');
-        const choicesContainer = document.getElementById('choicesContainer');
-        const statRace = document.getElementById('statRace');
-        const statAge = document.getElementById('statAge');
-        const statState = document.getElementById('statState');
-        const statSentence = document.getElementById('statSentence');
-        const statTablet = document.getElementById('statTablet');
-        const statMental = document.getElementById('statMental');
-        const tipsBox = document.getElementById('tipsBox');
-        const tipsText = document.getElementById('tipsText');
+  renderScene(
+    `${studentState.sentence.release ? "Your release date is approaching." : "You learn that your sentence is life without parole. Your release is not expected."} ${familyText}
 
-        function generateLife() {
-            // 随机生成种族
-            const rand = Math.random();
-            let race, raceMod, tip;
-            if (rand < 0.40) {
-                race = 'Black';
-                raceMod = { money: 50, mental: -10, bias: 2 };
-                tip = 'TIPS: Black Americans are ~13% of the U.S. population but ~35% of the incarcerated. Systemic bias and over-policing are major factors.';
-            } else if (rand < 0.70) {
-                race = 'White';
-                raceMod = { money: 400, mental: 10, bias: 0 };
-                tip = 'TIPS: Whites benefit from bail systems and better legal resources. Poverty still plays a huge role in incarceration rates.';
-            } else if (rand < 0.90) {
-                race = 'Hispanic';
-                raceMod = { money: 150, mental: 0, bias: 1 };
-                tip = 'TIPS: Hispanic incarceration rates are high, often linked to immigration policies and poverty.';
-            } else {
-                race = 'Asian';
-                raceMod = { money: 300, mental: 5, bias: -1 };
-                tip = 'TIPS: Asian Americans are a tiny fraction of the prison population, but the "model minority" myth hides real struggles.';
-            }
+A conflict breaks out in the facility. You are not responsible for the conflict, but you must decide how to respond.`,
+    [
+      {text:"Avoid the conflict and seek help through a safer channel.",action:"avoid"},
+      {text:"Join the group because you fear being targeted if you stay alone.",action:"join"},
+      {text:"Try to de-escalate, even though it may put you at risk.",action:"deescalate"}
+    ], c=>{
+      if(c.action==="avoid")studentState.mental+=3;
+      if(c.action==="join"){
+        studentState.gangRisk=true;
+        studentState.mental-=10;
+      }
+      if(c.action==="deescalate"){
+        studentState.mental-=4;
+        studentState.effort+=1;
+      }
 
-            // 随机生成年龄 (15-22) 和 州
-            const startAge = Math.floor(Math.random() * (22 - 15 + 1)) + 15;
-            const state = states[Math.floor(Math.random() * states.length)];
+      studentState.violenceRisk = Math.random()<.08;
+      studentStep6();
+    });
+}
 
-            // ===== 随机生成具体的背景故事 =====
-            const backstories = [
-                {
-                    text: `You grew up in a low-income family in ${state.name}. Your parents worked multiple jobs but could barely put food on the table. To help out, you started selling drugs on the street corner.`,
-                    crime: 'Drug Trafficking',
-                    mentalMod: -10,
-                    label: 'Poor Family / Drug Dealing',
-                    tipAdd: 'Poverty forces many into illegal economies to survive. The system punishes poverty harshly.'
-                },
-                {
-                    text: `Your family couldn't afford meals. Desperate and hungry, you robbed a convenience store and were caught. You were just trying to survive.`,
-                    crime: 'Armed Robbery',
-                    mentalMod: -15,
-                    label: 'Starving / Robbery',
-                    tipAdd: 'Lack of social safety nets means hunger directly leads to crime and incarceration.'
-                },
-                {
-                    text: `You came from a middle-class background, but fell in with the wrong crowd. What started as a party habit turned into possession charges, and now you're facing hard time.`,
-                    crime: 'Drug Possession',
-                    mentalMod: -5,
-                    label: 'Middle Class / Bad Influence',
-                    tipAdd: 'Addiction doesn\'t discriminate by class, but wealthier families can afford better lawyers.'
-                },
-                {
-                    text: `You were falsely accused. You were just in the wrong place at the wrong time, but your overworked public defender told you to take a plea deal.`,
-                    crime: 'Assault (Falsely Accused)',
-                    mentalMod: -20,
-                    label: 'Wrong Place / Mistaken Identity',
-                    tipAdd: 'Innocent people often take plea deals because they cannot afford bail or trial. The justice system is not equal.'
-                },
-                {
-                    text: `You were a college student with a bright future. You got pulled over with a small amount of marijuana. The state had mandatory minimums, and your life changed forever.`,
-                    crime: 'Drug Possession',
-                    mentalMod: 0,
-                    label: 'College Student / Mandatory Minimum',
-                    tipAdd: 'Mandatory minimum sentences strip judges of discretion, locking people away for non-violent offenses.'
-                }
-            ];
+function studentStep6() {
+  currentStep=6; updateProgress(6,6); studentStats();
+  const s=studentState;
 
-            const bgStory = backstories[Math.floor(Math.random() * backstories.length)];
+  if(s.violenceRisk){
+    showEnding("ENDING: A LIFE CUT SHORT",
+      "You are killed during an episode of staff violence. Your story ends before your education or plans can reach their potential. This represents the devastating consequences of violence and failures of accountability.",
+      "What safeguards, oversight, and accountability should exist to prevent institutional violence?");
+    return;
+  }
 
-            playerState = {
-                race, 
-                age: startAge, 
-                state, 
-                background: { label: bgStory.label }, 
-                crime: bgStory.crime, 
-                sentence: { label: 'Pending Trial', years: 0 },
-                money: raceMod.money,
-                mental: 100 + raceMod.mental + bgStory.mentalMod,
-                bias: raceMod.bias,
-                tabletMod: state.tabletMod,
-                canLearn: true
-            };
-            if (playerState.mental > 100) playerState.mental = 100;
-            
-            // 组合 TIPS
-            currentTips = tip + ' ' + bgStory.tipAdd;
-            updateStats();
-            showTips(currentTips);
+  if(s.sentence.life){
+    if(s.effort>=2 && s.skill>=2){
+      showEnding("ENDING: THE QUIET SCHOLAR",
+        "You remain incarcerated, but learning becomes a meaningful part of your life. You continue studying and share knowledge with others. Education does not erase the sentence, but it can still support purpose, dignity, and intellectual growth.",
+        "If education cannot change a person's release date, does it still have value? Why?");
+    }else{
+      showEnding("ENDING: TIME WITHOUT A CLEAR PURPOSE",
+        "Your days pass with few educational opportunities. You do not find a stable learning routine. This outcome reflects the loss of access and support, not a claim that you lacked worth or potential.",
+        "How do institutional access and personal circumstances shape the ability to learn?");
+    }
+    return;
+  }
 
-            // 直接进入具体的背景故事
-            storyText.innerText = `You are ${playerState.age} years old, living in ${state.name}.\n\n${bgStory.text}\n\nA public defender tells you: "Take the plea deal. It's your best option."`;
-            renderChoices([
-                { text: "Plead guilty.", next: "sentence_decision", effect: { mental: -10 } }
-            ]);
-        }
+  const educationStrong = s.skill>=4 && s.effort>=3;
+  const programLink = s.programPartner;
 
-        function updateStats() {
-            statRace.innerText = playerState.race;
-            statAge.innerText = playerState.age;
-            statState.innerText = playerState.state.name;
-            statSentence.innerText = playerState.sentence.label;
-            statTablet.innerText = playerState.state.tablet;
-            statMental.innerText = playerState.mental;
-            statMental.className = playerState.mental <= 30 ? 'text-danger' : (playerState.mental <= 60 ? 'text-warning' : 'text-success');
-        }
+  if(educationStrong && programLink && (s.family || s.jobPlan)){
+    showEnding("ENDING: A PATH INTO WORK",
+      "You leave with useful skills and a connection between education and reentry support. You also have a more stable place to begin rebuilding your life. Finding work is not guaranteed, but you have several supports working together.",
+      "Which mattered most: your effort, course quality, employment connections, or support outside prison?");
+  }else if(educationStrong && !programLink){
+    showEnding("ENDING: SKILLED, BUT STILL SEARCHING",
+      "You learned a great deal, but your education program had no strong connection to reentry or employers. You apply for jobs and discover that skills alone do not remove barriers such as limited work experience, housing instability, or stigma.",
+      "Why might strong learning outcomes fail to translate automatically into employment?");
+  }else if(s.effort>=2 && !s.tablet && s.opportunity==="none"){
+    showEnding("ENDING: MOTIVATED, WITHOUT THE TOOLS",
+      "You wanted to study, but lacked consistent instruction, devices, and relevant materials. After release, you find that the little you could access does not line up well with available jobs. Your effort mattered, but opportunity was uneven.",
+      "What should institutions provide so that motivation can become a real opportunity?");
+  }else{
+    showEnding("ENDING: REENTRY IS STILL UNCERTAIN",
+      "You leave with some experience, but limited resources and weak connections. Your family cannot reliably support you, or your learning was not connected to current employment pathways. You face a difficult search for work and housing.",
+      "What kinds of support should continue after release for education to have lasting value?");
+  }
+}
 
-        function showTips(text) {
-            if (!text) { tipsBox.style.display = 'none'; return; }
-            tipsText.innerText = text;
-            tipsBox.style.display = 'block';
-        }
+// EDUCATOR PERSPECTIVE
+function startEducatorGame() {
+  educatorState={teaching:0,equity:0,critical:0,relationship:0,responsibility:0};
+  showGame("educator","Teaching CS1 Inside","Educator",
+    "You are assigned to teach a CS1 program in a California correctional facility. This is a fictional scenario. Your goal is not simply to maximize test scores, but to consider what responsible teaching means in this setting.");
+  educatorStep(0);
+}
 
-        const gameData = {
-            sentence_decision: {
-                text: (s) => {
-                    const sentences = [
-                        { label: '2 Years', years: 2, canLearn: false },
-                        { label: '5 Years', years: 5, canLearn: true },
-                        { label: '10 Years', years: 10, canLearn: true },
-                        { label: '20 Years', years: 20, canLearn: true },
-                        { label: 'Life Sentence', years: 99, canLearn: true }
-                    ];
-                    let sentence;
-                    // 种族偏见影响刑期
-                    if (s.race === 'Black' && Math.random() < 0.5) {
-                        sentence = sentences[Math.floor(Math.random() * 3) + 2]; 
-                    } else {
-                        sentence = sentences[Math.floor(Math.random() * sentences.length)];
-                    }
-                    s.sentence = sentence;
-                    // 修复：直接使用刑期的 canLearn
-                    s.canLearn = sentence.canLearn;
-                    updateStats();
-                    return `The judge hands down your sentence: **${s.sentence.label}**.\n\nYou will be serving time in ${s.state.name}.`;
-                },
-                choices: [{ text: "Enter prison.", next: "prison_entry" }]
-            },
-            prison_entry: {
-                text: (s) => {
-                    let sentenceNote = s.sentence.years >= 99 ? "You will never leave." : (s.sentence.years <= 2 ? "You have barely any time to learn." : "You have enough time to learn, but must start now.");
-                    return `You are transferred to a state penitentiary in ${s.state.name}.\n\n${sentenceNote}\n\nThe education room is locked. Your cellmate tells you: "Keep your head down, or find a crew."`;
-                },
-                choices: [
-                    { text: "Try to find an education program.", next: "edu_attempt" },
-                    { text: "Avoid trouble and just do your time.", next: "survival_path", effect: { mental: -10 } }
-                ]
-            },
-            edu_attempt: {
-                text: (s) => {
-                    let optionsText = `You are now ${s.age}. Looking around for a way to learn in ${s.state.name}:\n\n`;
-                    if (s.state.hasCS1) optionsText += "- There is a structured CS1 program here.\n";
-                    if (s.state.tabletMod >= 0) optionsText += "- You might be able to use a tablet for online courses.\n";
-                    optionsText += "- You could try self-studying from the old library books.";
-                    return optionsText;
-                },
-                choices: (s) => {
-                    let options = [];
-                    if (s.canLearn) {
-                        if (s.state.hasCS1) options.push({ text: "Apply for the CS1 program.", next: "structured_path", effect: { mental: 5 } });
-                        if (s.state.tabletMod >= 0) options.push({ text: "Try online courses.", next: "online_path", effect: { mental: 0 } });
-                        options.push({ text: "Go to the library and self-study.", next: "self_study_path", effect: { mental: -5 } });
-                    } else {
-                        options.push({ text: "Go to the library and self-study.", next: "self_study_path", effect: { mental: -10 } });
-                    }
-                    return options;
-                }
-            },
-            structured_path: {
-                text: (s) => `You apply for the structured CS1 program. You get a real curriculum and laptops. The challenge is the students around you.`,
-                choices: (s) => {
-                    const classQuality = Math.random();
-                    if (classQuality > 0.6) return [{ text: "Classmates are motivated and helpful.", next: "coding_success", effect: { mental: 15, age: 2 } }];
-                    if (classQuality > 0.3) return [{ text: "Classmates are a mixed bag.", next: "coding_success", effect: { mental: 5, age: 2 } }];
-                    return [{ text: "Classmates don't care. The instructor is overwhelmed.", next: "coding_success_hard", effect: { mental: -10, age: 2 } }];
-                }
-            },
-            online_path: {
-                text: "You try online courses. The connection is slow, and there's no instructor. You're on your own.",
-                choices: [{ text: "Keep trying.", next: "coding_success", effect: { mental: 5, age: 2 } }]
-            },
-            self_study_path: {
-                text: "You go to the library. Only 1990s C programming manuals are available. It's outdated and confusing.",
-                choices: [{ text: "Keep trying.", next: "coding_success_hard", effect: { mental: -5, age: 3 } }]
-            },
-            coding_success: {
-                text: (s) => `You are now ${s.age}. You write your first working program. You feel a spark of pride.`,
-                choices: (s) => {
-                    if (s.sentence.years >= 99) {
-                        return [{ text: "Become a prison tutor.", next: "ending_prison_tutor", effect: { mental: 10, age: 3 } }];
-                    }
-                    return [{ text: "Keep going for a job after release.", next: "ending_coder", effect: { mental: 15, age: 3 } }];
-                }
-            },
-            coding_success_hard: {
-                text: (s) => `You are now ${s.age}. You struggle through years of lonely self-study.`,
-                choices: (s) => {
-                    if (s.sentence.years >= 99) {
-                        return [{ text: "Become a prison tutor.", next: "ending_prison_tutor", effect: { mental: 5, age: 3 } }];
-                    }
-                    return [{ text: "Try to find a job after release.", next: "ending_coder_hard", effect: { mental: 5, age: 3 } }];
-                }
-            },
-            survival_path: {
-                text: (s) => `You are now ${s.age}. You count the days in the yard. Your spirit is ground down.`,
-                choices: [{ text: "Keep surviving.", next: "neutral_end", effect: { age: 5 } }]
-            },
-            ending_coder: { text: (s) => `🎉 ENDING: DEFIED THE ODDS (Age ${s.age})\n\nYou get a junior developer job after release.`, isEnd: true },
-            ending_coder_hard: { text: (s) => `🌟 ENDING: BARELY MADE IT (Age ${s.age})\n\nYou find a community college and work your way up.`, isEnd: true },
-            ending_prison_tutor: { text: (s) => `🏛️ ENDING: THE PRISON TUTOR (Age ${s.age})\n\nYou teach others inside.`, isEnd: true },
-            neutral_end: { text: (s) => `😐 ENDING: SURVIVOR (Age ${s.age})\n\nYou just endure.`, isEnd: true }
-        };
+const educatorQuestions=[
+ {text:"You are preparing the course. Some online materials are outdated, while newer resources may be inaccessible or unsuitable for the facility. What do you do?",
+  choices:[
+   ["Select materials carefully, check accuracy and relevance, and prepare offline alternatives.",{teaching:2,critical:2,responsibility:1}],
+   ["Use the first materials you find because the course needs to start quickly.",{teaching:0,critical:-1}],
+   ["Choose only the easiest materials so that the class appears successful.",{teaching:0,equity:-1}]
+  ]},
+ {text:"There are 10 tablets but 20 students. Some students already have more computer experience than others. How do you distribute access?",
+  choices:[
+   ["Create a rotating schedule and provide extra support to students who need it.",{equity:2,teaching:1}],
+   ["Give tablets to the students who already perform best.",{teaching:1,equity:-2}],
+   ["Let students compete for the devices without changing the rules.",{equity:-1,responsibility:-1}]
+  ]},
+ {text:"A student challenges one of your explanations and points out that a course example does not reflect their experience. What is your response?",
+  choices:[
+   ["Take the criticism seriously and revise the discussion together.",{relationship:2,critical:2}],
+   ["Explain that you are the teacher and move on.",{relationship:-2,equity:-1}],
+   ["Invite the student to explain their view, but do not change the lesson.",{relationship:1,critical:1}]
+  ]},
+ {text:"The prison environment makes it difficult to build an equal classroom relationship. Staff interruptions and strict rules disrupt class. What do you do?",
+  choices:[
+   ["Set respectful classroom expectations and advocate for protected learning time.",{relationship:2,responsibility:2}],
+   ["Accept every restriction without communicating its educational impact.",{responsibility:-1,teaching:-1}],
+   ["Use your status as an outside educator to demand obedience.",{relationship:-2,equity:-1}]
+  ]},
+ {text:"Your work is emotionally demanding and you receive little recognition. What guides your next decision?",
+  choices:[
+   ["Continue responsibly while setting sustainable boundaries and seeking support.",{responsibility:2,relationship:1}],
+   ["Treat students as a project that will improve your professional reputation.",{responsibility:-2,relationship:-1}],
+   ["Leave without helping arrange continuity for the students.",{responsibility:-1}]
+  ]}
+];
 
-        function loadNode(key) {
-            const node = gameData[key];
-            if (!node) return;
-            
-            if (key === 'childhood_home' || key === 'arrest' || key === 'prison_entry') showTips(currentTips); else showTips(null);
-            
-            storyText.innerText = typeof node.text === 'function' ? node.text(playerState) : node.text;
-            updateStats();
-            const choices = typeof node.choices === 'function' ? node.choices(playerState) : node.choices;
-            renderChoices(choices, node.isEnd);
-        }
+function educatorStats(){
+ const e=educatorState;
+ showStats([
+  ["Teaching",e.teaching],
+  ["Equity",e.equity],
+  ["Critical thinking",e.critical],
+  ["Classroom trust",e.relationship]
+ ]);
+}
 
-        function renderChoices(choices, isEnd = false) {
-            choicesContainer.innerHTML = '';
-            if (isEnd) {
-                const btn = document.createElement('button');
-                btn.className = 'restart-btn';
-                btn.innerText = 'Play Again';
-                btn.onclick = () => { studentGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
-                choicesContainer.appendChild(btn);
-                return;
-            }
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.className = 'choice-btn';
-                btn.innerText = choice.text;
-                btn.onclick = () => {
-                    if (choice.effect) {
-                        if (choice.effect.age) playerState.age += choice.effect.age;
-                        if (choice.effect.mental) playerState.mental += choice.effect.mental;
-                    }
-                    updateStats();
-                    btn.disabled = true;
-                    setTimeout(() => loadNode(choice.next), 250);
-                };
-                choicesContainer.appendChild(btn);
-            });
-        }
+function educatorStep(index){
+ educatorState.choices=index;
+ currentStep=index+1;
+ updateProgress(index,educatorQuestions.length);
+ educatorStats();
 
+ if(index>=educatorQuestions.length){
+  finishEducator();
+  return;
+ }
 
-        // ==========================================
-        // ===== 二、教育者视角核心逻辑 =====
-        // ==========================================
-        let eduState = { budget: 100, morale: 100, state: '', hasCS1: false };
-        const eduStoryText = document.getElementById('eduStoryText');
-        const eduChoicesContainer = document.getElementById('eduChoicesContainer');
+ const q=educatorQuestions[index];
+ renderScene(`SCENARIO ${index+1} OF ${educatorQuestions.length}\n\n${q.text}`,
+   q.choices.map(x=>({text:x[0],effect:x[1]})),
+   c=>{
+     Object.entries(c.effect).forEach(([key,val])=>educatorState[key]+=val);
+     educatorStep(index+1);
+   });
+}
 
-        const eduData = {
-            edu_start: {
-                text: (s) => `You are an educator assigned to a state penitentiary in ${s.state}. You want to start a CS1 coding program, but the warden is skeptical. You have limited budget and morale.`,
-                choices: [
-                    { text: "Pitch the program to the warden.", next: "edu_warden" },
-                    { text: "Go directly to the inmates and recruit.", next: "edu_recruit" }
-                ]
-            },
-            edu_warden: {
-                text: (s) => {
-                    if (s.hasCS1) {
-                        return `The warden says: 'Coding? Well, the state already has a framework for this, so I guess I have to let you try. But I'm only giving you $20.' (Budget: ${s.budget})`;
-                    }
-                    return `The warden says: 'Coding? These inmates need discipline, not laptops. We don't have any programs for this. You can have $20 for the whole year.' (Budget: ${s.budget})`;
-                },
-                choices: [
-                    { text: "Accept the budget and try to find donated laptops.", next: "edu_donations", effect: { budget: -20, morale: -10 } },
-                    { text: "Argue back about the 43% recidivism reduction.", next: "edu_argue" }
-                ]
-            },
-            edu_recruit: {
-                text: "You walk into the yard. Some inmates are interested, but others warn you: 'The guards don't like us gathering. And we got no tablets.'",
-                choices: [
-                    { text: "Start an underground coding class using paper.", next: "edu_paper", effect: { morale: -5 } },
-                    { text: "Give up. The system is too rigid.", next: "edu_bad_end", effect: { morale: -30 } }
-                ]
-            },
-            edu_donations: {
-                text: "You manage to get a few old laptops donated. But the prison IT guy says: 'No internet. No USB drives. No flash drives.' The inmates will have to code on notepad.",
-                choices: [
-                    { text: "Teach them the fundamentals anyway.", next: "edu_success" },
-                    { text: "This is useless without internet. Quit.", next: "edu_bad_end", effect: { morale: -20 } }
-                ]
-            },
-            edu_argue: {
-                text: "The warden is moved by the data. She allocates $500 for the program, but warns: 'If one inmate gets into trouble, I'm shutting it down.'",
-                choices: [
-                    { text: "Accept the deal and run the program.", next: "edu_success" }
-                ]
-            },
-            edu_paper: {
-                text: "You teach them with paper and pencils. It's slow. But one inmate writes a simple algorithm that solves a math puzzle. He looks at you and smiles.",
-                choices: [
-                    { text: "Keep pushing forward.", next: "edu_success", effect: { morale: 20 } }
-                ]
-            },
-            edu_success: {
-                text: (s) => "Against all odds, the program works. You have 10 dedicated students. They are learning to code. But the warden announces a sudden budget cut. Your salary is cut in half.",
-                choices: [
-                    { text: "Stay and teach for free.", next: "edu_good_end", effect: { morale: 30 } },
-                    { text: "Leave. You have to survive too.", next: "edu_neutral_end" }
-                ]
-            },
-            edu_good_end: {
-                text: "🎉 ENDING: THE BEACON\n\nYou stayed. Your students eventually created a small web app that helps inmates track their legal documents. They got released and got jobs. You broke the cycle.",
-                isEnd: true
-            },
-            edu_neutral_end: {
-                text: "😐 ENDING: THE REALIST\n\nYou left the prison system. You couldn't save them all. But the few who learned from you kept coding. Your work mattered, even if the system didn't.",
-                isEnd: true
-            },
-            edu_bad_end: {
-                text: "💔 ENDING: CRUSHED BY RED TAPE\n\nThe system was too big, too slow. The inmates never got to code. They sit in their cells, forgotten by everyone.",
-                isEnd: true
-            }
-        };
+function finishEducator(){
+ const e=educatorState;
+ const total=e.teaching+e.equity+e.critical+e.relationship+e.responsibility;
+ let title,body,reflection;
 
-        function loadEduNode(key) {
-            const node = eduData[key];
-            if (!node) return;
-            eduStoryText.innerText = typeof node.text === 'function' ? node.text(eduState) : node.text;
-            renderEduChoices(node.choices, node.isEnd);
-        }
+ if(e.equity>=3 && e.relationship>=3 && e.critical>=2 && e.responsibility>=2){
+  title="ENDING: THE EDUCATOR WHO BUILDS WITH STUDENTS";
+  body="You demonstrate strong subject knowledge, thoughtful material selection, critical thinking, and a commitment to a respectful classroom. You recognize that students are not passive recipients of help: they bring knowledge, judgment, and agency. You also understand that good teaching requires institutional support.";
+  reflection="What makes a classroom relationship equitable when teacher and students do not have equal institutional power?";
+ }else if(total>=5){
+  title="ENDING: A COMMITTED EDUCATOR";
+  body="You provide meaningful instruction and make several thoughtful decisions, but some constraints or habits limit the classroom's potential. You have helped students learn, while recognizing that good intentions alone cannot remove institutional barriers.";
+  reflection="What would help you move from being a capable teacher to creating a more equitable learning environment?";
+ }else if(total>=0){
+  title="ENDING: THE COMFORTABLE AUTHORITY";
+  body="You teach the required material, but often prioritize convenience, control, or appearances over student voice and access. The classroom functions, yet the relationship remains unequal and some students are left behind.";
+  reflection="When does authority intended to maintain order begin to undermine learning?";
+ }else{
+  title="ENDING: FORGOTTEN PURPOSE";
+  body="You increasingly see yourself as the authority rather than as an educator. You make little effort to adapt materials, listen to students, or challenge unfair barriers. The role of teaching becomes separated from its responsibility to learners.";
+  reflection="How can an educator's power reproduce the same inequalities they hoped to challenge?";
+ }
 
-        function renderEduChoices(choices, isEnd = false) {
-            eduChoicesContainer.innerHTML = '';
-            if (isEnd) {
-                const btn = document.createElement('button');
-                btn.className = 'restart-btn';
-                btn.innerText = 'Play Again';
-                btn.onclick = () => { educatorGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
-                eduChoicesContainer.appendChild(btn);
-                return;
-            }
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.className = 'choice-btn';
-                btn.innerText = choice.text;
-                btn.onclick = () => {
-                    if (choice.effect) {
-                        if (choice.effect.budget) eduState.budget += choice.effect.budget;
-                        if (choice.effect.morale) eduState.morale += choice.effect.morale;
-                    }
-                    btn.disabled = true;
-                    setTimeout(() => loadEduNode(choice.next), 250);
-                };
-                eduChoicesContainer.appendChild(btn);
-            });
-        }
+ showEnding(title,body,reflection);
+}
 
-        // ==========================================
-        // ===== 三、管理者/狱警/典狱长视角核心逻辑 =====
-        // ==========================================
-        let mgrState = { security: 100, budget: 1000 };
-        const mgrStoryText = document.getElementById('mgrStoryText');
-        const mgrChoicesContainer = document.getElementById('mgrChoicesContainer');
-        const mgrSecurity = document.getElementById('mgrSecurity');
-        const mgrBudget = document.getElementById('mgrBudget');
-        const mgrRoleDisplay = document.getElementById('mgrRoleDisplay');
+// STAFF PERSPECTIVE: RANDOMLY ASSIGNED GUARD OR MANAGER
+function startStaffGame(){
+ const role=Math.random()<.5?"guard":"manager";
 
-        const mgrData = {
-            mgr_start: {
-                text: "You are part of the prison staff. The system is broken. Will you play as a Guard, or the Warden?",
-                choices: [
-                    { text: "I am a Guard just trying to feed my family.", next: "guard_start", effect: {} },
-                    { text: "I am the Warden managing the facility.", next: "warden_start", effect: {} }
-                ]
-            },
-            
-            // --- 狱警分支 (Guard) ---
-            guard_start: {
-                text: (s) => {
-                    mgrRoleDisplay.innerText = "TIPS: You are a Correctional Officer (Guard). You didn't go to college; this job pays the bills. Today, an inmate asks to use a tablet for a coding class.";
-                    return `The rulebook says 'no unauthorized tech', but the educator says it's legit. What do you do? (Control: ${s.security}%)`;
-                },
-                choices: [
-                    { text: "Help the inmate. Break the small rule for education.", next: "guard_help", effect: { security: -10 } },
-                    { text: "Report the inmate. Rules are rules.", next: "guard_strict", effect: { security: 10 } }
-                ]
-            },
-            guard_help: {
-                text: (s) => "You let them use the tablet. The inmate learns fast and thanks you. But your supervisor sees the log and chews you out for compromising security. Another inmate starts a fight in the yard.",
-                choices: [
-                    { text: "Defend your action. Education is good.", next: "guard_good_end", effect: { security: -5 } },
-                    { text: "To regain control, use force.", next: "guard_force", effect: { security: 20, budget: -100 } }
-                ]
-            },
-            guard_strict: {
-                text: (s) => {
-                    mgrRoleDisplay.innerText = "TIPS: The 'Alabama Solution' refers to brutal, violent enforcement tactics used to maintain control.";
-                    return "You report them. The inmate is sent to solitary confinement. The educator is furious. To assert dominance in the block, you decide to violently discipline a rowdy inmate. What do you do?";
-                },
-                choices: [
-                    { text: "Beat the inmate in front of others (Alabama Solution).", next: "guard_bad_end", effect: { security: -10 } },
-                    { text: "De-escalate and let the warden handle it.", next: "guard_neutral_end", effect: { security: 5 } }
-                ]
-            },
-            guard_force: {
-                text: (s) => "You use excessive force to quell the fight. The inmates fear you. Order is restored, but you feel sick to your stomach. The state is investigating the incident.",
-                choices: [
-                    { text: "Cover it up with your fellow officers.", next: "guard_dark_end" }
-                ]
-            },
-            guard_good_end: {
-                text: "🎉 ENDING: THE GOOD GUARD\n\nYou treated the inmates like humans. It cost you some respect from corrupt colleagues, but the inmate you helped got a job after release and wrote you a letter of thanks.",
-                isEnd: true
-            },
-            guard_bad_end: {
-                text: "💔 ENDING: THE 'ALABAMA SOLUTION'\n\nYour violence was filmed by a smuggled phone. You are prosecuted for civil rights violations. The inmates you beat are left with lifelong trauma. You realize you became a monster.",
-                isEnd: true
-            },
-            guard_neutral_end: {
-                text: "😐 ENDING: THE SURVIVOR\n\nYou kept your head down, followed the rules, and went home to your family. The system is still broken, but you kept your hands clean.",
-                isEnd: true
-            },
-            guard_dark_end: {
-                text: "☠️ ENDING: CORRUPTION\n\nYou covered up the violence. The culture of abuse continues. You keep your job, but the prison remains a dark, violent place.",
-                isEnd: true
-            },
+ if(role==="guard"){
+  staffState={
+   role,
+   training:Math.floor(Math.random()*3)+1,
+   facility:Math.random()<.5?"large":"medium",
+   accountability:0,
+   humanity:0,
+   corruption:0
+  };
 
-            // --- 典狱长分支 (Warden) ---
-            warden_start: {
-                text: (s) => {
-                    mgrRoleDisplay.innerText = "TIPS: You are the Warden. You must balance the prison's budget, security, and the moral implications of the Prison Industrial Complex.";
-                    return `A corporate contractor offers you a massive bribe: If you assign inmates to work in their call center for $1/hour, you get a cut. Alternatively, you can fund a real CS education program. (Budget: $${s.budget})`;
-                },
-                choices: [
-                    { text: "Take the bribe. Let's maximize profit (PIC).", next: "warden_pic", effect: { budget: 2000, security: -10 } },
-                    { text: "Reject the bribe. Focus on real education.", next: "warden_edu", effect: { budget: -300, security: -5 } }
-                ]
-            },
-            warden_pic: {
-                text: (s) => "You partner with the industrial complex. Inmates work in brutal conditions for pennies. Your budget is huge. But tension is rising. Inmates are planning a strike. (Budget: $" + s.budget + ")",
-                choices: [
-                    { text: "Crush the strike with lockdowns.", next: "warden_dictator_end", effect: { security: -20 } },
-                    { text: "Realize your mistake. Reinvest in education.", next: "warden_redemption", effect: { budget: -1000, security: -5 } }
-                ]
-            },
-            warden_edu: {
-                text: (s) => "You fight the industrial complex and fund the educator's CS program. The state government is unhappy you aren't maximizing profit. Your budget is tight. (Budget: $" + s.budget + ")",
-                choices: [
-                    { text: "Fund it anyway. Education reduces recidivism.", next: "warden_visionary_end", effect: { budget: -100 } },
-                    { text: "Ask tech companies for donations.", next: "warden_good_end", effect: { budget: 500 } }
-                ]
-            },
-            warden_redemption: {
-                text: (s) => "You stop the exploitation and fund education. The contractors are furious, but the inmates begin to thrive.",
-                choices: [
-                    { text: "Commit to the new path.", next: "warden_good_end", effect: { security: 10 } }
-                ]
-            },
-            warden_dictator_end: {
-                text: "☠️ ENDING: THE PROFITEER\n\nYou ran the prison like a slave camp. You made millions. But a massive riot broke out. The facility burned down, and you were indicted for corruption.",
-                isEnd: true
-            },
-            warden_visionary_end: {
-                text: "🎉 ENDING: THE VISIONARY WARDEN\n\nYou stood against the Prison Industrial Complex. It was hard, but the education program became a national model. Recidivism dropped by 40%.",
-                isEnd: true
-            },
-            warden_good_end: {
-                text: "🌟 ENDING: BALANCED JUSTICE\n\nYou secured private funding for the CS program and maintained a safe facility. You proved that prisons can be for reform, not just exploitation.",
-                isEnd: true
-            }
-        };
+  showGame("staff","Authority on the Unit","Correctional Officer",
+   `RANDOM ASSIGNMENT: You are a correctional officer at a ${staffState.facility} fictional facility. Your training level is ${["","basic","intermediate","advanced"][staffState.training]}. Training may shape what you know, but it does not determine whether you act ethically.`);
+  guardStep(0);
 
-        function updateMgrStats() {
-            mgrSecurity.innerText = mgrState.security + '%';
-            mgrSecurity.className = mgrState.security <= 30 ? 'text-danger' : (mgrState.security <= 60 ? 'text-warning' : 'text-success');
-            mgrBudget.innerText = '$' + mgrState.budget;
-            mgrBudget.className = mgrState.budget <= 200 ? 'text-danger' : (mgrState.budget <= 500 ? 'text-warning' : 'text-success');
-        }
+ }else{
+  staffState={
+   role,
+   facility:Math.random()<.5?"large":"medium",
+   education:0,
+   profit:0,
+   accountability:0
+  };
 
-        function loadMgrNode(key) {
-            const node = mgrData[key];
-            if (!node) return;
-            updateMgrStats();
-            
-            if (key !== 'guard_start' && key !== 'warden_start' && key !== 'guard_strict') {
-                mgrRoleDisplay.innerText = "TIPS: The prison industrial complex often incentivizes cheap labor over rehabilitation. Alabama's 'Solutions' and similar systems reflect the darkest sides of corrections.";
-            }
+  showGame("staff","Managing the Institution","Facility Manager",
+   `RANDOM ASSIGNMENT: You are a manager at a ${staffState.facility} fictional facility. You oversee education funding, contracts, technology access, and staff accountability.`);
+  managerStep(0);
+ }
+}
 
-            mgrStoryText.innerText = typeof node.text === 'function' ? node.text(mgrState) : node.text;
-            renderMgrChoices(node.choices, node.isEnd);
-        }
+const guardQuestions=[
+ {text:"A student asks to use a tablet for an approved CS1 lesson. The rules are confusing, and you could either clarify the authorization or deny access immediately.",
+  choices:[
+   ["Check the authorization and help the student access the approved lesson.",{humanity:2,accountability:1}],
+   ["Deny access because refusing is easier than checking.",{humanity:-1,accountability:-1}],
+   ["Give access only to students you personally like.",{humanity:-1,accountability:-1}]
+  ]},
+ {text:"You notice another officer bringing prohibited drugs into the facility. You know that substance use and overdose can have devastating consequences.",
+  choices:[
+   ["Report the conduct through an appropriate independent channel and preserve evidence.",{accountability:2,corruption:-2}],
+   ["Ignore it because reporting a colleague could make work harder.",{accountability:-2,corruption:1}],
+   ["Participate for personal profit.",{corruption:3,accountability:-3}]
+  ]},
+ {text:"An incarcerated person insults you during a tense moment. You have the power to use force, but there is no immediate threat requiring it.",
+  choices:[
+   ["De-escalate, keep distance, and follow policy.",{humanity:2,accountability:1}],
+   ["Use unnecessary force to punish the disrespect.",{humanity:-3,accountability:-2}],
+   ["Ask another staff member to intervene and document the incident.",{humanity:1,accountability:2}]
+  ]},
+ {text:"You have two tablets available. Several students want to participate in class.",
+  choices:[
+   ["Use a transparent rotation so access is not based on favoritism.",{humanity:2,accountability:1}],
+   ["Give them only to students with the highest grades.",{humanity:-1,accountability:0}],
+   ["Keep them unused to avoid extra work.",{humanity:-2,accountability:-1}]
+  ]},
+ {text:"A colleague asks you to help hide an incident report after an incarcerated person is injured.",
+  choices:[
+   ["Refuse and report the incident accurately.",{accountability:3,corruption:-2}],
+   ["Help change the report to protect the team.",{corruption:3,accountability:-3}],
+   ["Stay silent and hope someone else handles it.",{accountability:-2,corruption:1}]
+  ]}
+];
 
-        function renderMgrChoices(choices, isEnd = false) {
-            mgrChoicesContainer.innerHTML = '';
-            if (isEnd) {
-                const btn = document.createElement('button');
-                btn.className = 'restart-btn';
-                btn.innerText = 'Play Again';
-                btn.onclick = () => { managerGameScreen.style.display = 'none'; perspectiveScreen.style.display = 'block'; };
-                mgrChoicesContainer.appendChild(btn);
-                return;
-            }
-            choices.forEach(choice => {
-                const btn = document.createElement('button');
-                btn.className = 'choice-btn';
-                btn.innerText = choice.text;
-                btn.onclick = () => {
-                    if (choice.effect) {
-                        if (choice.effect.security) mgrState.security += choice.effect.security;
-                        if (choice.effect.budget) mgrState.budget += choice.effect.budget;
-                        if (mgrState.security > 100) mgrState.security = 100;
-                        if (mgrState.security < 0) mgrState.security = 0;
-                    }
-                    btn.disabled = true;
-                    setTimeout(() => loadMgrNode(choice.next), 250);
-                };
-                mgrChoicesContainer.appendChild(btn);
-            });
-        }
-    </script>
+function staffStats(){
+ const s=staffState;
+ if(s.role==="guard"){
+  showStats([
+   ["Training level",s.training+"/3"],
+   ["Humanity",s.humanity],
+   ["Accountability",s.accountability],
+   ["Corruption",s.corruption]
+  ]);
+ }else{
+  showStats([
+   ["Education support",s.education],
+   ["Profit priority",s.profit],
+   ["Accountability",s.accountability]
+  ]);
+ }
+}
+
+function guardStep(index){
+ currentStep=index+1;
+ updateProgress(index,guardQuestions.length);
+ staffStats();
+
+ if(index>=guardQuestions.length){
+  finishGuard();
+  return;
+ }
+
+ const q=guardQuestions[index];
+ renderScene(`DECISION ${index+1} OF ${guardQuestions.length}\n\n${q.text}`,
+  q.choices.map(x=>({text:x[0],effect:x[1]})),
+  c=>{
+   Object.entries(c.effect).forEach(([key,val])=>staffState[key]+=val);
+   guardStep(index+1);
+  });
+}
+
+function finishGuard(){
+ const s=staffState;
+ let title,body,reflection;
+
+ if(s.corruption>=3 || s.humanity<=-4){
+  title="ENDING: ABUSER OF THE SYSTEM";
+  body="You repeatedly use authority for personal gain or punishment. Your actions deepen fear and undermine safety. A uniform does not remove personal responsibility.";
+  reflection="What forms of independent oversight can prevent abuse and protect people who report it?";
+ }else if(s.accountability>=5 && s.humanity>=3 && s.corruption<=0){
+  title="ENDING: THE ACCOUNTABLE OFFICER";
+  body="You use authority with restraint, respect approved educational access, and refuse to protect misconduct. You cannot repair the whole institution alone, but your decisions reduce harm and support accountability.";
+  reflection="What institutional conditions would make ethical conduct easier and more consistent?";
+ }else if(s.accountability>=1 && s.humanity>=0){
+  title="ENDING: THE RULE FOLLOWER";
+  body="You avoid the worst abuses and sometimes support students, but you often choose convenience or silence when a stronger response is needed. Following rules matters, but so does questioning harmful practices.";
+  reflection="When is following an existing rule not enough to act responsibly?";
+ }else{
+  title="ENDING: THE SILENT ENABLER";
+  body="You do not always commit the harm directly, but you allow misconduct or unequal treatment to continue. Silence can protect an institution at the expense of the people living inside it.";
+  reflection="How can inaction contribute to institutional harm?";
+ }
+
+ showEnding(title,body,reflection);
+}
+
+const managerQuestions=[
+ {text:"You have a limited annual budget. The CS1 educator requests devices, updated materials, and protected class time. What is your policy?",
+  choices:[
+   ["Fund the program and create a transparent plan for equitable access.",{education:3,accountability:1}],
+   ["Provide minimal funding because education is an optional expense.",{education:-2,profit:1}],
+   ["Fund only a small program for students who already perform well.",{education:0,accountability:-1}]
+  ]},
+ {text:"A contractor offers a private benefit if you assign incarcerated people to low-paid work in a call center. The arrangement may benefit the contractor and your facility budget.",
+  choices:[
+   ["Reject the private benefit and require independent review of any labor contract.",{accountability:3,profit:-1}],
+   ["Accept the arrangement because it increases revenue.",{profit:3,accountability:-3}],
+   ["Accept, but describe the arrangement publicly as a job-training program.",{profit:2,accountability:-2}]
+  ]},
+ {text:"The facility's tablet system charges users for some services. A vendor proposes complicated fees and expensive messaging rates.",
+  choices:[
+   ["Require clear pricing, free educational access where possible, and an audit of fees.",{education:1,accountability:3,profit:-1}],
+   ["Approve the fees because the revenue helps the facility.",{profit:3,accountability:-2}],
+   ["Do not review the contract; leave the decision to the vendor.",{accountability:-2,profit:1}]
+  ]},
+ {text:"A report shows that students have very unequal access to devices and instructors. Some staff argue that equal access is too expensive.",
+  choices:[
+   ["Create a needs-based plan, publish access criteria, and review outcomes.",{education:2,accountability:2}],
+   ["Give resources to students who are easiest to teach.",{education:0,accountability:-2}],
+   ["Keep the current system because changing it may cause complaints.",{education:-2,accountability:-1}]
+  ]},
+ {text:"A serious use-of-force incident raises questions about staff conduct. The facility's reputation may suffer if the facts become public.",
+  choices:[
+   ["Ensure an independent investigation and protect accurate reporting.",{accountability:3}],
+   ["Protect the facility's image and discourage staff from speaking.",{accountability:-3,profit:1}],
+   ["Wait and see whether the issue disappears.",{accountability:-2}]
+  ]}
+];
+
+function managerStep(index){
+ currentStep=index+1;
+ updateProgress(index,managerQuestions.length);
+ staffStats();
+
+ if(index>=managerQuestions.length){
+  finishManager();
+  return;
+ }
+
+ const q=managerQuestions[index];
+ renderScene(`POLICY DECISION ${index+1} OF ${managerQuestions.length}\n\n${q.text}`,
+  q.choices.map(x=>({text:x[0],effect:x[1]})),
+  c=>{
+   Object.entries(c.effect).forEach(([key,val])=>staffState[key]+=val);
+   managerStep(index+1);
+  });
+}
+
+function finishManager(){
+ const s=staffState;
+ let title,body,reflection;
+
+ if(s.accountability>=7 && s.education>=3 && s.profit<=0){
+  title="ENDING: THE PUBLIC-SERVICE MANAGER";
+  body="You invest in education, reject private benefits, scrutinize fees, and support independent accountability. Your decisions do not solve every structural problem, but they make public responsibility more important than personal or institutional profit.";
+  reflection="What checks are needed to ensure a manager's good intentions become lasting policy?";
+ }else if(s.profit>=4 || s.accountability<=-3){
+  title="ENDING: THE AUTHORITARIAN PROFITEER";
+  body="You prioritize revenue, reputation, and institutional control over education and accountability. The facility may appear financially efficient, but the costs are shifted onto incarcerated people and their families.";
+  reflection="Who benefits financially from the decisions, and who bears their costs?";
+ }else{
+  title="ENDING: THE SYSTEM MAINTAINER";
+  body="You make some constructive decisions, but you also preserve policies that prioritize convenience or institutional stability. You may not see yourself as abusive, yet the system continues to limit access and weaken accountability.";
+  reflection="Can a manager be neutral when existing policies already distribute power and resources unequally?";
+ }
+
+ showEnding(title,body,reflection);
+}
+</script>
 </body>
 </html>
