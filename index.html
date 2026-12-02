@@ -1,25 +1,29 @@
+```html
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christine's Website</title>
-    <!-- 引入 FontAwesome 图标库 (用于侧边栏和搜索图标) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <title>Christine Zhang | Computing and Incarceration</title>
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        /* ================= 全局变量与基础设置 ================= */
+
         :root {
-            --bg-color: #fdf8f5; /* 背景色：淡淡的暖粉色 */
+            --bg-color: #fdf8f5;
             --text-main: #333;
             --text-muted: #888;
             --sidebar-bg: transparent;
             --card-bg: #ffffff;
-            --accent-color: #e8a8a8; /* 主题粉色 */
+            --accent-color: #e8a8a8;
             --border-radius: 12px;
             --transition: all 0.3s ease;
         }
 
-        /* 暗黑模式变量 */
         [data-theme="dark"] {
             --bg-color: #1a1a1a;
             --text-main: #e0e0e0;
@@ -43,10 +47,15 @@
             min-height: 100vh;
         }
 
-        a { text-decoration: none; color: inherit; }
-        ul { list-style: none; }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
 
-        /* ================= 页面布局 (三栏) ================= */
+        ul {
+            list-style: none;
+        }
+
         .layout {
             display: flex;
             width: 100%;
@@ -57,6 +66,7 @@
         }
 
         /* ================= 左侧边栏 ================= */
+
         .sidebar-left {
             width: 200px;
             flex-shrink: 0;
@@ -80,13 +90,35 @@
             background-color: #fff;
             overflow: hidden;
         }
-        .avatar-box:hover { transform: rotate(10deg) scale(1.05); }
-        .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
 
-        .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; }
-        .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
+        .avatar-box:hover {
+            transform: rotate(10deg) scale(1.05);
+        }
 
-        .nav-menu { width: 100%; }
+        .avatar-box img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: contain;
+        }
+
+        .site-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .site-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .nav-menu {
+            width: 100%;
+        }
+
         .nav-menu a {
             display: flex;
             align-items: center;
@@ -97,13 +129,20 @@
             transition: var(--transition);
             font-size: 0.95rem;
         }
-        .nav-menu a:hover, .nav-menu a.active {
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
             color: var(--accent-color);
             background-color: rgba(232, 168, 168, 0.1);
         }
-        .nav-menu i { width: 20px; text-align: center; }
 
-        /* 暗黑模式按钮 */
+        .nav-menu i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Dark Mode */
+
         .theme-toggle {
             margin-top: auto;
             cursor: pointer;
@@ -114,9 +153,13 @@
             padding: 20px;
             transition: var(--transition);
         }
-        .theme-toggle:hover { color: var(--accent-color); }
 
-        /* ================= 中间内容区 ================= */
+        .theme-toggle:hover {
+            color: var(--accent-color);
+        }
+
+        /* ================= 中间内容 ================= */
+
         .main-content {
             flex: 1;
             min-width: 0;
@@ -127,54 +170,63 @@
             padding-bottom: 40px;
         }
 
-        /* 顶部横幅 */
         .banner {
-            background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05));
+            background: linear-gradient(
+                135deg,
+                rgba(232, 168, 168, 0.2),
+                rgba(232, 168, 168, 0.05)
+            );
+
             border-radius: var(--border-radius);
             padding: 30px;
             text-align: center;
             color: var(--text-main);
             border: 1px solid rgba(232, 168, 168, 0.3);
         }
-        .banner h2 { font-weight: normal; margin-bottom: 5px; }
-        .banner p { color: var(--text-muted); font-size: 0.9rem; }
 
-        /* 文章卡片 */
+        .banner h2 {
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+
+        .banner p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
         .article-card {
             background: var(--card-bg);
             border-radius: var(--border-radius);
             padding: 25px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
             transition: var(--transition);
-            cursor: pointer;
         }
+
         .article-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.08);
         }
+
         .article-title {
             font-size: 1.3rem;
             font-weight: bold;
             margin-bottom: 10px;
             transition: var(--transition);
         }
-        .article-card:hover .article-title { color: var(--accent-color); }
+
+        .article-card:hover .article-title {
+            color: var(--accent-color);
+        }
+
         .article-excerpt {
             color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 15px;
             line-height: 1.6;
         }
-        .article-meta {
-            display: flex;
-            gap: 15px;
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            border-top: 1px dashed #eee;
-            padding-top: 15px;
-        }
 
         /* ================= 右侧边栏 ================= */
+
         .sidebar-right {
             width: 280px;
             flex-shrink: 0;
@@ -193,6 +245,7 @@
             padding: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
         }
+
         .widget-title {
             font-size: 1rem;
             font-weight: bold;
@@ -201,6 +254,7 @@
             align-items: center;
             gap: 8px;
         }
+
         .widget-title::before {
             content: '';
             display: inline-block;
@@ -210,7 +264,8 @@
             border-radius: 2px;
         }
 
-        /* 搜索框 */
+        /* Search */
+
         .search-box {
             display: flex;
             align-items: center;
@@ -218,6 +273,7 @@
             padding-bottom: 5px;
             margin-bottom: 10px;
         }
+
         .search-box input {
             border: none;
             background: transparent;
@@ -228,23 +284,64 @@
             font-size: 0.9rem;
         }
 
-        /* 侧边栏列表 */
-        .widget ul li { margin-bottom: 12px; }
+        /* Search Results */
+
+        #searchResults {
+            display: none;
+            margin-top: 10px;
+        }
+
+        .search-result {
+            display: block;
+            padding: 10px 5px;
+            border-bottom: 1px solid #eee;
+            transition: var(--transition);
+        }
+
+        .search-result:hover {
+            color: var(--accent-color);
+            padding-left: 8px;
+        }
+
+        .search-result-title {
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+
+        .search-result-page {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 3px;
+        }
+
+        /* Weekly Themes */
+
+        .widget ul li {
+            margin-bottom: 12px;
+        }
+
         .widget ul a {
             color: var(--text-muted);
             font-size: 0.9rem;
             transition: var(--transition);
             display: flex;
             justify-content: space-between;
+            line-height: 1.4;
         }
-        .widget ul a:hover { color: var(--accent-color); padding-left: 5px;}
 
-        /* 标签云 */
+        .widget ul a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        /* Tags */
+
         .tags-container {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
+
         .tag {
             padding: 4px 10px;
             background: var(--bg-color);
@@ -252,217 +349,605 @@
             font-size: 0.8rem;
             color: var(--text-muted);
             transition: var(--transition);
-            cursor: pointer;
         }
+
         .tag:hover {
             background: var(--accent-color);
             color: white;
         }
 
-        /* ================= 响应式设计 (手机端) ================= */
+        /* ================= Responsive ================= */
+
         @media (max-width: 1024px) {
-            .sidebar-right { display: none; } /* 中屏隐藏右栏 */
-        }
-        @media (max-width: 768px) {
-            .layout { flex-direction: column; padding: 10px; gap: 10px; }
-            .sidebar-left { 
-                width: 100%; height: auto; position: relative; flex-direction: row; 
-                justify-content: space-between; padding: 10px; align-items: center;
+            .sidebar-right {
+                display: none;
             }
-            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; }
-            .site-desc, .theme-toggle span { display: none; }
-            .nav-menu { display: none; } 
-            .main-content { padding-top: 0; }
         }
+
+        @media (max-width: 768px) {
+
+            .layout {
+                flex-direction: column;
+                padding: 10px;
+                gap: 10px;
+            }
+
+            .sidebar-left {
+                width: 100%;
+                height: auto;
+                position: relative;
+                flex-direction: row;
+                justify-content: space-between;
+                padding: 10px;
+                align-items: center;
+            }
+
+            .avatar-box {
+                width: 50px;
+                height: 50px;
+                margin-bottom: 0;
+            }
+
+            .site-desc,
+            .theme-toggle span {
+                display: none;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+
+            .main-content {
+                padding-top: 0;
+            }
+        }
+
     </style>
 </head>
+
 <body>
 
-    <div class="layout">
-        <!-- ================= 左侧边栏 ================= -->
-        <aside class="sidebar-left">
-            <div class="avatar-box">
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
-            </div>
-            <div class="site-name">Christine</div>
-            <div class="site-desc">bard '31</div>
+<div class="layout">
 
-            <nav class="nav-menu">
-            <a href="index.html" class="active"><i class="fa-solid fa-house"></i> Home</a>
-            <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-            <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
-            <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
-            <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
-            </nav>
+    <!-- ================= 左侧边栏 ================= -->
 
-            <!-- 交互：暗黑模式切换 -->
-            <div class="theme-toggle" id="themeBtn">
-                <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">Dark Mode</span>
-            </div>
-        </aside>
+    <aside class="sidebar-left">
 
-        <!-- ================= 中间内容区 ================= -->
-        <main class="main-content">
-            <!-- 顶部横幅 -->
-            <div class="banner">
-                <h2>Welcome to Christine's website</h2>
-                <p>CMSC 224: Computing and Incarceration</p>
-            </div>
+        <div class="avatar-box">
+            <img
+                src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei"
+                alt="Avatar">
+        </div>
 
-            <!-- 个人简介卡片 -->
-            <article class="article-card">
-                <h3 class="article-title">Hi, I'm Christine!</h3>
-                <p class="article-excerpt">
-                    I am an undergraduate student at Bard College, majoring in CS & Conservatory. This website is my final project for CMSC 224.
+        <div class="site-name">Christine Zhang</div>
+
+        <div class="site-desc">Bard College '31</div>
+
+        <nav class="nav-menu">
+
+            <a href="index.html" class="active">
+                <i class="fa-solid fa-house"></i>
+                Home
+            </a>
+
+            <a href="theme.html">
+                <i class="fa-solid fa-lightbulb"></i>
+                Theme
+            </a>
+
+            <a href="evidence.html">
+                <i class="fa-solid fa-book-open"></i>
+                Material &amp; Evidence
+            </a>
+
+            <a href="thoughts.html">
+                <i class="fa-solid fa-film"></i>
+                Thoughts &amp; Ideas
+            </a>
+
+            <a href="game.html">
+                <i class="fa-solid fa-gamepad"></i>
+                Game
+            </a>
+
+        </nav>
+
+        <div class="theme-toggle" id="themeBtn">
+
+            <i class="fa-solid fa-tree" id="themeIcon"></i>
+
+            <span id="themeText">Dark Mode</span>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= 中间内容 ================= -->
+
+    <main class="main-content">
+
+        <div class="banner">
+
+            <h2>Welcome to Christine's Website</h2>
+
+            <p>
+                CMSC 224: Computing and Incarceration
+            </p>
+
+        </div>
+
+
+        <!-- Introduction -->
+
+        <article class="article-card">
+
+            <h3 class="article-title">
+                Hi, I'm Christine Zhang!
+            </h3>
+
+            <p class="article-excerpt">
+
+                I am an undergraduate student at Bard College,
+                majoring in CS &amp; Conservatory.
+
+                This website is my final project for CMSC 224:
+                Computing and Incarceration.
+
+            </p>
+
+        </article>
+
+
+        <!-- Project Overview -->
+
+        <article class="article-card">
+
+            <h3 class="article-title">
+                Explore My Work
+            </h3>
+
+            <div class="article-excerpt">
+
+                <p style="margin-bottom: 20px;">
+
+                    This website brings together my course readings,
+                    writing, reflections, ideas, and my Prison Simulator Game.
+
                 </p>
-            </article>
-            
-            <!-- 项目介绍卡片 -->
-            <article class="article-card" style="margin-top: 20px;">
-                <h3 class="article-title">Explore My Work</h3>
-                <div class="article-excerpt">
-                    <p style="margin-bottom: 12px; font-weight: bold; color: var(--text-main);">
-                        *GenAI Disclaimer:
-                    </p>
-                    <p style="margin-bottom: 25px;">
-                        All the text content represents my own thoughts & ideas. I used the DeepSeek AI to assist with the HTML coding.
-                    </p>
-                    
-                    <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Theme Part:
-                    </p>
-                    <p style="margin-bottom: 25px;">
-                        This section explores the core paradox of carceral technology: how computing influences incarceration, and conversely, how the prison environment restricts and shapes computing and digital literacy.
-                    </p>
 
-                    <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Material & Evidence Part:
-                    </p>
-                    <p style="margin-bottom: 25px;">
-                        In the Material & Evidence section, I have included the articles we covered this semester and my personal ideas & reflections.
-                    </p>
 
-                    <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Thoughts & Ideas Part:
-                    </p>
-                    <p style="margin-bottom: 25px;">
-                        In the Thoughts & Ideas section, I reflected on the movies we watched in class, include some notes & thoughts about movies.
-                    </p>
+                <p style="margin-bottom: 12px;
+                          font-weight: bold;
+                          color: var(--accent-color);">
 
-                    <p style="margin-bottom: 12px; font-weight: bold; color: var(--accent-color);">
-                        Game Part:
-                    </p>
-                    <p style="margin-bottom: 10px;">
-                        At first, I planned to create a standard blog website, but I realized it was too boring. My roommate and I find a interesting website 
-                        <a href="https://1in8b.life/en/" target="_blank" style="color: var(--accent-color); text-decoration: underline;">https://1in8b.life/en/</a>. 
-                        It is a game where you cannot choose your born country, but you might change your fate based on your choices.
-                    </p>
-                    <p style="margin-bottom: 10px;">
-                        So I decided to create a similar game with a prison background:
-                    </p>
-                    <ul style="list-style-type: disc; margin-left: 20px; margin-bottom: 20px;">
-                        <li style="margin-bottom: 5px;">You cannot choose your birth or criminal background.</li>
-                        <li style="margin-bottom: 5px;">You cannot choose your pre-incarceration education, gender, or race.</li>
-                        <li>But you can achieve different endings based on your choices in prison.</li>
-                    </ul>
-                    <p style="margin-bottom: 20px;">
-                        Then I also considered whether I could use an educator/manager perspective to play this game, but I'm not sure if I can complete it.
-                    </p>
+                    Theme
 
-                    <p style="font-weight: bold;">
-                        Use the navigation menu on the left to explore!
-                    </p>
-                </div>
-            </article>
-        </main>
+                </p>
 
-        <!-- ================= 右侧边栏 ================= -->
-        <aside class="sidebar-right">
-            <!-- 搜索组件 -->
-            <div class="widget">
-                <div class="search-box">
-                    <input type="text" id="searchInput" placeholder="input keywords...">
-                    <i class="fa-solid fa-magnifying-glass" style="color: #888;"></i>
-                </div>
+                <p style="margin-bottom: 25px;">
+
+                    My central theme is the
+                    <strong>Butterfly Effect of Incarceration</strong>:
+                    how small decisions made by educators,
+                    administrators, and students can shape the futures
+                    of incarcerated learners.
+
+                </p>
+
+
+                <p style="margin-bottom: 12px;
+                          font-weight: bold;
+                          color: var(--accent-color);">
+
+                    Material &amp; Evidence
+
+                </p>
+
+                <p style="margin-bottom: 25px;">
+
+                    This section contains course readings,
+                    evidence, citations, and my responses to the
+                    ideas we discussed throughout the semester.
+
+                </p>
+
+
+                <p style="margin-bottom: 12px;
+                          font-weight: bold;
+                          color: var(--accent-color);">
+
+                    Thoughts &amp; Ideas
+
+                </p>
+
+                <p style="margin-bottom: 25px;">
+
+                    This section contains my class reflections,
+                    writing samples, movie responses, and ideas
+                    developed throughout the course.
+
+                </p>
+
+
+                <p style="margin-bottom: 12px;
+                          font-weight: bold;
+                          color: var(--accent-color);">
+
+                    Prison Simulator Game
+
+                </p>
+
+                <p style="margin-bottom: 10px;">
+
+                    I also created a prison simulation game that
+                    explores how a person's starting conditions and
+                    decisions can influence their possible future.
+
+                </p>
+
             </div>
 
-            <!-- 随机文章 -->
-            <div class="widget">
-                <div class="widget-title">digital literacy</div>
-                <ul>
-                    <li><a href="#">OS1：知识点梳理</a></li>
-                    <li><a href="#">mysql必知必会</a></li>
-                    <li><a href="#">built a AI robot for dad in Prison</a></li>
-                </ul>
+        </article>
+
+    </main>
+
+
+    <!-- ================= 右侧边栏 ================= -->
+
+    <aside class="sidebar-right">
+
+
+        <!-- Search -->
+
+        <div class="widget">
+
+            <div class="widget-title">
+                Search My Website
             </div>
 
-            <!-- 标签分类 -->
-            <div class="widget">
-                <div class="widget-title">分类</div>
-                <div class="tags-container">
-                    <span class="tag">C++ <small>19</small></span>
-                    <span class="tag">AI <small>16</small></span>
-                    <span class="tag">Blog <small>12</small></span>
-                    <span class="tag">Cs146s <small>9</small></span>
-                    <span class="tag">Go <small>5</small></span>
-                </div>
+            <div class="search-box">
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search keywords...">
+
+                <i
+                    class="fa-solid fa-magnifying-glass"
+                    style="color: #888;">
+                </i>
+
             </div>
-        </aside>
-    </div>
 
-    <!-- ================= JavaScript 交互逻辑 ================= -->
-    <script>
-        // 1. 暗黑模式切换交互
-        const themeBtn = document.getElementById('themeBtn');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
-        const htmlElement = document.documentElement;
+            <div id="searchResults"></div>
 
-        themeBtn.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-theme') === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Dark Mode';
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Light Mode';
-            }
-        });
+        </div>
 
-        // 2. 实时搜索过滤交互
-        const searchInput = document.getElementById('searchInput');
-        const articleCards = document.querySelectorAll('.article-card');
 
-        searchInput.addEventListener('input', (e) => {
-            const searchText = e.target.value.toLowerCase();
+        <!-- Weekly Themes -->
 
-            articleCards.forEach(card => {
-                // 获取标题和摘要的文本内容
-                const title = card.querySelector('.article-title').innerText.toLowerCase();
-                const excerpt = card.querySelector('.article-excerpt').innerText.toLowerCase();
-                
-                // 如果包含搜索词，则显示；否则隐藏
-                if (title.includes(searchText) || excerpt.includes(searchText)) {
-                    card.style.display = 'block';
-                    // 加一点淡入动画
-                    card.style.animation = 'fadeIn 0.4s ease forwards';
-                } else {
-                    card.style.display = 'none';
-                }
+        <div class="widget">
+
+            <div class="widget-title">
+                Weekly Themes
+            </div>
+
+            <ul>
+
+                <li>
+                    <a href="thoughts.html#week1">
+                        <span>Week 1 — Introduction</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="evidence.html#week2">
+                        <span>Week 2 — Aman &amp; Hogan</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="thoughts.html#week3">
+                        <span>Week 3 — Kalief Browder</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="evidence.html#week4">
+                        <span>Week 4 — Prison Labor</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="evidence.html#week5">
+                        <span>Week 5 — Digital Literacy</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="evidence.html#week6">
+                        <span>Week 6 — Prison Education</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="theme.html#week7">
+                        <span>Week 7 — Butterfly Effect</span>
+                    </a>
+                </li>
+
+                <li>
+                    <a href="game.html#week8">
+                        <span>Week 8 — Prison Simulator</span>
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
+
+        <!-- Categories -->
+
+        <div class="widget">
+
+            <div class="widget-title">
+                Categories
+            </div>
+
+            <div class="tags-container">
+
+                <span class="tag">Education</span>
+
+                <span class="tag">Incarceration</span>
+
+                <span class="tag">Technology</span>
+
+                <span class="tag">Digital Literacy</span>
+
+                <span class="tag">Prison Simulator</span>
+
+                <span class="tag">Reflection</span>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+</div>
+
+
+<!-- ================= JavaScript ================= -->
+
+<script>
+
+    /* ================= Dark Mode ================= */
+
+    const themeBtn = document.getElementById('themeBtn');
+
+    const themeIcon = document.getElementById('themeIcon');
+
+    const themeText = document.getElementById('themeText');
+
+    const htmlElement = document.documentElement;
+
+    themeBtn.addEventListener('click', () => {
+
+        if (htmlElement.getAttribute('data-theme') === 'dark') {
+
+            htmlElement.removeAttribute('data-theme');
+
+            themeIcon.className = 'fa-solid fa-tree';
+
+            themeText.innerText = 'Dark Mode';
+
+        } else {
+
+            htmlElement.setAttribute('data-theme', 'dark');
+
+            themeIcon.className = 'fa-solid fa-moon';
+
+            themeText.innerText = 'Light Mode';
+
+        }
+
+    });
+
+
+    /* ================= Website Search ================= */
+
+    const searchInput =
+        document.getElementById('searchInput');
+
+    const searchResults =
+        document.getElementById('searchResults');
+
+
+    const pages = [
+
+        {
+            keywords: [
+                "butterfly",
+                "theme",
+                "decision",
+                "student centered",
+                "educator",
+                "administrator"
+            ],
+
+            title: "The Butterfly Effect",
+            page: "Theme",
+            url: "theme.html"
+        },
+
+
+        {
+            keywords: [
+                "aman",
+                "hogan",
+                "reading",
+                "evidence",
+                "article"
+            ],
+
+            title: "Aman & Hogan",
+            page: "Material & Evidence",
+            url: "evidence.html"
+        },
+
+
+        {
+            keywords: [
+                "kalief",
+                "browder",
+                "pretrial",
+                "detention"
+            ],
+
+            title: "Kalief Browder Reflection",
+            page: "Thoughts & Ideas",
+            url: "thoughts.html"
+        },
+
+
+        {
+            keywords: [
+                "prison",
+                "profit",
+                "labor",
+                "incarcerated labor"
+            ],
+
+            title: "Prison Labor & Profit",
+            page: "Material & Evidence",
+            url: "evidence.html"
+        },
+
+
+        {
+            keywords: [
+                "digital",
+                "literacy",
+                "technology",
+                "computer"
+            ],
+
+            title: "Digital Literacy",
+            page: "Material & Evidence",
+            url: "evidence.html"
+        },
+
+
+        {
+            keywords: [
+                "movie",
+                "film",
+                "thoughts",
+                "reflection"
+            ],
+
+            title: "Class Reflections & Movie Responses",
+            page: "Thoughts & Ideas",
+            url: "thoughts.html"
+        },
+
+
+        {
+            keywords: [
+                "game",
+                "simulator",
+                "simulation",
+                "choice"
+            ],
+
+            title: "Prison Simulator Game",
+            page: "Game",
+            url: "game.html"
+        }
+
+    ];
+
+
+    searchInput.addEventListener('input', function () {
+
+        const searchText =
+            this.value.toLowerCase().trim();
+
+        searchResults.innerHTML = '';
+
+
+        if (searchText === '') {
+
+            searchResults.style.display = 'none';
+
+            return;
+
+        }
+
+
+        const results = pages.filter(function (item) {
+
+            return item.keywords.some(function (keyword) {
+
+                return keyword.includes(searchText)
+                    || searchText.includes(keyword);
+
             });
+
         });
 
-        // 添加一个淡入动画关键帧 (给 JS 动态调用)
-        const style = document.createElement('style');
-        style.innerHTML = `
-            @keyframes fadeIn {
-                from { opacity: 0; transform: translateY(10px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-        `;
-        document.head.appendChild(style);
-    </script>
+
+        if (results.length === 0) {
+
+            searchResults.innerHTML = `
+                <div class="search-result">
+                    <div class="search-result-title">
+                        No results found
+                    </div>
+
+                    <div class="search-result-page">
+                        Try another keyword.
+                    </div>
+                </div>
+            `;
+
+        } else {
+
+            results.forEach(function (item) {
+
+                const result =
+                    document.createElement('a');
+
+                result.href = item.url;
+
+                result.className = 'search-result';
+
+                result.innerHTML = `
+                    <div class="search-result-title">
+                        ${item.title}
+                    </div>
+
+                    <div class="search-result-page">
+                        ${item.page} →
+                    </div>
+                `;
+
+                searchResults.appendChild(result);
+
+            });
+
+        }
+
+
+        searchResults.style.display = 'block';
+
+    });
+
+</script>
+
 </body>
+
 </html>
+```
