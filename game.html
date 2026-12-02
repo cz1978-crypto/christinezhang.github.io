@@ -185,13 +185,13 @@
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-                <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
-                <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
+                <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
+                <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
                 <a href="game.html" class="active"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">Night Mode</span>
+                <span id="themeText">Dark Mode</span>
             </div>
         </aside>
 
@@ -308,11 +308,11 @@
             if (htmlElement.getAttribute('data-theme') === 'dark') {
                 htmlElement.removeAttribute('data-theme');
                 themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Night Mode';
+                themeText.innerText = 'Dark Mode';
             } else {
                 htmlElement.setAttribute('data-theme', 'dark');
                 themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Day Mode';
+                themeText.innerText = 'Light Mode';
             }
         });
 
