@@ -1,18 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Christine's Website</title>
 
-    <!-- Font Awesome -->
     <link rel="stylesheet"
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-
         /* ================= 全局变量 ================= */
 
         :root {
@@ -26,9 +22,6 @@
             --transition: all 0.3s ease;
         }
 
-
-        /* ================= 暗黑模式 ================= */
-
         [data-theme="dark"] {
             --bg-color: #1a1a1a;
             --text-main: #e0e0e0;
@@ -37,38 +30,34 @@
             --accent-color: #d17a7a;
         }
 
-
-        /* ================= 基础设置 ================= */
-
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
 
-
         body {
             font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
             background-color: var(--bg-color);
             color: var(--text-main);
-            transition: background-color 0.4s ease, color 0.4s ease;
+            transition: background-color 0.4s ease,
+                        color 0.4s ease;
+
             display: flex;
             min-height: 100vh;
         }
-
 
         a {
             text-decoration: none;
             color: inherit;
         }
 
-
         ul {
             list-style: none;
         }
 
 
-        /* ================= 三栏整体布局 ================= */
+        /* ================= 三栏布局 ================= */
 
         .layout {
             display: flex;
@@ -85,52 +74,51 @@
         .sidebar-left {
             width: 200px;
             flex-shrink: 0;
+
             display: flex;
             flex-direction: column;
             align-items: center;
+
             padding-top: 40px;
+
             position: sticky;
             top: 0;
             height: 100vh;
         }
 
-
-        /* ================= 头像 ================= */
-
         .avatar-box {
             width: 120px;
             height: 120px;
+
             border-radius: 50%;
             border: 3px dashed var(--accent-color);
+
             padding: 5px;
             margin-bottom: 15px;
+
             transition: var(--transition);
+
             background-color: #fff;
             overflow: hidden;
         }
-
 
         .avatar-box:hover {
             transform: rotate(10deg) scale(1.05);
         }
 
-
         .avatar-box img {
             width: 100%;
             height: 100%;
+
             border-radius: 50%;
             object-fit: contain;
         }
-
-
-        /* ================= 姓名 ================= */
 
         .site-name {
             font-size: 1.2rem;
             font-weight: bold;
             margin-bottom: 5px;
         }
-
 
         .site-desc {
             font-size: 0.85rem;
@@ -139,32 +127,33 @@
             text-align: center;
         }
 
-
-        /* ================= 导航 ================= */
-
         .nav-menu {
             width: 100%;
         }
 
-
         .nav-menu a {
             display: flex;
             align-items: center;
+
             gap: 15px;
+
             padding: 12px 20px;
+
             color: var(--text-muted);
+
             border-radius: 8px;
+
             transition: var(--transition);
+
             font-size: 0.95rem;
         }
-
 
         .nav-menu a:hover,
         .nav-menu a.active {
             color: var(--accent-color);
+
             background-color: rgba(232, 168, 168, 0.1);
         }
-
 
         .nav-menu i {
             width: 20px;
@@ -176,15 +165,20 @@
 
         .theme-toggle {
             margin-top: auto;
+
             cursor: pointer;
+
             display: flex;
             align-items: center;
+
             gap: 10px;
+
             color: var(--text-muted);
+
             padding: 20px;
+
             transition: var(--transition);
         }
-
 
         .theme-toggle:hover {
             color: var(--accent-color);
@@ -195,10 +189,14 @@
 
         .main-content {
             flex: 1;
+
             min-width: 0;
+
             display: flex;
             flex-direction: column;
+
             gap: 20px;
+
             padding-top: 40px;
             padding-bottom: 40px;
         }
@@ -207,25 +205,28 @@
         /* ================= Banner ================= */
 
         .banner {
-            background: linear-gradient(
-                135deg,
-                rgba(232, 168, 168, 0.2),
-                rgba(232, 168, 168, 0.05)
-            );
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(232, 168, 168, 0.2),
+                    rgba(232, 168, 168, 0.05)
+                );
 
             border-radius: var(--border-radius);
+
             padding: 30px;
+
             text-align: center;
+
             color: var(--text-main);
+
             border: 1px solid rgba(232, 168, 168, 0.3);
         }
-
 
         .banner h2 {
             font-weight: normal;
             margin-bottom: 5px;
         }
-
 
         .banner p {
             color: var(--text-muted);
@@ -237,50 +238,45 @@
 
         .article-card {
             background: var(--card-bg);
-            border-radius: var(--border-radius);
-            padding: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-            transition: var(--transition);
-            margin-bottom: 0;
-        }
 
+            border-radius: var(--border-radius);
+
+            padding: 25px;
+
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+
+            transition: var(--transition);
+        }
 
         .article-card:hover {
             transform: translateY(-5px);
-            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+            box-shadow:
+                0 8px 25px rgba(0,0,0,0.08);
         }
 
-
         .article-title {
-            font-size: 1.2rem;
+            font-size: 1.3rem;
+
             font-weight: bold;
+
             margin-bottom: 10px;
+
+            transition: var(--transition);
+        }
+
+        .article-card:hover .article-title {
             color: var(--accent-color);
         }
 
-
         .article-excerpt {
             color: var(--text-muted);
+
             font-size: 0.95rem;
-            line-height: 1.6;
+
             margin-bottom: 15px;
-        }
 
-
-        .article-excerpt p {
-            margin-bottom: 20px;
-        }
-
-
-        .article-excerpt ul {
-            list-style-type: disc;
-            margin-left: 20px;
-            margin-bottom: 20px;
-        }
-
-
-        .article-excerpt li {
-            margin-bottom: 5px;
+            line-height: 1.6;
         }
 
 
@@ -288,41 +284,56 @@
 
         .sidebar-right {
             width: 280px;
+
             flex-shrink: 0;
+
             display: flex;
             flex-direction: column;
+
             gap: 20px;
+
             padding-top: 40px;
+
             position: sticky;
             top: 0;
+
             height: 100vh;
         }
 
-
         .widget {
             background: var(--card-bg);
-            border-radius: var(--border-radius);
-            padding: 20px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
-        }
 
+            border-radius: var(--border-radius);
+
+            padding: 20px;
+
+            box-shadow:
+                0 4px 15px rgba(0,0,0,0.02);
+        }
 
         .widget-title {
             font-size: 1rem;
+
             font-weight: bold;
+
             margin-bottom: 15px;
+
             display: flex;
             align-items: center;
+
             gap: 8px;
         }
 
-
         .widget-title::before {
             content: '';
+
             display: inline-block;
+
             width: 4px;
             height: 16px;
+
             background-color: var(--accent-color);
+
             border-radius: 2px;
         }
 
@@ -332,25 +343,32 @@
         .search-box {
             display: flex;
             align-items: center;
+
             border-bottom: 1px solid #ddd;
+
             padding-bottom: 5px;
+
             margin-bottom: 10px;
         }
 
-
         .search-box input {
             border: none;
+
             background: transparent;
+
             outline: none;
+
             width: 100%;
+
             padding: 5px;
+
             color: var(--text-main);
+
             font-size: 0.9rem;
         }
 
-
-        .search-box input::placeholder {
-            color: var(--text-muted);
+        .search-box i {
+            cursor: pointer;
         }
 
 
@@ -358,51 +376,70 @@
 
         #searchResults {
             margin-top: 10px;
+
             max-height: 500px;
+
             overflow-y: auto;
         }
 
-
         .search-result {
             display: block;
+
             padding: 10px 0;
-            border-bottom: 1px solid rgba(232, 168, 168, 0.2);
+
+            border-bottom: 1px solid
+                rgba(232, 168, 168, 0.25);
+
             color: var(--text-muted);
+
             font-size: 0.82rem;
+
             line-height: 1.5;
+
             transition: var(--transition);
         }
 
-
         .search-result:hover {
             color: var(--accent-color);
+
             padding-left: 5px;
         }
 
-
         .search-result-page {
             color: var(--accent-color);
+
             font-weight: bold;
+
             font-size: 0.85rem;
+
             margin-bottom: 4px;
         }
-
 
         .search-result-snippet {
             color: var(--text-muted);
         }
 
-
         .search-result-snippet strong {
             color: var(--accent-color);
+
             font-weight: bold;
         }
 
-
         .search-no-result {
             color: var(--text-muted);
+
             font-size: 0.85rem;
+
             line-height: 1.5;
+
+            margin-top: 10px;
+        }
+
+        .search-loading {
+            color: var(--text-muted);
+
+            font-size: 0.85rem;
+
             margin-top: 10px;
         }
 
@@ -413,27 +450,22 @@
             margin-bottom: 12px;
         }
 
-
         .widget ul a {
             color: var(--text-muted);
+
             font-size: 0.9rem;
+
             transition: var(--transition);
+
             display: flex;
+
             justify-content: space-between;
         }
 
-
         .widget ul a:hover {
             color: var(--accent-color);
+
             padding-left: 5px;
-        }
-
-
-        /* ================= Weekly Themes ================= */
-
-        .weekly-themes a {
-            display: block !important;
-            line-height: 1.4;
         }
 
 
@@ -441,98 +473,91 @@
 
         .tags-container {
             display: flex;
+
             flex-wrap: wrap;
+
             gap: 8px;
         }
 
-
         .tag {
             padding: 4px 10px;
+
             background: var(--bg-color);
+
             border-radius: 12px;
+
             font-size: 0.8rem;
+
             color: var(--text-muted);
+
             transition: var(--transition);
+
             cursor: pointer;
         }
 
-
         .tag:hover {
             background: var(--accent-color);
+
             color: white;
         }
 
 
-        /* ================= 外部链接 ================= */
-
-        .external-link {
-            color: var(--accent-color);
-            text-decoration: underline;
-        }
-
-
-        .external-link:hover {
-            color: #d17a7a;
-        }
-
-
-        /* ================= 手机端 ================= */
+        /* ================= 手机 ================= */
 
         @media (max-width: 1024px) {
 
             .sidebar-right {
                 display: none;
             }
-
         }
-
 
         @media (max-width: 768px) {
 
             .layout {
                 flex-direction: column;
+
                 padding: 10px;
+
                 gap: 10px;
             }
 
-
             .sidebar-left {
                 width: 100%;
+
                 height: auto;
+
                 position: relative;
+
                 flex-direction: row;
+
                 justify-content: space-between;
+
                 padding: 10px;
+
                 align-items: center;
             }
-
 
             .avatar-box {
                 width: 50px;
                 height: 50px;
+
                 margin-bottom: 0;
             }
-
 
             .site-desc,
             .theme-toggle span {
                 display: none;
             }
 
-
             .nav-menu {
                 display: none;
             }
 
-
             .main-content {
                 padding-top: 0;
             }
-
         }
-
     </style>
-
 </head>
 
 
@@ -541,30 +566,23 @@
 <div class="layout">
 
 
-    <!-- ================================================= -->
-    <!-- 左侧边栏 -->
-    <!-- ================================================= -->
+    <!-- ================= 左侧 ================= -->
 
     <aside class="sidebar-left">
 
         <div class="avatar-box">
-
             <img
                 src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei"
                 alt="Avatar">
-
         </div>
-
 
         <div class="site-name">
-            Christine Zhang
+            Christine
         </div>
-
 
         <div class="site-desc">
-            Bard College '31
+            bard '31
         </div>
-
 
         <nav class="nav-menu">
 
@@ -573,24 +591,20 @@
                 Home
             </a>
 
-
             <a href="theme.html">
                 <i class="fa-solid fa-lightbulb"></i>
                 Theme
             </a>
-
 
             <a href="evidence.html">
                 <i class="fa-solid fa-book-open"></i>
                 Material &amp; Evidence
             </a>
 
-
             <a href="thoughts.html">
                 <i class="fa-solid fa-film"></i>
                 Thoughts &amp; Ideas
             </a>
-
 
             <a href="game.html">
                 <i class="fa-solid fa-gamepad"></i>
@@ -619,14 +633,12 @@
 
 
 
-    <!-- ================================================= -->
-    <!-- 中间内容 -->
-    <!-- ================================================= -->
+    <!-- ================= 中间 ================= -->
 
     <main class="main-content">
 
 
-        <!-- ================= Banner ================= -->
+        <!-- Banner -->
 
         <div class="banner">
 
@@ -642,7 +654,7 @@
 
 
 
-        <!-- ================= About Me ================= -->
+        <!-- About Me -->
 
         <article class="article-card">
 
@@ -650,11 +662,10 @@
                 Hi, I'm Christine!
             </h3>
 
-
             <p class="article-excerpt">
 
                 I am an undergraduate student at Bard College,
-                majoring in CS &amp; Conservatory.
+                majoring in CS & Conservatory.
                 This website is my final project for CMSC 224.
 
             </p>
@@ -663,126 +674,148 @@
 
 
 
-        <!-- ================= Explore My Work ================= -->
+        <!-- Explore My Work -->
 
-        <article class="article-card">
+        <article
+            class="article-card"
+            style="margin-top: 20px;">
 
             <h3 class="article-title">
                 Explore My Work
             </h3>
 
-
             <div class="article-excerpt">
 
 
-                <!-- GenAI Disclaimer -->
-
-                <p style="font-weight:bold; color:var(--text-main);">
+                <p
+                    style="
+                    margin-bottom: 12px;
+                    font-weight: bold;
+                    color: var(--text-main);
+                    ">
 
                     *GenAI Disclaimer:
 
                 </p>
 
 
-                <p>
+                <p style="margin-bottom: 25px;">
 
-                    All the text content represents my own thoughts &amp; ideas.
-                    I used the DeepSeek AI to assist with the HTML coding.
+                    All the text content represents my own
+                    thoughts & ideas.
+                    I used the DeepSeek AI to assist with
+                    the HTML coding.
 
                 </p>
 
 
 
-                <!-- Theme -->
-
-                <p style="font-weight:bold; color:var(--accent-color);">
+                <p
+                    style="
+                    margin-bottom: 12px;
+                    font-weight: bold;
+                    color: var(--accent-color);
+                    ">
 
                     Theme Part:
 
                 </p>
 
 
-                <p>
+                <p style="margin-bottom: 25px;">
 
-                    This section explores my main theme for the project:
-                    the Butterfly Effect of Incarceration.
-                    Small decisions made by educators, administrators,
-                    and students can shape people's futures in different ways.
-
-                </p>
-
-
-
-                <!-- Material & Evidence -->
-
-                <p style="font-weight:bold; color:var(--accent-color);">
-
-                    Material &amp; Evidence Part:
-
-                </p>
-
-
-                <p>
-
-                    In the Material &amp; Evidence section, I have included
-                    the articles we covered this semester and my personal
-                    ideas &amp; reflections.
+                    This section explores the core paradox
+                    of carceral technology:
+                    how computing influences incarceration,
+                    and conversely, how the prison environment
+                    restricts and shapes computing and digital literacy.
 
                 </p>
 
 
 
-                <!-- Thoughts -->
+                <p
+                    style="
+                    margin-bottom: 12px;
+                    font-weight: bold;
+                    color: var(--accent-color);
+                    ">
 
-                <p style="font-weight:bold; color:var(--accent-color);">
-
-                    Thoughts &amp; Ideas Part:
-
-                </p>
-
-
-                <p>
-
-                    In the Thoughts &amp; Ideas section, I reflected on
-                    the movies we watched in class and included my notes
-                    &amp; thoughts about them.
+                    Material & Evidence Part:
 
                 </p>
 
 
+                <p style="margin-bottom: 25px;">
 
-                <!-- Game -->
+                    In the Material & Evidence section,
+                    I have included the articles we covered
+                    this semester and my personal ideas & reflections.
 
-                <p style="font-weight:bold; color:var(--accent-color);">
+                </p>
+
+
+
+                <p
+                    style="
+                    margin-bottom: 12px;
+                    font-weight: bold;
+                    color: var(--accent-color);
+                    ">
+
+                    Thoughts & Ideas Part:
+
+                </p>
+
+
+                <p style="margin-bottom: 25px;">
+
+                    In the Thoughts & Ideas section,
+                    I reflected on the movies we watched in class,
+                    include some notes & thoughts about movies.
+
+                </p>
+
+
+
+                <p
+                    style="
+                    margin-bottom: 12px;
+                    font-weight: bold;
+                    color: var(--accent-color);
+                    ">
 
                     Game Part:
 
                 </p>
 
 
-                <p>
+                <p style="margin-bottom: 10px;">
 
-                    At first, I planned to create a standard blog website,
-                    but I realized it was too boring.
-                    My roommate and I found an interesting website
+                    At first, I planned to create a standard
+                    blog website, but I realized it was too boring.
+                    My roommate and I find a interesting website
 
                     <a
                         href="https://1in8b.life/en/"
                         target="_blank"
-                        class="external-link">
+                        style="
+                        color: var(--accent-color);
+                        text-decoration: underline;
+                        ">
 
-                        1in8b.life
+                        https://1in8b.life/en/
 
                     </a>.
 
-                    It is a game where you cannot choose your born country,
-                    but you might change your fate based on your choices.
+                    It is a game where you cannot choose
+                    your born country, but you might change
+                    your fate based on your choices.
 
                 </p>
 
 
-
-                <p>
+                <p style="margin-bottom: 10px;">
 
                     So I decided to create a similar game
                     with a prison background:
@@ -790,35 +823,47 @@
                 </p>
 
 
-                <ul>
+                <ul
+                    style="
+                    list-style-type: disc;
+                    margin-left: 20px;
+                    margin-bottom: 20px;
+                    ">
 
-                    <li>
-                        You cannot choose your birth or criminal background.
+                    <li style="margin-bottom: 5px;">
+
+                        You cannot choose your birth
+                        or criminal background.
+
+                    </li>
+
+                    <li style="margin-bottom: 5px;">
+
+                        You cannot choose your pre-incarceration
+                        education, gender, or race.
+
                     </li>
 
                     <li>
-                        You cannot choose your pre-incarceration education,
-                        gender, or race.
-                    </li>
 
-                    <li>
-                        But you can achieve different endings based on
-                        your choices in prison.
+                        But you can achieve different endings
+                        based on your choices in prison.
+
                     </li>
 
                 </ul>
 
 
-                <p>
+                <p style="margin-bottom: 20px;">
 
-                    Then I also considered whether I could use an
-                    educator/manager perspective to play this game,
+                    Then I also considered whether I could use
+                    an educator/manager perspective to play this game,
                     but I'm not sure if I can complete it.
 
                 </p>
 
 
-                <p style="font-weight:bold;">
+                <p style="font-weight: bold;">
 
                     Use the navigation menu on the left to explore!
 
@@ -828,134 +873,16 @@
 
         </article>
 
-
-
-        <!-- ================================================= -->
-        <!-- Weekly Themes -->
-        <!-- ================================================= -->
-
-        <article class="article-card">
-
-            <h3 class="article-title">
-                Weekly Themes
-            </h3>
-
-
-            <p class="article-excerpt">
-
-                You can explore my course materials by week.
-
-            </p>
-
-
-            <ul>
-
-                <li>
-                    <a href="evidence.html#week1">
-                        Week 1 — Course Introduction
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week2">
-                        Week 2 — Background: Incarceration in the U.S.
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week3">
-                        Week 3 — Prison Industrial Complex
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week4">
-                        Week 4 — Technology &amp; Profit
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week5">
-                        Week 5 — Prison-Issued Tablets
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week6">
-                        Week 6 — Cell Phones, Internet &amp; Social Media
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week8">
-                        Week 8 — Privacy &amp; Surveillance
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week9">
-                        Week 9 — Digital Literacy
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week10">
-                        Week 10 — Education &amp; GenAI
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week11">
-                        Week 11 — Learning STEM while Incarcerated
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week12">
-                        Week 12 — Computing Higher Education in Prison
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week13">
-                        Week 13 — Vocational Training for Computing Careers
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week14">
-                        Week 14 — Remote Work During Incarceration
-                    </a>
-                </li>
-
-            </ul>
-
-        </article>
-
     </main>
 
 
 
-    <!-- ================================================= -->
-    <!-- 右侧边栏 -->
-    <!-- ================================================= -->
+    <!-- ================= 右侧 ================= -->
 
     <aside class="sidebar-right">
 
 
-        <!-- ================= Search ================= -->
+        <!-- 搜索 -->
 
         <div class="widget">
 
@@ -964,17 +891,17 @@
                 <input
                     type="text"
                     id="searchInput"
-                    placeholder="input keywords...">
+                    placeholder="input keywords..."
+                    autocomplete="off">
 
                 <i
-                    class="fa-solid fa-magnifying-glass"
-                    style="color:#888;">
+                    class="fa-solid fa-magnifying-glass">
                 </i>
 
             </div>
 
 
-            <!-- 搜索结果 -->
+            <!-- 搜索结果会出现在这里 -->
 
             <div id="searchResults"></div>
 
@@ -982,114 +909,7 @@
 
 
 
-        <!-- ================= Weekly Themes ================= -->
-
-        <div class="widget">
-
-            <div class="widget-title">
-                Weekly Themes
-            </div>
-
-
-            <ul class="weekly-themes">
-
-                <li>
-                    <a href="evidence.html#week1">
-                        Week 1 — Introduction
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week2">
-                        Week 2 — U.S. Incarceration
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week3">
-                        Week 3 — Prison Industrial Complex
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week4">
-                        Week 4 — Technology &amp; Profit
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week5">
-                        Week 5 — Prison Tablets
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week6">
-                        Week 6 — Cell Phones &amp; Internet
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week8">
-                        Week 8 — Privacy &amp; Surveillance
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week9">
-                        Week 9 — Digital Literacy
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week10">
-                        Week 10 — Education &amp; GenAI
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week11">
-                        Week 11 — STEM in Prison
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week12">
-                        Week 12 — Higher Education
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week13">
-                        Week 13 — Computing Careers
-                    </a>
-                </li>
-
-
-                <li>
-                    <a href="evidence.html#week14">
-                        Week 14 — Remote Work
-                    </a>
-                </li>
-
-            </ul>
-
-        </div>
-
-
-
-        <!-- ================= digital literacy ================= -->
+        <!-- digital literacy -->
 
         <div class="widget">
 
@@ -1097,25 +917,22 @@
                 digital literacy
             </div>
 
-
             <ul>
 
                 <li>
-                    <a href="thoughts.html">
+                    <a href="#">
                         OS1：知识点梳理
                     </a>
                 </li>
 
-
                 <li>
-                    <a href="thoughts.html">
+                    <a href="#">
                         mysql必知必会
                     </a>
                 </li>
 
-
                 <li>
-                    <a href="game.html">
+                    <a href="#">
                         built a AI robot for dad in Prison
                     </a>
                 </li>
@@ -1126,7 +943,7 @@
 
 
 
-        <!-- ================= 分类 ================= -->
+        <!-- 分类 -->
 
         <div class="widget">
 
@@ -1134,28 +951,23 @@
                 分类
             </div>
 
-
             <div class="tags-container">
 
                 <span class="tag">
                     C++ <small>19</small>
                 </span>
 
-
                 <span class="tag">
                     AI <small>16</small>
                 </span>
-
 
                 <span class="tag">
                     Blog <small>12</small>
                 </span>
 
-
                 <span class="tag">
                     Cs146s <small>9</small>
                 </span>
-
 
                 <span class="tag">
                     Go <small>5</small>
@@ -1171,78 +983,76 @@
 
 
 
-<!-- ================================================= -->
-<!-- JavaScript -->
-<!-- ================================================= -->
+<!-- ================= JavaScript ================= -->
 
 <script>
 
-
-    /* ================================================= */
-    /* Dark Mode */
-    /* ================================================= */
+    /* =================================================
+       1. DARK MODE
+    ================================================= */
 
     const themeBtn =
-        document.getElementById('themeBtn');
+        document.getElementById("themeBtn");
 
     const themeIcon =
-        document.getElementById('themeIcon');
+        document.getElementById("themeIcon");
 
     const themeText =
-        document.getElementById('themeText');
+        document.getElementById("themeText");
 
     const htmlElement =
         document.documentElement;
 
 
-    themeBtn.addEventListener('click', () => {
+    themeBtn.addEventListener("click", function () {
 
         if (
-            htmlElement.getAttribute('data-theme') === 'dark'
+            htmlElement.getAttribute("data-theme")
+            === "dark"
         ) {
 
-            htmlElement.removeAttribute('data-theme');
+            htmlElement.removeAttribute("data-theme");
 
             themeIcon.className =
-                'fa-solid fa-tree';
+                "fa-solid fa-tree";
 
             themeText.innerText =
-                'Dark Mode';
+                "Dark Mode";
 
         } else {
 
             htmlElement.setAttribute(
-                'data-theme',
-                'dark'
+                "data-theme",
+                "dark"
             );
 
             themeIcon.className =
-                'fa-solid fa-moon';
+                "fa-solid fa-moon";
 
             themeText.innerText =
-                'Light Mode';
-
+                "Light Mode";
         }
 
     });
 
 
 
-    /* ================================================= */
-    /* REAL WEBSITE SEARCH */
-    /* ================================================= */
+    /* =================================================
+       2. SEARCH
+       
+       搜索：
+       Theme
+       Material & Evidence
+       Thoughts & Ideas
+    ================================================= */
+
 
     const searchInput =
-        document.getElementById('searchInput');
+        document.getElementById("searchInput");
 
     const searchResults =
-        document.getElementById('searchResults');
+        document.getElementById("searchResults");
 
-
-    /*
-     * These are the actual HTML pages
-     * that the search will read.
-     */
 
     const searchPages = [
 
@@ -1265,34 +1075,86 @@
 
 
 
-    /* ================================================= */
-    /* Search actual HTML pages */
-    /* ================================================= */
+    /*
+     * 防止用户输入一个字就疯狂 fetch
+     * 300ms 后再搜索
+     */
+
+    let searchTimer = null;
+
+
+    searchInput.addEventListener(
+        "input",
+        function () {
+
+            clearTimeout(searchTimer);
+
+            const keyword =
+                searchInput.value.trim();
+
+
+            /* 什么都没输入 */
+
+            if (keyword === "") {
+
+                searchResults.innerHTML = "";
+
+                return;
+            }
+
+
+            /* 至少输入一个字符 */
+
+            searchResults.innerHTML =
+                `<div class="search-loading">
+                    Searching...
+                </div>`;
+
+
+            searchTimer = setTimeout(
+                function () {
+
+                    searchWebsite(keyword);
+
+                },
+                300
+            );
+
+        }
+    );
+
+
+
+    /*
+     * 真正搜索三个网页
+     */
 
     async function searchWebsite(keyword) {
 
         const results = [];
 
 
-        /*
-         * Search each page one by one.
-         */
-
         for (const page of searchPages) {
 
             try {
 
-                const response =
-                    await fetch(page.url);
-
-
                 /*
-                 * If the page cannot be loaded,
-                 * skip it.
+                 * 从 GitHub Pages 获取网页
                  */
 
+                const response =
+                    await fetch(
+                        page.url,
+                        {
+                            cache: "no-store"
+                        }
+                    );
+
+
                 if (!response.ok) {
+
                     continue;
+
                 }
 
 
@@ -1301,13 +1163,11 @@
 
 
                 /*
-                 * Turn the HTML into a document
-                 * so we can read its actual text.
+                 * 把 HTML 变成 DOM
                  */
 
                 const parser =
                     new DOMParser();
-
 
                 const doc =
                     parser.parseFromString(
@@ -1317,13 +1177,12 @@
 
 
                 /*
-                 * Remove code/style/navigation
-                 * so we only search actual content.
+                 * 删除 script/style
                  */
 
                 doc.querySelectorAll(
                     "script, style, nav, header, footer"
-                ).forEach(element => {
+                ).forEach(function (element) {
 
                     element.remove();
 
@@ -1331,7 +1190,7 @@
 
 
                 /*
-                 * Get visible text.
+                 * 获取整个网页文字
                  */
 
                 const text =
@@ -1341,26 +1200,29 @@
                 const lowerText =
                     text.toLowerCase();
 
+                const lowerKeyword =
+                    keyword.toLowerCase();
+
 
                 /*
-                 * Find the searched word.
+                 * 找关键词
                  */
 
-                const index =
+                let index =
                     lowerText.indexOf(
-                        keyword.toLowerCase()
+                        lowerKeyword
                     );
 
 
                 /*
-                 * If found...
+                 * 如果这个网页找到了
                  */
 
                 if (index !== -1) {
 
 
                     /*
-                     * Get text around the match.
+                     * 截取关键词附近的文字
                      */
 
                     const start =
@@ -1373,7 +1235,9 @@
                     const end =
                         Math.min(
                             text.length,
-                            index + keyword.length + 150
+                            index +
+                            keyword.length +
+                            150
                         );
 
 
@@ -1385,15 +1249,45 @@
 
 
                     if (start > 0) {
+
                         snippet =
                             "..." + snippet;
+
                     }
 
 
                     if (end < text.length) {
-                        snippet =
-                            snippet + "...";
+
+                        snippet += "...";
+
                     }
+
+
+                    /*
+                     * 把关键词变成粗体
+                     */
+
+                    const escapedKeyword =
+                        keyword.replace(
+                            /[.*+?^${}()|[\]\\]/g,
+                            "\\$&"
+                        );
+
+
+                    const highlightedSnippet =
+                        snippet.replace(
+                            new RegExp(
+                                escapedKeyword,
+                                "gi"
+                            ),
+                            function (match) {
+
+                                return "<strong>" +
+                                    match +
+                                    "</strong>";
+
+                            }
+                        );
 
 
                     results.push({
@@ -1402,7 +1296,8 @@
 
                         url: page.url,
 
-                        snippet: snippet
+                        snippet:
+                            highlightedSnippet
 
                     });
 
@@ -1413,7 +1308,8 @@
             catch (error) {
 
                 console.error(
-                    "Error searching " + page.url,
+                    "Search error:",
+                    page.url,
                     error
                 );
 
@@ -1422,192 +1318,130 @@
         }
 
 
-        return results;
 
-    }
+        /*
+         * 显示结果
+         */
 
-
-
-    /* ================================================= */
-    /* Highlight searched word */
-    /* ================================================= */
-
-    function highlightKeyword(
-        text,
-        keyword
-    ) {
-
-        const escaped =
-            keyword.replace(
-                /[.*+?^${}()|[\]\\]/g,
-                '\\$&'
-            );
-
-
-        const regex =
-            new RegExp(
-                "(" + escaped + ")",
-                "gi"
-            );
-
-
-        return text.replace(
-            regex,
-            "<strong>$1</strong>"
+        displaySearchResults(
+            keyword,
+            results
         );
 
     }
 
 
 
-    /* ================================================= */
-    /* Search while typing */
-    /* ================================================= */
+    /*
+     * 显示搜索结果
+     */
 
-    searchInput.addEventListener(
-        "input",
-        async function () {
-
-            const keyword =
-                this.value.trim();
+    function displaySearchResults(
+        keyword,
+        results
+    ) {
 
 
-            /*
-             * Clear previous results.
-             */
-
-            searchResults.innerHTML = "";
+        searchResults.innerHTML = "";
 
 
-            /*
-             * If the search box is empty,
-             * show nothing.
-             */
+        /*
+         * 没找到
+         */
 
-            if (keyword === "") {
-
-                return;
-
-            }
-
-
-            /*
-             * Show loading.
-             */
+        if (results.length === 0) {
 
             searchResults.innerHTML = `
 
                 <div class="search-no-result">
-                    Searching...
+
+                    No results found for
+                    "<strong>${escapeHTML(keyword)}</strong>".
+
+                </div>
+
+            `;
+
+            return;
+
+        }
+
+
+
+        /*
+         * 找到了
+         */
+
+        results.forEach(function (result) {
+
+
+            const resultLink =
+                document.createElement("a");
+
+
+            resultLink.className =
+                "search-result";
+
+
+            /*
+             * Chrome Text Fragment
+             *
+             * 点击后会直接跳到
+             * 关键词所在的位置
+             */
+
+            resultLink.href =
+                result.url +
+                "#:~:text=" +
+                encodeURIComponent(
+                    keyword
+                );
+
+
+            resultLink.innerHTML = `
+
+                <div class="search-result-page">
+
+                    ${result.name}
+
+                </div>
+
+
+                <div class="search-result-snippet">
+
+                    ${result.snippet}
+
                 </div>
 
             `;
 
 
-            /*
-             * Search Theme,
-             * Evidence,
-             * Thoughts.
-             */
+            searchResults.appendChild(
+                resultLink
+            );
 
-            const results =
-                await searchWebsite(keyword);
+        });
 
-
-            /*
-             * Clear "Searching..."
-             */
-
-            searchResults.innerHTML = "";
+    }
 
 
-            /*
-             * Nothing found.
-             */
 
-            if (results.length === 0) {
+    /*
+     * 防止搜索词里面有 HTML
+     */
 
-                searchResults.innerHTML = `
+    function escapeHTML(text) {
 
-                    <div class="search-no-result">
+        return text
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;")
+            .replace(/'/g, "&#039;");
 
-                        No results found for
-                        "<strong>${keyword}</strong>".
-
-                    </div>
-
-                `;
-
-                return;
-
-            }
-
-
-            /*
-             * Create one result for
-             * every page containing the word.
-             */
-
-            results.forEach(result => {
-
-
-                const link =
-                    document.createElement("a");
-
-
-                /*
-                 * Text Fragment API.
-                 *
-                 * When clicked, Chrome will open
-                 * the page and jump to the searched word.
-                 */
-
-                link.href =
-                    result.url +
-                    "#:~:text=" +
-                    encodeURIComponent(
-                        keyword
-                    );
-
-
-                link.className =
-                    "search-result";
-
-
-                link.innerHTML = `
-
-                    <div class="search-result-page">
-
-                        ${result.name}
-
-                    </div>
-
-
-                    <div class="search-result-snippet">
-
-                        ${highlightKeyword(
-                            result.snippet,
-                            keyword
-                        )}
-
-                    </div>
-
-                `;
-
-
-                searchResults.appendChild(
-                    link
-                );
-
-            });
-
-        }
-
-    );
+    }
 
 </script>
 
-
 </body>
-
 </html>
