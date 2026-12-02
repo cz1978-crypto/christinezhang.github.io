@@ -1,228 +1,308 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Christine - Thoughts & Extra Reading</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        :root { --bg-color: #fdf8f5; --text-main: #333; --text-muted: #888; --card-bg: #ffffff; --accent-color: #e8a8a8; --border-radius: 12px; --transition: all 0.3s ease; }
-        [data-theme="dark"] { --bg-color: #1a1a1a; --text-main: #e0e0e0; --text-muted: #999; --card-bg: #2a2a2a; --accent-color: #d17a7a; }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: "PingFang SC", "Microsoft YaHei", sans-serif; background-color: var(--bg-color); color: var(--text-main); transition: background-color 0.4s ease, color 0.4s ease; display: flex; min-height: 100vh; }
-        a { text-decoration: none; color: inherit; } ul { list-style: none; }
-        .layout { display: flex; width: 100%; max-width: 1400px; margin: 0 auto; padding: 20px; gap: 30px; }
-        
-        .sidebar-left { width: 200px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; padding-top: 40px; position: sticky; top: 0; height: 100vh; }
-        .avatar-box { width: 120px; height: 120px; border-radius: 50%; border: 3px dashed var(--accent-color); padding: 5px; margin-bottom: 15px; transition: var(--transition); background-color: #fff; display: flex; align-items: center; justify-content: center; }
-        .avatar-box:hover { transform: rotate(10deg) scale(1.05); } .avatar-box img { width: 100%; height: 100%; border-radius: 50%; object-fit: contain; }
-        .site-name { font-size: 1.2rem; font-weight: bold; margin-bottom: 5px; } .site-desc { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 40px; text-align: center; }
-        .nav-menu { width: 100%; } .nav-menu a { display: flex; align-items: center; gap: 15px; padding: 12px 20px; color: var(--text-muted); border-radius: 8px; transition: var(--transition); font-size: 0.95rem; }
-        .nav-menu a:hover, .nav-menu a.active { color: var(--accent-color); background-color: rgba(232, 168, 168, 0.1); } .nav-menu i { width: 20px; text-align: center; }
-        .theme-toggle { margin-top: auto; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text-muted); padding: 20px; transition: var(--transition); }
-        .theme-toggle:hover { color: var(--accent-color); }
-        
-        .main-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 20px; padding-top: 40px; padding-bottom: 40px; }
-        .banner { background: linear-gradient(135deg, rgba(232, 168, 168, 0.2), rgba(232, 168, 168, 0.05)); border-radius: var(--border-radius); padding: 30px; text-align: center; color: var(--text-main); border: 1px solid rgba(232, 168, 168, 0.3); }
-        .banner h2 { font-weight: normal; margin-bottom: 5px; } .banner p { color: var(--text-muted); font-size: 0.9rem; }
-        
-        .article-card { background: var(--card-bg); border-radius: var(--border-radius); padding: 25px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); transition: var(--transition); cursor: default; margin-bottom: 20px; }
-        .article-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-        .article-title { font-size: 1.3rem; font-weight: bold; margin-bottom: 10px; transition: var(--transition); }
-        .article-card:hover .article-title { color: var(--accent-color); }
-        .article-excerpt { color: var(--text-main); font-size: 0.95rem; margin-bottom: 15px; line-height: 1.6; }
-        
-        /* 电影简介部分的弱化文字 */
-        .film-summary {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-            margin-bottom: 15px;
-            line-height: 1.6;
-            border-bottom: 1px dashed #eee;
-            padding-bottom: 15px;
-        }
-
-        /* 作业/证据卡片样式的专属设计 */
-        .evidence-box {
-            background: rgba(232, 168, 168, 0.05);
-            border-left: 4px solid var(--accent-color);
-            padding: 20px;
-            border-radius: 0 8px 8px 0;
-            margin-top: 20px;
-        }
-        .evidence-title {
-            font-weight: bold;
-            font-size: 1.05rem;
-            color: var(--accent-color);
-            margin-bottom: 12px;
-        }
-        .evidence-text {
-            font-size: 0.95rem;
-            line-height: 1.7;
-            color: var(--text-main);
-            margin-bottom: 15px;
-        }
-        .quote-highlight {
-            font-style: italic;
-            color: var(--text-muted);
-            border-left: 2px solid #ddd;
-            padding-left: 15px;
-            margin: 10px 0 15px 0;
-        }
-
-        /* My Comment 专属样式 */
-        .my-comment-box {
-            background: var(--bg-color);
-            border: 1px dashed var(--accent-color);
-            padding: 15px 20px;
-            border-radius: 8px;
-            margin-top: 20px;
-        }
-        .my-comment-title {
-            font-size: 0.9rem;
-            font-weight: bold;
-            color: var(--accent-color);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .my-comment-text {
-            font-size: 0.95rem;
-            color: var(--text-main);
-            line-height: 1.6;
-        }
-        
-        .article-meta { display: flex; gap: 15px; font-size: 0.85rem; color: var(--text-muted); border-top: 1px dashed #eee; padding-top: 15px; margin-top: 20px; }
-        
-        @media (max-width: 768px) { 
-            .layout { flex-direction: column; padding: 10px; gap: 10px; } 
-            .sidebar-left { width: 100%; height: auto; position: relative; flex-direction: row; justify-content: space-between; padding: 10px; align-items: center; } 
-            .avatar-box { width: 50px; height: 50px; margin-bottom: 0; } 
-            .site-desc, .theme-toggle span { display: none; } 
-            .nav-menu { display: none; } 
-            .main-content { padding-top: 0; } 
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christine - Thoughts &amp; Ideas</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root{--bg-color:#fdf8f5;--text-main:#333;--text-muted:#888;--card-bg:#fff;--accent-color:#e8a8a8;--border-radius:12px;--transition:all .3s ease}
+[data-theme="dark"]{--bg-color:#1a1a1a;--text-main:#e0e0e0;--text-muted:#999;--card-bg:#2a2a2a;--accent-color:#d17a7a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-color);color:var(--text-main);transition:background-color .4s ease,color .4s ease;display:flex;min-height:100vh}
+a{text-decoration:none;color:inherit}ul{list-style:none}
+.layout{display:flex;width:100%;max-width:1400px;margin:0 auto;padding:20px;gap:30px}
+.sidebar-left{width:200px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:40px;position:sticky;top:0;height:100vh}
+.avatar-box{width:120px;height:120px;border-radius:50%;border:3px dashed var(--accent-color);padding:5px;margin-bottom:15px;transition:var(--transition);background:#fff;overflow:hidden}
+.avatar-box:hover{transform:rotate(10deg) scale(1.05)}
+.avatar-box img{width:100%;height:100%;border-radius:50%;object-fit:contain}
+.site-name{font-size:1.2rem;font-weight:bold;margin-bottom:5px}
+.site-desc{font-size:.85rem;color:var(--text-muted);margin-bottom:40px;text-align:center}
+.nav-menu{width:100%}
+.nav-menu a{display:flex;align-items:center;gap:15px;padding:12px 20px;color:var(--text-muted);border-radius:8px;transition:var(--transition);font-size:.95rem}
+.nav-menu a:hover,.nav-menu a.active{color:var(--accent-color);background:rgba(232,168,168,.1)}
+.nav-menu i{width:20px;text-align:center}
+.theme-toggle{margin-top:auto;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text-muted);padding:20px;transition:var(--transition)}
+.theme-toggle:hover{color:var(--accent-color)}
+.main-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding-top:40px;padding-bottom:40px}
+.banner{background:linear-gradient(135deg,rgba(232,168,168,.2),rgba(232,168,168,.05));border-radius:var(--border-radius);padding:30px;text-align:center;border:1px solid rgba(232,168,168,.3)}
+.article-card{background:var(--card-bg);border-radius:var(--border-radius);padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.02);transition:var(--transition);margin-bottom:20px}
+.article-card:hover{box-shadow:0 8px 25px rgba(0,0,0,.08)}
+.article-title{font-size:1.2rem;font-weight:bold;margin-bottom:10px;color:var(--accent-color)}
+.article-date{font-size:.85rem;color:var(--text-muted);margin-bottom:10px}
+.notes-box{background:rgba(232,168,168,.05);border-left:4px solid var(--accent-color);padding:18px 20px;border-radius:0 8px 8px 0;margin-top:15px}
+.notes-title{font-weight:bold;font-size:.95rem;color:var(--accent-color);margin-bottom:10px}
+.notes-text{font-size:.95rem;line-height:1.7;color:var(--text-main);white-space:pre-wrap}
+.notes-text ul{list-style:disc;margin-left:20px;margin-top:8px}
+.notes-text li{margin-bottom:6px}
+.quote-highlight{font-style:italic;color:var(--text-muted);border-left:2px solid #ddd;padding-left:15px;margin:10px 0}
+@media(max-width:768px){.layout{flex-direction:column;padding:10px;gap:10px}.sidebar-left{width:100%;height:auto;position:relative;flex-direction:row;justify-content:space-between;padding:10px;align-items:center}.avatar-box{width:50px;height:50px;margin-bottom:0}.site-desc,.theme-toggle span{display:none}.nav-menu{display:none}.main-content{padding-top:0}}
+</style>
 </head>
 <body>
-    <div class="layout">
-        <aside class="sidebar-left">
-            <div class="avatar-box">
-                <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
-            </div>
-            <div class="site-name">Christine</div>
-            <div class="site-desc">Bard College '31</div>
-            <nav class="nav-menu">
-                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-                <a href="reading.html"><i class="fa-solid fa-book-open"></i> Material & Evidence</a>
-                <!-- 改名了 -->
-                <a href="movies.html" class="active"><i class="fa-solid fa-film"></i> Thoughts & Extra</a>
-                <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
-            </nav>
-            <div class="theme-toggle" id="themeBtn">
-                <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">Dark Mode</span>
-            </div>
-        </aside>
+<div class="layout">
+<aside class="sidebar-left">
+<div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar"></div>
+<div class="site-name">Christine</div>
+<div class="site-desc">Bard College '31</div>
+<nav class="nav-menu">
+<a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
+<a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
+<a href="material-evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
+<a href="thoughts-ideas.html" class="active"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
+<a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
+</nav>
+<div class="theme-toggle" id="themeBtn"><i class="fa-solid fa-tree" id="themeIcon"></i><span id="themeText">Dark Mode</span></div>
+</aside>
 
-        <main class="main-content">
-            <div class="banner">
-                <h2>Thoughts & Extra Reading</h2>
-                <p>Film reflections and additional insights from CMSC 224</p>
-            </div>
+<main class="main-content">
+<div class="banner">
+<h2>Thoughts &amp; Ideas</h2>
+<p>Weekly notes, discussions, and reflections from CMSC 224</p>
+</div>
 
-            <!-- ================= 电影 1：The 13th ================= -->
-            <article class="article-card">
-                <h3 class="article-title">The 13th (2016) - Week 1</h3>
-                
-                <p class="film-summary">
-                    <strong>Film Summary:</strong> This documentary fundamentally changed how I view the U.S. criminal justice system. It exposed how the 13th Amendment's exception clause ("neither slavery nor involuntary servitude, except as a punishment for crime") led directly to mass incarceration and the modern prison industrial complex. It connects heavily to our early course discussions on systemic racism in technology and policing.
-                </p>
+<article class="article-card">
+<h3 class="article-title">Week 1: Course Introduction</h3>
+<p class="article-date">8/31/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Week 1: No extra articles. No links attached.
+Class discussion: pros and cons of letting incarcerated people do remote work / use wearable health devices / have remote family visits / take online college courses in prison. Honestly, I was not very clear-headed in this class and wrote some very basic things, such as wearable devices invading inmates' personal privacy, and poor internet when using Zoom with family. When I wrote on the blackboard, I felt a little lost, but looking back now, the issues from this class were discussed in later weeks.
+I also received a paper called "positionality," which reminded me that when I look at a problem, all perspectives are personal and depend on my social position and identity background.
 
-                <div class="evidence-box">
-                    <div class="evidence-title"><i class="fa-solid fa-file-lines"></i> Evidence 1: The Profit Motive of the Prison System</div>
-                    
-                    <div class="evidence-text">
-                        <strong>Summary of Statement:</strong> Companies that cooperate with jails make significant profits because the incarcerated population requires food, medical treatment, and other necessities. In this dynamic, criminals serve as a source of free or cheap labor, allowing companies to pay them far less than they would pay ordinary workers.
-                    </div>
+I talked with Brian. It was very awkward because at first I thought he was Chinese and said one sentence in Chinese to him, but he could not understand, so I had to communicate in English.
+Brian mentioned the age of conviction. He is from South Korea, and there is an age limit in their legal system, meaning that people younger than 13 or 14 can kill others without worrying about being convicted. This made me think: unfair. Similar in China—why have this rule? It is easy for young people to improve or change.
+We also talked about the balance between privacy and safety. Korea is a very safe country, safer than the US, but the price of safety is more monitors or cameras on the street, so people have less privacy too. Many Asian countries are the same.</div>
+</div>
+</article>
 
-                    <div class="evidence-text">
-                        <strong>Argument Supported:</strong> The prison system operates as a highly successful business. It forms a structure where incarcerated individuals are exploited, yet all other parties profit—corporations cooperating with prisons, private prison owners, and ordinary consumers who enjoy the convenience of cheaply produced commodities.
-                    </div>
+<article class="article-card">
+<h3 class="article-title">Week 2: Background: Incarceration in the U.S.</h3>
+<p class="article-date">9/7/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">In class, we received a guide for communicating about people involved in the carceral system. It talked about some professional terms related to prisons.
+My extra reading: Elderbroom.B. It described the impact of high incarceration rates on families; Black and poor people are more likely to be incarcerated.
+13th documentary: In this movie, the news reports a lot about Black criminals. So when people see somebody with Black skin, it is easy to connect them with danger and violence. Black-criminal-lower education level; Islamic-terrorist.</div>
+</div>
+</article>
 
-                    <div class="evidence-text">
-                        <strong>Why I Chose This Example:</strong> I had never viewed prison in this light. I previously only understood it as a mechanism to punish bad people and make society better. This example, however, revealed the underlying conspiracy within the prison system. It made me realize that this profit-driven dynamic extends far beyond prisons. For instance, when I go to college, the bookstore, insurance companies, and dining services all profit. School is also a place where people make money; perhaps it isn't just a place to improve ourselves. Similarly, in hospitals, pharmaceutical and equipment companies profit, meaning the hospital's primary aim might not be solely to cure people. We are often told that we must accept education and go to college—but is this just a systemic lie to sustain the profit machine, much like how prisons do not truly nourish criminals?
-                    </div>
-                </div>
+<article class="article-card">
+<h3 class="article-title">Week 3: The Prison Industrial Complex</h3>
+<p class="article-date">9/14/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Author profile for Angela Davis: link / PPT.
+Julian said that he questioned the last paragraph. The book’s name is Are Prisons Obsolete?, but Angela herself cannot give us an exact answer. It is very interesting, and even no exact solution.
 
-                <div class="my-comment-box">
-                    <div class="my-comment-title"><i class="fa-solid fa-pen-nib"></i> My Reflection</div>
-                    <p class="my-comment-text">
-                        "This reflection opened my eyes to the 'Prison Industrial Complex.' It taught me to critically question the institutions I participate in daily. If education and healthcare can be monetized in the same way as incarceration, then our society's true priorities might lie in profit rather than human flourishing."
-                    </p>
-                </div>
+My evidence response to the quote:
+b) This quote opened my mind to something I hadn’t thought of before, which is that prison labor exploitation didn’t just start recently. Instead, it has the history of cruelly abusing people. I used to think that prison labor was exploitation because of capitalism. But now, by reading this part, I realize that past prisons are as bad as recent prisons. For more than a hundred years, prisoners have been seen as creatures with no dignity and treated in inhumane ways. Prisoners have been exploited for different reasons in different eras. Back then, they were used like animals for medicine experiments. Now, they’re treated as cheap labor because of capitalism’s demand for products. In the future, with falling birth rates, they might even become containers for surrogacy or sources of reproductive cells.</div>
+</div>
+</article>
 
-                <div class="article-meta">
-                    <a href="https://www.imdb.com/title/tt5895028/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
-                </div>
-            </article>
+<article class="article-card">
+<h3 class="article-title">Week 4: Tech in Prisons/Jails and Profit Exploitation</h3>
+<p class="article-date">9/21/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Questions brainstormed during the jail visit but not finally answered: After getting hired, are they more likely to be fired?
 
-            <!-- ================= 电影 2：The Alabama Solution ================= -->
-            <article class="article-card">
-                <h3 class="article-title">The Alabama Solution (2024) - Week 8</h3>
-                
-                <p class="film-summary">
-                    <strong>Film Summary:</strong> This film provided a chilling look into the exploitation of prison labor. By documenting the conditions inside Alabama's prisons, it perfectly illustrated the "Prison Industrial Complex" concepts we discussed. It made me think deeply about how profit motives dictate the treatment of incarcerated individuals, and how technology companies might further exploit this cheap labor.
-                </p>
+Links:
+1. The Company Store and the Literally Captive Market: Consumer Law in Prisons and Jails — Stephen Raher
+2. My New Prison Tablet Makes my Bad Habit Legit — Ali Moseley
 
-                <div class="evidence-box">
-                    <div class="evidence-title"><i class="fa-solid fa-quote-left"></i> Evidence 2: The Tragedy of Kalief Browder</div>
-                    
-                    <div class="quote-highlight">
-                        "The night of his arrest, Kalief Browder was walking home from a party with his friends in the Bronx, when he was stopped by police and charged with a petty crime that he didn't commit. They told him he could post bail for $10,000—his family couldn't pay it. During those three years in jail waiting for his trial, his mental health deteriorated. He suffered through beatings from both inmates and guards and attempted suicide several times. After almost three years, they dropped all charges, and he was set free. Two years after his release, Kalief Browder hanged himself at his home in the Bronx. He was 22 years old."
-                    </div>
+Printed text: Section B: Two Authors in Conversation. After reading both the Raher reading and the Prison Journalism Project article by Ali Moseley, complete this section: Imagine the two authors, Stephen Raher and Ali Moseley, being in discussion with each other about their respective articles that you read for class this week. What might they say to each other? Write an imagined back and forth discussion between these two authors about the topics of these articles, with at least two contributions from each author.
 
-                    <div class="evidence-text">
-                        <strong>(a) What Resonated with Me:</strong> This quote deeply resonated with me because it demonstrates how pretrial incarceration destroys people. Incorrect conviction is only the first step; Kalief had to face a long, agonizing wait. For poor families, having no money for bail means that even if you are innocent, you waste years of your life. These years cause permanent damage to a person's mental and physical health. Therefore, I realize that teaching incarcerated individuals is extremely difficult in reality; it is hard to educate people who have already lost hope. They don't want to study because they have already given up on themselves.
-                    </div>
+Handwritten dialogue original:
+A: Thanks to tablets in prison, I am going to be married to my girlfriend this year. Every day we can FaceTime on tablets. Thank God.
+S: That sounds sweet. However, have you realized that they might record the FaceTime video when you two talk to each other? In my research, I noticed that there are some fathers; when they talk with their children, their children’s faces were recorded.
+A: Really? I fall in love so deep, I never check the Privacy Agreement.
+S: It's not too late to know it. Besides, do you think you should pay for the FaceTime app?
+A: Sure, each time I call my girlfriend will spend money, but she paid for this. I don’t know the specific amount.
+S: That sounds great, but just a reminder, the cost of FaceTime is expensive in a lot of prisons, and the jail probably sends your girlfriend an email, in your tone, telling her that you miss her, so she might spend more money with this persuasion.
+A: That's awful. But besides my relationship, the tablet helped me relax. I can play games, listen to music, I can even go to college with video on the tablet, but I am too lazy, addicted to games.
+S: It is not your fault. Have you noticed that the educational videos on tablets are not good resources for study? The screen is so small, hard to read; the video is easy; there is a lack of systematic teaching methods; without a teacher's help, it is really hard for people who are not well-educated to learn something. Actually, the existence of the tablet seduces prisoners to become addicted to something.
+A: You are right. Before I just saw the positive part of tablets, but now I understand some risks behind this "Christmas Gift." But even though you can judge tablets in this critical way, in prison, you have no other choice except to use them. I don’t believe that someone will never use them when they are held in jail.
+S: I agree. It's hard to say NO now, but we can do more about litigation, legislative campaigns, and participation in regulatory proceedings to protect our rights in the future.</div>
+</div>
+</article>
 
-                    <div class="evidence-text">
-                        <strong>(b) A New Perspective:</strong> This quote opened my mind to something I hadn't thought of before: the primary aim of prison might be for punishment and inducing despair, rather than changing people or making society better. People do not reflect on themselves when subjected to violent treatment. Some become angry and beat others; others lose hope and commit suicide. Prison is not just for punishment; it is an economic machine for profit (like bail). It needs to exist so that certain parties can make continuous profits.
-                    </div>
-                </div>
+<article class="article-card">
+<h3 class="article-title">Week 5: Prison/Jail-Issued Tablets + Extra Notes</h3>
+<p class="article-date">9/28/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Link: CHI 2021 - "You Gotta Watch What You Say"
+My evidence prompt: Write 2–4 sentences that you would add to the article in the place specified above. Your writing must contain both of the following:
+1. Cite an idea from at least one of our prior sources of evidence (DuVernay - 13th, Davis – Are Prisons Obsolete?, Raher – The Company Store..., or Moseley – My New Prison Tablet...). This should be entirely your own writing (instead of using quotes, re-state the idea in your own words, with a citation).
+2. In your own words, explain how the cited idea provides additional, relevant context/insight to this research article.
 
-                <div class="my-comment-box">
-                    <div class="my-comment-title"><i class="fa-solid fa-pen-nib"></i> My Reflection</div>
-                    <p class="my-comment-text">
-                        "Kalief's story is a devastating reminder of how the cash bail system traps the innocent. It also changed how I view education in prisons. You cannot teach someone who has been psychologically broken by the system. For education to work, the system must first stop actively destroying the human spirit."
-                    </p>
-                </div>
+1. GTL and Securus guide family members to purchase extra service packages for their incarcerated relatives during phone calls. The JPay system sends emails written in the first person to persuade relatives to add money to the criminal’s account. (from Consumer Law in Prisons and Jails, Stephen Raher, page 39)
+2. By using tools that can easily know the criminals' multiple sources, the company can know the criminal's family background. Are their families rich? (by payment deposits) Are their families caring about them? (by time of telephone calls) And even who their relatives are? (by AI tools and face recognition). Thus, the company can record each preference of the criminals' family. It can promote products with high prices to the rich relatives of criminals, and give poor families more affordable choices. By using this strategy, the company can earn more money. The tools mentioned in section 2.1 serve as analyzing target consumer groups to make more profits efficiently. The idea from Raher makes me think about the possible utility of the tool and the commercial purpose behind it.
 
-                <div class="article-meta">
-                    <a href="https://www.imdb.com/title/tt31511727/" target="_blank" style="color: var(--accent-color); font-weight: bold;">View on IMDb ↗</a>
-                </div>
-            </article>
-        </main>
-    </div>
+Week 5 supplementary material notes — The Impact of College in a Maximum-Security Prison:
+① Women are the fastest-growing group in the prison population (mostly drug charges), especially Black women.
+② Most incarcerated people have low education levels, and recidivism rates are high.
+③ Besides recidivism, it has a positive impact on a person's life and reentry into society.
+④ Mothers persisting in college education influence teenagers' educational ideals? Very interesting—setting a good example? So generation is not only a money issue, but also a positive life attitude. This indirectly proves the importance of prison education and rebuilding personal value. Even parents in jail, if they persist in education on GED, can make their kids proud of their positive influence.
 
-    <script>
-        const themeBtn = document.getElementById('themeBtn');
-        const themeIcon = document.getElementById('themeIcon');
-        const themeText = document.getElementById('themeText');
-        const htmlElement = document.documentElement;
-        themeBtn.addEventListener('click', () => {
-            if (htmlElement.getAttribute('data-theme') === 'dark') {
-                htmlElement.removeAttribute('data-theme');
-                themeIcon.className = 'fa-solid fa-tree';
-                themeText.innerText = 'Dark Mode';
-            } else {
-                htmlElement.setAttribute('data-theme', 'dark');
-                themeIcon.className = 'fa-solid fa-moon';
-                themeText.innerText = 'Light Mode';
-            }
-        });
-    </script>
+Critiquing Critical Pedagogies Inside the Prison Classroom: A Dialogue Between Student and Teacher — critical education in prison:
+Student: student levels, dialect, religion (class/education background), resources. No Office Hour. Critical pedagogy is hard to implement in prison because the teacher is almost the only information resource. The prison system severely undermines the ideal effects of critical pedagogy.</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 6: Cell Phones, Internet and Social Media Pt. 1</h3>
+<p class="article-date">10/5/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">The Alabama Solution (listed in my notes).</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 7: Fall Break</h3>
+<p class="article-date">10/12/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Fall break. No class this week.</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 8: Privacy &amp; Surveillance (The Alabama Solution)</h3>
+<p class="article-date">10/19/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">I found it very interesting that after two consecutive classes of watching movies, Emma would ask us to close our eyes, take a deep breath, and do 4-7-8 breathing training. I asked AI, and it said this is a common practice in humanities and social science courses after watching violent films.
+
+Movie: The Alabama Solution
+① Extremely bad environment, dirty, like a makeshift hospital.
+Overdose, murder, highest level of suicide.
+② Media cannot enter the jail to record the shocking scenes (mouths sealed).
+③ Beatings to the ICU? Deaths covered up as "justifiable defense." "It would be nice on your part" (mouths sealed).
+④ Officers bully criminals.
+⑤ Lawyers: somebody does not want to be involved.
+⑥ Three people killed him: officer, criminals, weaker criminals.
+⑦ Officer quality: can't be fired, anyone can do it, no punishment measures, no accountability, no compensation.
+⑧ Steve Marshall: always protecting the system.
+Officer &amp; drugs issue?</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 9: Digital Literacy during Incarceration &amp; Reentry</h3>
+<p class="article-date">10/26/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Link: CHI 2019 - Digital Literacy Intervention.
+Section B: Connecting Jail Visit to Prior Course Writing. Find a statement/question that you wrote, either in a previous exploring evidence assignment or in-class writing, which you gained some new insight on from the jail visit.
+
+a) Summarize or copy your own writing quote here, and state which assignment/class discussion it is from:
+From Castro-Brown, “Critiquing Critical Pedagogies Inside the Prison Classroom” (2017): Critical pedagogues who teach inside prisons face challenges that can undermine anti-oppressive ideals of educational praxis, such as the unrestricted exchange of information and ideas between students and instructor. Concepts such as authority and control, heavily scrutinized ideas among critical pedagogues, are intensified in carceral settings where students and instructors are subjected to invasive regimentation and surveillance.
+
+b) Reflect on the new insight you gained from the jail visit:
+This article talks about the challenges of education in prison classrooms. But I feel like something similar happened when we went into the jail. These challenges not only exist in education; they exist even during student interviews with no teachers or lessons. Even though we treat them respectfully and try to create friendly conversation, we still held the power of the dialogue. We chose the topics, provided reading papers, even Emma asked them if they have any questions, and we still controlled the pace of conversation. The inmates stood in a passive position. In a sense, we are the “teachers” mentioned in the article, even though it is not our intention. Also, the constant surveillance from officers made both us and the 3 inmates uncomfortable; we cannot create a real equal conversation in this environment.
+I used to think that we could find more reflective and kind teachers to solve the challenge mentioned in the article. But I don’t think it helped now. Our class is made up of friendly listeners, but personal attitude cannot change the original unequal atmosphere in jail.
+
+My thoughts: This situation also exists in both the Chinese education system and the US education system that I have experienced, and I think student powerlessness is a difficult problem to change in both China and the US prison system. Both systems have high and low positions. China’s education system naturally emphasizes respecting teachers and valuing education; students must respect teachers, teachers hold authority, and teaching is spoon-fed. Education in prison is also a kind of spoon-feeding because the teacher is the student's only information source; except for the teacher, no one can provide any resources to students.</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 10: Technology for Education; GenAI</h3>
+<p class="article-date">11/2/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Article link: "It's Useless, to Put it Politely"; MP - for-profit college.
+Homework evidence Section B: Authors (and You) in Conversation. Task: Find a specific example in the briefing titled “This Is Useless...” that records an incarcerated student’s experience of lacking educational technology resources.
+
+a) Copy/summarize the example and mark the page number.
+Original: Linda at Site A (2-year, public) had just finished a research paper on forensic science. Her paper was based solely on a decade-old Encyclopedia Britannica volume she found in the prison library, a forensics show she watched on TV, and her own “little knowledge.” She described stitching together sparse and outdated sources as highly stressful. (p6)
+
+b) Imagined dialogue (must include me, a CS author, and at least one other author):
+[Me] I feel very ridiculous when I see Linda's situation. What she faced is that she just learned the earth is round, but now her task is to create a spaceship to explore Mars. Research requires plenty of reading for contemporary essays. However, books from ten years ago only tell her some outdated information. More importantly, by her tone, I realize a disappointment about herself. Doing research in prison is a kind of hit for her confidence.
+[CS Author] I appreciate your psychological theory. However, our task is to keep prison stability. We cannot allow all inmates to use the internet to write papers just because we want to build their confidence. The consequence of them using the internet would be unimaginable. Furthermore, could her feeling discouraged simply be because she lacks resilience?
+[Me] You are completely wrong about her resilience. Linda still trying to write an essay with a book ten years ago is strong proof of her resilience. However, the system which cannot acquire any effective information discouraged her continuously. So it is a systematic wrong that anyone who wants to do research cannot have useful tools. Also, Linda's case reminds me of a supplemental explanation for why people with conviction records lack digital literacy. Finda only mentioned that they have no chance to get in touch with digital devices. However, I believe that their understanding of digital devices in prison has caused a kind of "learned helplessness." Their impression about devices is "it is hard to use when I want to solve difficult tasks with them." Therefore, after release, they prefer simple recreation instead of finding jobs by digital devices.
+[Finda (Ihudiya Finda Ogbonnaya-Ogburu)] Thank you, your idea provides a possible explanation about "why digital literacy occurs." It is not only about lack of devices but also about long-term mental impression. Maybe in my digital literacy classes, we can also include some support parts, not only help people rebuild their confidence about technical devices, not only teach them knowledge about how to control devices. Maybe we can use HCI methods to realize it, which is related to my research field. Also, I capture a point in my research that most people with felonies study how to use iPhones with their families' help, which means that in this process, their family helps them rebuild confidence with patience and love—only family can make it. That is why families play an important role when they go back to society.
+
+My extra thoughts &amp; connections: Fields Medal winner Hong Wang, a Chinese female mathematician, mentioned in her award video that she always felt discouraged at Peking University. Using very old materials to do research in prison is itself a discouraging process for people who love academia. In addition, pedagogy—I don't know whether teachers in prison appear more authoritative and aloof than in US universities, because prison is originally a place that convinces people through authority; prison officers would definitely do this. Is there a difference between Emma's state as a teacher outside prison and inside prison?</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 11: Learning STEM while Incarcerated</h3>
+<p class="article-date">11/9/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Article: Opportunity Gaps in HEP.
+Homework evidence: My personal application experience.
+My extra thoughts: Jiang Ping—a secondary technical school student who received attacks. Behind this, is it a kind of acknowledgment of opportunity gaps? TLDR: Alibaba held an annual math competition. In this year's first round, a high schooler named Jiang Ping (to be accurate, a 17-year-old student from a secondary technical school) from a relatively undeveloped area, who studies "fashion design" at school, placed a very high score on the board, beating students from top universities' math majors. Are incarcerated people not allowed to succeed?</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 12: Computing Higher Education in Prison</h3>
+<p class="article-date">11/16/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Hogan CS1 Aman. Four-item table. Summarize all handwritten content.
+This assignment discussed computing higher education in prison, divided into opportunities and barriers, and distinguished individual level and system/social level:
+✅ Opportunities:
+1. Individual level: Learning can improve language, grammar, and writing skills; it can be practiced repeatedly for exam prep; helps understand college-level professional concepts.
+2. System/Social level: Helps learners reshape their mindset; knowing CS provides a chance for high salaries; helps them understand society and higher education.
+❌ Barriers:
+1. Individual level: Cannot physically operate digital devices; learning takes more time and is less efficient.
+2. System/Social level: Mostly can only learn a single programming language; learning is biased towards pure textbook theory, lacking practical opportunities like internships and employment.</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 13: Vocational Training for Computing Careers</h3>
+<p class="article-date">11/23/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Notes in class:
+Peers from cohort 1 or 2 vs 3. Senior students are very helpful resources. Why aren't they well utilized? Self-support system.
+Requirements for teachers in prison: sensitivity to knowledge updates.
+Persevere's founder was incarcerated before—experience is also a talent.
+Link: Why Prison Tech Training is Stuck in the Past; PJP Dennis article.
+The relationship between CS education and employment—Brian's dad works in this industry and realized the gap.
+The self-production and self-marketing nature of CS education: Persevere was created by a formerly incarcerated person. Can people who have been in the prison system create more understanding and fitting products?</div>
+</div>
+</article>
+
+<article class="article-card">
+<h3 class="article-title">Week 14: Remote Work During Incarceration</h3>
+<p class="article-date">11/30/2026</p>
+<div class="notes-box">
+<div class="notes-title">Notes &amp; Discussion</div>
+<div class="notes-text">Article links: Work-based learning in prison; Preston Thorpe Blog post.
+Interesting: Two states also shared they receive pushback about incarcerated individuals’ access to subsidized or free higher education, expressing it is unfair because they have to pay for their own families to attend college. Page 8 of AIR. Is this a form of imbalance?
+We listened to the conference welcome by Ved Price.
+Notes about this speech: Two things mentioned in this speech I feel are very interesting.
+All information about jail is closed—reminds me of Alabama Solution, using a camera to record secretly.
+It is a problem ignored for a very long time for people outside. Hesitation-inside-survival. People in the upper class outside think it's none of their business, and people inside can barely survive, let alone care. So this can be called a vacuum zone.</div>
+</div>
+</article>
+</main>
+</div>
+<script>
+const themeBtn=document.getElementById('themeBtn');
+const themeIcon=document.getElementById('themeIcon');
+const themeText=document.getElementById('themeText');
+const htmlElement=document.documentElement;
+themeBtn.addEventListener('click',()=>{
+if(htmlElement.getAttribute('data-theme')==='dark'){
+htmlElement.removeAttribute('data-theme');
+themeIcon.className='fa-solid fa-tree';
+themeText.innerText='Dark Mode';
+}else{
+htmlElement.setAttribute('data-theme','dark');
+themeIcon.className='fa-solid fa-moon';
+themeText.innerText='Light Mode';
+}
+});
+</script>
 </body>
 </html>
