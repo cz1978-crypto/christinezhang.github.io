@@ -95,7 +95,7 @@
         }
 
 
-        /* 头像 */
+        /* ================= 头像 ================= */
 
         .avatar-box {
             width: 120px;
@@ -123,7 +123,7 @@
         }
 
 
-        /* 姓名 */
+        /* ================= 姓名 ================= */
 
         .site-name {
             font-size: 1.2rem;
@@ -140,7 +140,7 @@
         }
 
 
-        /* 导航 */
+        /* ================= 导航 ================= */
 
         .nav-menu {
             width: 100%;
@@ -349,20 +349,27 @@
         }
 
 
+        .search-box input::placeholder {
+            color: var(--text-muted);
+        }
+
+
         /* ================= 搜索结果 ================= */
 
         #searchResults {
             margin-top: 10px;
+            max-height: 500px;
+            overflow-y: auto;
         }
 
 
         .search-result {
             display: block;
-            padding: 9px 0;
+            padding: 10px 0;
             border-bottom: 1px solid rgba(232, 168, 168, 0.2);
             color: var(--text-muted);
-            font-size: 0.85rem;
-            line-height: 1.4;
+            font-size: 0.82rem;
+            line-height: 1.5;
             transition: var(--transition);
         }
 
@@ -373,9 +380,29 @@
         }
 
 
+        .search-result-page {
+            color: var(--accent-color);
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+
+        .search-result-snippet {
+            color: var(--text-muted);
+        }
+
+
+        .search-result-snippet strong {
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+
         .search-no-result {
             color: var(--text-muted);
             font-size: 0.85rem;
+            line-height: 1.5;
             margin-top: 10px;
         }
 
@@ -599,7 +626,7 @@
     <main class="main-content">
 
 
-        <!-- Banner -->
+        <!-- ================= Banner ================= -->
 
         <div class="banner">
 
@@ -627,7 +654,7 @@
             <p class="article-excerpt">
 
                 I am an undergraduate student at Bard College,
-                majoring in CS & Conservatory.
+                majoring in CS &amp; Conservatory.
                 This website is my final project for CMSC 224.
 
             </p>
@@ -659,7 +686,7 @@
 
                 <p>
 
-                    All the text content represents my own thoughts & ideas.
+                    All the text content represents my own thoughts &amp; ideas.
                     I used the DeepSeek AI to assist with the HTML coding.
 
                 </p>
@@ -902,7 +929,7 @@
 
                 <li>
                     <a href="evidence.html#week13">
-                        Week 13 — Vocational Training
+                        Week 13 — Vocational Training for Computing Careers
                     </a>
                 </li>
 
@@ -947,7 +974,7 @@
             </div>
 
 
-            <!-- 搜索结果显示在这里 -->
+            <!-- 搜索结果 -->
 
             <div id="searchResults"></div>
 
@@ -1062,7 +1089,7 @@
 
 
 
-        <!-- ================= 原来的 digital literacy ================= -->
+        <!-- ================= digital literacy ================= -->
 
         <div class="widget">
 
@@ -1099,7 +1126,7 @@
 
 
 
-        <!-- ================= 原来的分类 ================= -->
+        <!-- ================= 分类 ================= -->
 
         <div class="widget">
 
@@ -1155,13 +1182,17 @@
     /* Dark Mode */
     /* ================================================= */
 
-    const themeBtn = document.getElementById('themeBtn');
+    const themeBtn =
+        document.getElementById('themeBtn');
 
-    const themeIcon = document.getElementById('themeIcon');
+    const themeIcon =
+        document.getElementById('themeIcon');
 
-    const themeText = document.getElementById('themeText');
+    const themeText =
+        document.getElementById('themeText');
 
-    const htmlElement = document.documentElement;
+    const htmlElement =
+        document.documentElement;
 
 
     themeBtn.addEventListener('click', () => {
@@ -1178,9 +1209,7 @@
             themeText.innerText =
                 'Dark Mode';
 
-        }
-
-        else {
+        } else {
 
             htmlElement.setAttribute(
                 'data-theme',
@@ -1200,7 +1229,7 @@
 
 
     /* ================================================= */
-    /* Search */
+    /* REAL WEBSITE SEARCH */
     /* ================================================= */
 
     const searchInput =
@@ -1211,172 +1240,251 @@
 
 
     /*
-     * 搜索数据库
-     *
-     * 每一个对象代表网站里的一个页面/主题。
+     * These are the actual HTML pages
+     * that the search will read.
      */
 
-    const pages = [
+    const searchPages = [
 
         {
-            title: "The Butterfly Effect of Incarceration",
-            keywords:
-                "theme butterfly effect education student administrator prison choices future",
+            name: "Theme",
             url: "theme.html"
         },
 
-
         {
-            title: "Material & Evidence",
-            keywords:
-                "evidence material reading readings incarceration prison computing course",
+            name: "Material & Evidence",
             url: "evidence.html"
         },
 
-
         {
-            title: "Week 1: Course Introduction",
-            keywords:
-                "week 1 introduction course",
-            url: "evidence.html#week1"
-        },
-
-
-        {
-            title: "Week 2: Background: Incarceration in the U.S.",
-            keywords:
-                "week 2 incarceration united states prison background",
-            url: "evidence.html#week2"
-        },
-
-
-        {
-            title: "Week 3: Prison Industrial Complex",
-            keywords:
-                "week 3 prison industrial complex profit prison system",
-            url: "evidence.html#week3"
-        },
-
-
-        {
-            title: "Week 4: Technology & Profit",
-            keywords:
-                "week 4 technology profit prison technology",
-            url: "evidence.html#week4"
-        },
-
-
-        {
-            title: "Week 5: Prison-Issued Tablets",
-            keywords:
-                "week 5 tablet tablets prison technology",
-            url: "evidence.html#week5"
-        },
-
-
-        {
-            title: "Week 6: Cell Phones, Internet & Social Media",
-            keywords:
-                "week 6 cell phone internet social media",
-            url: "evidence.html#week6"
-        },
-
-
-        {
-            title: "Week 8: Privacy & Surveillance",
-            keywords:
-                "week 8 privacy surveillance alabama solution",
-            url: "evidence.html#week8"
-        },
-
-
-        {
-            title: "Week 9: Digital Literacy during Incarceration & Reentry",
-            keywords:
-                "week 9 digital literacy incarceration reentry technology",
-            url: "evidence.html#week9"
-        },
-
-
-        {
-            title: "Week 10: Education & GenAI",
-            keywords:
-                "week 10 education genai artificial intelligence",
-            url: "evidence.html#week10"
-        },
-
-
-        {
-            title: "Week 11: Learning STEM while Incarcerated",
-            keywords:
-                "week 11 stem learning education opportunity gaps",
-            url: "evidence.html#week11"
-        },
-
-
-        {
-            title: "Week 12: Computing Higher Education in Prison",
-            keywords:
-                "week 12 higher education prison aman hogan computer science",
-            url: "evidence.html#week12"
-        },
-
-
-        {
-            title: "Week 13: Vocational Training for Computing Careers",
-            keywords:
-                "week 13 vocational training computing careers programming technology",
-            url: "evidence.html#week13"
-        },
-
-
-        {
-            title: "Week 14: Remote Work During Incarceration",
-            keywords:
-                "week 14 remote work jobs incarceration computing",
-            url: "evidence.html#week14"
-        },
-
-
-        {
-            title: "Thoughts & Ideas",
-            keywords:
-                "thoughts ideas movies movie films film reflections notes",
+            name: "Thoughts & Ideas",
             url: "thoughts.html"
-        },
-
-
-        {
-            title: "Prison Simulator Game",
-            keywords:
-                "game prison simulator choices future game project",
-            url: "game.html"
         }
 
     ];
 
 
 
-    /*
-     * 用户输入的时候实时搜索
-     */
+    /* ================================================= */
+    /* Search actual HTML pages */
+    /* ================================================= */
+
+    async function searchWebsite(keyword) {
+
+        const results = [];
+
+
+        /*
+         * Search each page one by one.
+         */
+
+        for (const page of searchPages) {
+
+            try {
+
+                const response =
+                    await fetch(page.url);
+
+
+                /*
+                 * If the page cannot be loaded,
+                 * skip it.
+                 */
+
+                if (!response.ok) {
+                    continue;
+                }
+
+
+                const html =
+                    await response.text();
+
+
+                /*
+                 * Turn the HTML into a document
+                 * so we can read its actual text.
+                 */
+
+                const parser =
+                    new DOMParser();
+
+
+                const doc =
+                    parser.parseFromString(
+                        html,
+                        "text/html"
+                    );
+
+
+                /*
+                 * Remove code/style/navigation
+                 * so we only search actual content.
+                 */
+
+                doc.querySelectorAll(
+                    "script, style, nav, header, footer"
+                ).forEach(element => {
+
+                    element.remove();
+
+                });
+
+
+                /*
+                 * Get visible text.
+                 */
+
+                const text =
+                    doc.body.innerText || "";
+
+
+                const lowerText =
+                    text.toLowerCase();
+
+
+                /*
+                 * Find the searched word.
+                 */
+
+                const index =
+                    lowerText.indexOf(
+                        keyword.toLowerCase()
+                    );
+
+
+                /*
+                 * If found...
+                 */
+
+                if (index !== -1) {
+
+
+                    /*
+                     * Get text around the match.
+                     */
+
+                    const start =
+                        Math.max(
+                            0,
+                            index - 100
+                        );
+
+
+                    const end =
+                        Math.min(
+                            text.length,
+                            index + keyword.length + 150
+                        );
+
+
+                    let snippet =
+                        text.substring(
+                            start,
+                            end
+                        );
+
+
+                    if (start > 0) {
+                        snippet =
+                            "..." + snippet;
+                    }
+
+
+                    if (end < text.length) {
+                        snippet =
+                            snippet + "...";
+                    }
+
+
+                    results.push({
+
+                        name: page.name,
+
+                        url: page.url,
+
+                        snippet: snippet
+
+                    });
+
+                }
+
+            }
+
+            catch (error) {
+
+                console.error(
+                    "Error searching " + page.url,
+                    error
+                );
+
+            }
+
+        }
+
+
+        return results;
+
+    }
+
+
+
+    /* ================================================= */
+    /* Highlight searched word */
+    /* ================================================= */
+
+    function highlightKeyword(
+        text,
+        keyword
+    ) {
+
+        const escaped =
+            keyword.replace(
+                /[.*+?^${}()|[\]\\]/g,
+                '\\$&'
+            );
+
+
+        const regex =
+            new RegExp(
+                "(" + escaped + ")",
+                "gi"
+            );
+
+
+        return text.replace(
+            regex,
+            "<strong>$1</strong>"
+        );
+
+    }
+
+
+
+    /* ================================================= */
+    /* Search while typing */
+    /* ================================================= */
 
     searchInput.addEventListener(
-        'input',
-        function () {
+        "input",
+        async function () {
 
-            const searchText =
-                this.value.trim().toLowerCase();
+            const keyword =
+                this.value.trim();
 
 
-            /* 清空旧结果 */
+            /*
+             * Clear previous results.
+             */
 
             searchResults.innerHTML = "";
 
 
-            /* 没有输入 */
+            /*
+             * If the search box is empty,
+             * show nothing.
+             */
 
-            if (searchText === "") {
+            if (keyword === "") {
 
                 return;
 
@@ -1384,37 +1492,47 @@
 
 
             /*
-             * 找到匹配项目
+             * Show loading.
              */
 
-            const matches =
-                pages.filter(page => {
+            searchResults.innerHTML = `
 
-                    return (
-                        page.title
-                            .toLowerCase()
-                            .includes(searchText)
+                <div class="search-no-result">
+                    Searching...
+                </div>
 
-                        ||
-
-                        page.keywords
-                            .toLowerCase()
-                            .includes(searchText)
-                    );
-
-                });
+            `;
 
 
+            /*
+             * Search Theme,
+             * Evidence,
+             * Thoughts.
+             */
 
-            /* 没有结果 */
+            const results =
+                await searchWebsite(keyword);
 
-            if (matches.length === 0) {
+
+            /*
+             * Clear "Searching..."
+             */
+
+            searchResults.innerHTML = "";
+
+
+            /*
+             * Nothing found.
+             */
+
+            if (results.length === 0) {
 
                 searchResults.innerHTML = `
 
                     <div class="search-no-result">
 
-                        No results found.
+                        No results found for
+                        "<strong>${keyword}</strong>".
 
                     </div>
 
@@ -1425,28 +1543,60 @@
             }
 
 
+            /*
+             * Create one result for
+             * every page containing the word.
+             */
 
-            /* 显示搜索结果 */
+            results.forEach(result => {
 
-            matches.forEach(page => {
 
-                const result =
+                const link =
                     document.createElement("a");
 
 
-                result.href = page.url;
+                /*
+                 * Text Fragment API.
+                 *
+                 * When clicked, Chrome will open
+                 * the page and jump to the searched word.
+                 */
+
+                link.href =
+                    result.url +
+                    "#:~:text=" +
+                    encodeURIComponent(
+                        keyword
+                    );
 
 
-                result.className =
+                link.className =
                     "search-result";
 
 
-                result.innerText =
-                    page.title;
+                link.innerHTML = `
+
+                    <div class="search-result-page">
+
+                        ${result.name}
+
+                    </div>
+
+
+                    <div class="search-result-snippet">
+
+                        ${highlightKeyword(
+                            result.snippet,
+                            keyword
+                        )}
+
+                    </div>
+
+                `;
 
 
                 searchResults.appendChild(
-                    result
+                    link
                 );
 
             });
