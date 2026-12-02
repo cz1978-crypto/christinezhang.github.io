@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +12,9 @@
           href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
+
         /* ================= 全局变量 ================= */
+
         :root {
             --bg-color: #fdf8f5;
             --text-main: #333;
@@ -23,7 +26,9 @@
             --transition: all 0.3s ease;
         }
 
+
         /* ================= 暗黑模式 ================= */
+
         [data-theme="dark"] {
             --bg-color: #1a1a1a;
             --text-main: #e0e0e0;
@@ -32,11 +37,15 @@
             --accent-color: #d17a7a;
         }
 
+
+        /* ================= 基础设置 ================= */
+
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
+
 
         body {
             font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -47,16 +56,20 @@
             min-height: 100vh;
         }
 
+
         a {
             text-decoration: none;
             color: inherit;
         }
 
+
         ul {
             list-style: none;
         }
 
+
         /* ================= 三栏整体布局 ================= */
+
         .layout {
             display: flex;
             width: 100%;
@@ -66,8 +79,9 @@
             gap: 30px;
         }
 
+
         /* ================= 左侧边栏 ================= */
-        /* 和 evidence.html 保持一致 */
+
         .sidebar-left {
             width: 200px;
             flex-shrink: 0;
@@ -79,6 +93,9 @@
             top: 0;
             height: 100vh;
         }
+
+
+        /* 头像 */
 
         .avatar-box {
             width: 120px;
@@ -92,9 +109,11 @@
             overflow: hidden;
         }
 
+
         .avatar-box:hover {
             transform: rotate(10deg) scale(1.05);
         }
+
 
         .avatar-box img {
             width: 100%;
@@ -103,11 +122,15 @@
             object-fit: contain;
         }
 
+
+        /* 姓名 */
+
         .site-name {
             font-size: 1.2rem;
             font-weight: bold;
             margin-bottom: 5px;
         }
+
 
         .site-desc {
             font-size: 0.85rem;
@@ -116,9 +139,13 @@
             text-align: center;
         }
 
+
+        /* 导航 */
+
         .nav-menu {
             width: 100%;
         }
+
 
         .nav-menu a {
             display: flex;
@@ -131,18 +158,22 @@
             font-size: 0.95rem;
         }
 
+
         .nav-menu a:hover,
         .nav-menu a.active {
             color: var(--accent-color);
             background-color: rgba(232, 168, 168, 0.1);
         }
 
+
         .nav-menu i {
             width: 20px;
             text-align: center;
         }
 
+
         /* ================= Dark Mode ================= */
+
         .theme-toggle {
             margin-top: auto;
             cursor: pointer;
@@ -154,12 +185,14 @@
             transition: var(--transition);
         }
 
+
         .theme-toggle:hover {
             color: var(--accent-color);
         }
 
+
         /* ================= 中间内容 ================= */
-        /* 和 evidence.html 保持一致 */
+
         .main-content {
             flex: 1;
             min-width: 0;
@@ -170,7 +203,9 @@
             padding-bottom: 40px;
         }
 
+
         /* ================= Banner ================= */
+
         .banner {
             background: linear-gradient(
                 135deg,
@@ -185,17 +220,21 @@
             border: 1px solid rgba(232, 168, 168, 0.3);
         }
 
+
         .banner h2 {
             font-weight: normal;
             margin-bottom: 5px;
         }
+
 
         .banner p {
             color: var(--text-muted);
             font-size: 0.9rem;
         }
 
+
         /* ================= 文章卡片 ================= */
+
         .article-card {
             background: var(--card-bg);
             border-radius: var(--border-radius);
@@ -205,10 +244,12 @@
             margin-bottom: 0;
         }
 
+
         .article-card:hover {
             transform: translateY(-5px);
             box-shadow: 0 8px 25px rgba(0,0,0,0.08);
         }
+
 
         .article-title {
             font-size: 1.2rem;
@@ -217,6 +258,7 @@
             color: var(--accent-color);
         }
 
+
         .article-excerpt {
             color: var(--text-muted);
             font-size: 0.95rem;
@@ -224,9 +266,11 @@
             margin-bottom: 15px;
         }
 
+
         .article-excerpt p {
             margin-bottom: 20px;
         }
+
 
         .article-excerpt ul {
             list-style-type: disc;
@@ -234,12 +278,14 @@
             margin-bottom: 20px;
         }
 
+
         .article-excerpt li {
             margin-bottom: 5px;
         }
 
+
         /* ================= 右侧边栏 ================= */
-        /* 保留你原来的右侧 */
+
         .sidebar-right {
             width: 280px;
             flex-shrink: 0;
@@ -252,12 +298,14 @@
             height: 100vh;
         }
 
+
         .widget {
             background: var(--card-bg);
             border-radius: var(--border-radius);
             padding: 20px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.02);
         }
+
 
         .widget-title {
             font-size: 1rem;
@@ -268,6 +316,7 @@
             gap: 8px;
         }
 
+
         .widget-title::before {
             content: '';
             display: inline-block;
@@ -277,7 +326,9 @@
             border-radius: 2px;
         }
 
-        /* ================= Search ================= */
+
+        /* ================= 搜索框 ================= */
+
         .search-box {
             display: flex;
             align-items: center;
@@ -285,6 +336,7 @@
             padding-bottom: 5px;
             margin-bottom: 10px;
         }
+
 
         .search-box input {
             border: none;
@@ -296,10 +348,44 @@
             font-size: 0.9rem;
         }
 
+
+        /* ================= 搜索结果 ================= */
+
+        #searchResults {
+            margin-top: 10px;
+        }
+
+
+        .search-result {
+            display: block;
+            padding: 9px 0;
+            border-bottom: 1px solid rgba(232, 168, 168, 0.2);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            line-height: 1.4;
+            transition: var(--transition);
+        }
+
+
+        .search-result:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+
+        .search-no-result {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+
         /* ================= 右侧列表 ================= */
+
         .widget ul li {
             margin-bottom: 12px;
         }
+
 
         .widget ul a {
             color: var(--text-muted);
@@ -309,27 +395,29 @@
             justify-content: space-between;
         }
 
+
         .widget ul a:hover {
             color: var(--accent-color);
             padding-left: 5px;
         }
 
+
         /* ================= Weekly Themes ================= */
+
         .weekly-themes a {
             display: block !important;
             line-height: 1.4;
         }
 
-        .weekly-themes span {
-            color: var(--text-muted);
-        }
 
         /* ================= 标签 ================= */
+
         .tags-container {
             display: flex;
             flex-wrap: wrap;
             gap: 8px;
         }
+
 
         .tag {
             padding: 4px 10px;
@@ -341,34 +429,45 @@
             cursor: pointer;
         }
 
+
         .tag:hover {
             background: var(--accent-color);
             color: white;
         }
 
+
         /* ================= 外部链接 ================= */
+
         .external-link {
             color: var(--accent-color);
             text-decoration: underline;
         }
 
+
         .external-link:hover {
             color: #d17a7a;
         }
 
+
         /* ================= 手机端 ================= */
+
         @media (max-width: 1024px) {
+
             .sidebar-right {
                 display: none;
             }
+
         }
 
+
         @media (max-width: 768px) {
+
             .layout {
                 flex-direction: column;
                 padding: 10px;
                 gap: 10px;
             }
+
 
             .sidebar-left {
                 width: 100%;
@@ -380,49 +479,65 @@
                 align-items: center;
             }
 
+
             .avatar-box {
                 width: 50px;
                 height: 50px;
                 margin-bottom: 0;
             }
 
+
             .site-desc,
             .theme-toggle span {
                 display: none;
             }
 
+
             .nav-menu {
                 display: none;
             }
 
+
             .main-content {
                 padding-top: 0;
             }
+
         }
+
     </style>
+
 </head>
+
 
 <body>
 
 <div class="layout">
 
-    <!-- ================= 左侧边栏 ================= -->
-    <!-- 和 evidence.html / thoughts.html 保持同样结构 -->
+
+    <!-- ================================================= -->
+    <!-- 左侧边栏 -->
+    <!-- ================================================= -->
+
     <aside class="sidebar-left">
 
         <div class="avatar-box">
+
             <img
                 src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei"
                 alt="Avatar">
+
         </div>
+
 
         <div class="site-name">
             Christine Zhang
         </div>
 
+
         <div class="site-desc">
             Bard College '31
         </div>
+
 
         <nav class="nav-menu">
 
@@ -431,20 +546,24 @@
                 Home
             </a>
 
+
             <a href="theme.html">
                 <i class="fa-solid fa-lightbulb"></i>
                 Theme
             </a>
+
 
             <a href="evidence.html">
                 <i class="fa-solid fa-book-open"></i>
                 Material &amp; Evidence
             </a>
 
+
             <a href="thoughts.html">
                 <i class="fa-solid fa-film"></i>
                 Thoughts &amp; Ideas
             </a>
+
 
             <a href="game.html">
                 <i class="fa-solid fa-gamepad"></i>
@@ -453,19 +572,35 @@
 
         </nav>
 
+
         <!-- Dark Mode -->
+
         <div class="theme-toggle" id="themeBtn">
-            <i class="fa-solid fa-tree" id="themeIcon"></i>
-            <span id="themeText">Dark Mode</span>
+
+            <i
+                class="fa-solid fa-tree"
+                id="themeIcon">
+            </i>
+
+            <span id="themeText">
+                Dark Mode
+            </span>
+
         </div>
 
     </aside>
 
 
-    <!-- ================= 中间内容区 ================= -->
+
+    <!-- ================================================= -->
+    <!-- 中间内容 -->
+    <!-- ================================================= -->
+
     <main class="main-content">
 
+
         <!-- Banner -->
+
         <div class="banner">
 
             <h2>
@@ -479,95 +614,154 @@
         </div>
 
 
+
         <!-- ================= About Me ================= -->
+
         <article class="article-card">
 
             <h3 class="article-title">
                 Hi, I'm Christine!
             </h3>
 
+
             <p class="article-excerpt">
-                I am an undergraduate student at Bard College, majoring in CS & Conservatory.
+
+                I am an undergraduate student at Bard College,
+                majoring in CS & Conservatory.
                 This website is my final project for CMSC 224.
+
             </p>
 
         </article>
 
 
+
         <!-- ================= Explore My Work ================= -->
+
         <article class="article-card">
 
             <h3 class="article-title">
                 Explore My Work
             </h3>
 
+
             <div class="article-excerpt">
 
+
+                <!-- GenAI Disclaimer -->
+
                 <p style="font-weight:bold; color:var(--text-main);">
+
                     *GenAI Disclaimer:
+
                 </p>
 
+
                 <p>
+
                     All the text content represents my own thoughts & ideas.
                     I used the DeepSeek AI to assist with the HTML coding.
+
                 </p>
 
 
+
+                <!-- Theme -->
+
                 <p style="font-weight:bold; color:var(--accent-color);">
+
                     Theme Part:
+
                 </p>
+
 
                 <p>
-                    This section explores my main theme for the project and how
-                    incarceration, education, computing, and individual choices
-                    can influence people's futures.
+
+                    This section explores my main theme for the project:
+                    the Butterfly Effect of Incarceration.
+                    Small decisions made by educators, administrators,
+                    and students can shape people's futures in different ways.
+
                 </p>
 
+
+
+                <!-- Material & Evidence -->
 
                 <p style="font-weight:bold; color:var(--accent-color);">
-                    Material & Evidence Part:
+
+                    Material &amp; Evidence Part:
+
                 </p>
+
 
                 <p>
-                    In the Material & Evidence section, I have included the
-                    articles we covered this semester and my personal ideas
-                    & reflections.
+
+                    In the Material &amp; Evidence section, I have included
+                    the articles we covered this semester and my personal
+                    ideas &amp; reflections.
+
                 </p>
 
+
+
+                <!-- Thoughts -->
 
                 <p style="font-weight:bold; color:var(--accent-color);">
-                    Thoughts & Ideas Part:
+
+                    Thoughts &amp; Ideas Part:
+
                 </p>
+
 
                 <p>
-                    In the Thoughts & Ideas section, I reflected on the
-                    movies we watched in class and included my notes
-                    & thoughts about them.
+
+                    In the Thoughts &amp; Ideas section, I reflected on
+                    the movies we watched in class and included my notes
+                    &amp; thoughts about them.
+
                 </p>
 
 
+
+                <!-- Game -->
+
                 <p style="font-weight:bold; color:var(--accent-color);">
+
                     Game Part:
+
                 </p>
 
+
                 <p>
+
                     At first, I planned to create a standard blog website,
-                    but I realized it was too boring. My roommate and I
-                    found an interesting website
+                    but I realized it was too boring.
+                    My roommate and I found an interesting website
+
                     <a
                         href="https://1in8b.life/en/"
                         target="_blank"
                         class="external-link">
+
                         1in8b.life
+
                     </a>.
+
                     It is a game where you cannot choose your born country,
                     but you might change your fate based on your choices.
+
                 </p>
+
 
 
                 <p>
-                    So I decided to create a similar game with a prison background:
+
+                    So I decided to create a similar game
+                    with a prison background:
+
                 </p>
+
 
                 <ul>
 
@@ -589,14 +783,18 @@
 
 
                 <p>
+
                     Then I also considered whether I could use an
                     educator/manager perspective to play this game,
                     but I'm not sure if I can complete it.
+
                 </p>
 
 
                 <p style="font-weight:bold;">
+
                     Use the navigation menu on the left to explore!
+
                 </p>
 
             </div>
@@ -604,18 +802,26 @@
         </article>
 
 
-        <!-- ================= Weekly Themes ================= -->
+
+        <!-- ================================================= -->
+        <!-- Weekly Themes -->
+        <!-- ================================================= -->
+
         <article class="article-card">
 
             <h3 class="article-title">
                 Weekly Themes
             </h3>
 
+
             <p class="article-excerpt">
-                You can also explore my course materials by week.
+
+                You can explore my course materials by week.
+
             </p>
 
-            <ul class="weekly-home-list">
+
+            <ul>
 
                 <li>
                     <a href="evidence.html#week1">
@@ -623,11 +829,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week2">
-                        Week 2 — Incarceration in the U.S.
+                        Week 2 — Background: Incarceration in the U.S.
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week3">
@@ -635,11 +843,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week4">
-                        Week 4 — Tech in Prisons &amp; Profit
+                        Week 4 — Technology &amp; Profit
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week5">
@@ -647,11 +857,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week6">
                         Week 6 — Cell Phones, Internet &amp; Social Media
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week8">
@@ -659,17 +871,20 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week9">
                         Week 9 — Digital Literacy
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week10">
-                        Week 10 — Technology for Education &amp; GenAI
+                        Week 10 — Education &amp; GenAI
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week11">
@@ -677,17 +892,20 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week12">
                         Week 12 — Computing Higher Education in Prison
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week13">
                         Week 13 — Vocational Training
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week14">
@@ -702,11 +920,16 @@
     </main>
 
 
-    <!-- ================= 右侧边栏 ================= -->
-    <!-- 这里全部保留 -->
+
+    <!-- ================================================= -->
+    <!-- 右侧边栏 -->
+    <!-- ================================================= -->
+
     <aside class="sidebar-right">
 
-        <!-- Search -->
+
+        <!-- ================= Search ================= -->
+
         <div class="widget">
 
             <div class="search-box">
@@ -723,15 +946,23 @@
 
             </div>
 
+
+            <!-- 搜索结果显示在这里 -->
+
+            <div id="searchResults"></div>
+
         </div>
 
 
-        <!-- Weekly Themes -->
+
+        <!-- ================= Weekly Themes ================= -->
+
         <div class="widget">
 
             <div class="widget-title">
                 Weekly Themes
             </div>
+
 
             <ul class="weekly-themes">
 
@@ -741,11 +972,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week2">
                         Week 2 — U.S. Incarceration
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week3">
@@ -753,11 +986,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week4">
-                        Week 4 — Tech &amp; Profit
+                        Week 4 — Technology &amp; Profit
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week5">
@@ -765,11 +1000,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week6">
                         Week 6 — Cell Phones &amp; Internet
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week8">
@@ -777,11 +1014,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week9">
                         Week 9 — Digital Literacy
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week10">
@@ -789,11 +1028,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week11">
                         Week 11 — STEM in Prison
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week12">
@@ -801,11 +1042,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="evidence.html#week13">
                         Week 13 — Computing Careers
                     </a>
                 </li>
+
 
                 <li>
                     <a href="evidence.html#week14">
@@ -818,12 +1061,15 @@
         </div>
 
 
-        <!-- 原来的 digital literacy -->
+
+        <!-- ================= 原来的 digital literacy ================= -->
+
         <div class="widget">
 
             <div class="widget-title">
                 digital literacy
             </div>
+
 
             <ul>
 
@@ -833,11 +1079,13 @@
                     </a>
                 </li>
 
+
                 <li>
                     <a href="thoughts.html">
                         mysql必知必会
                     </a>
                 </li>
+
 
                 <li>
                     <a href="game.html">
@@ -850,12 +1098,15 @@
         </div>
 
 
-        <!-- 原来的分类 -->
+
+        <!-- ================= 原来的分类 ================= -->
+
         <div class="widget">
 
             <div class="widget-title">
                 分类
             </div>
+
 
             <div class="tags-container">
 
@@ -863,17 +1114,21 @@
                     C++ <small>19</small>
                 </span>
 
+
                 <span class="tag">
                     AI <small>16</small>
                 </span>
+
 
                 <span class="tag">
                     Blog <small>12</small>
                 </span>
 
+
                 <span class="tag">
                     Cs146s <small>9</small>
                 </span>
+
 
                 <span class="tag">
                     Go <small>5</small>
@@ -888,115 +1143,321 @@
 </div>
 
 
-<!-- ================= JavaScript ================= -->
+
+<!-- ================================================= -->
+<!-- JavaScript -->
+<!-- ================================================= -->
+
 <script>
 
-    /* ================= Dark Mode ================= */
+
+    /* ================================================= */
+    /* Dark Mode */
+    /* ================================================= */
 
     const themeBtn = document.getElementById('themeBtn');
+
     const themeIcon = document.getElementById('themeIcon');
+
     const themeText = document.getElementById('themeText');
+
     const htmlElement = document.documentElement;
+
 
     themeBtn.addEventListener('click', () => {
 
-        if (htmlElement.getAttribute('data-theme') === 'dark') {
+        if (
+            htmlElement.getAttribute('data-theme') === 'dark'
+        ) {
 
             htmlElement.removeAttribute('data-theme');
 
-            themeIcon.className = 'fa-solid fa-tree';
+            themeIcon.className =
+                'fa-solid fa-tree';
 
-            themeText.innerText = 'Dark Mode';
-
-        } else {
-
-            htmlElement.setAttribute('data-theme', 'dark');
-
-            themeIcon.className = 'fa-solid fa-moon';
-
-            themeText.innerText = 'Light Mode';
-
-        }
-
-    });
-
-
-    /* ================= Site Search ================= */
-
-    const searchInput = document.getElementById('searchInput');
-
-    searchInput.addEventListener('keydown', function(event) {
-
-        if (event.key !== 'Enter') {
-            return;
-        }
-
-        const searchText = this.value.trim().toLowerCase();
-
-        if (searchText === '') {
-            return;
-        }
-
-
-        /*
-         * Search keywords -> different pages
-         */
-
-        if (
-            searchText.includes('theme') ||
-            searchText.includes('butterfly') ||
-            searchText.includes('effect')
-        ) {
-
-            window.location.href = 'theme.html';
-
-        }
-
-        else if (
-            searchText.includes('evidence') ||
-            searchText.includes('reading') ||
-            searchText.includes('prison') ||
-            searchText.includes('incarceration') ||
-            searchText.includes('week')
-        ) {
-
-            window.location.href = 'evidence.html';
-
-        }
-
-        else if (
-            searchText.includes('thought') ||
-            searchText.includes('idea') ||
-            searchText.includes('movie') ||
-            searchText.includes('film')
-        ) {
-
-            window.location.href = 'thoughts.html';
-
-        }
-
-        else if (
-            searchText.includes('game') ||
-            searchText.includes('simulator')
-        ) {
-
-            window.location.href = 'game.html';
+            themeText.innerText =
+                'Dark Mode';
 
         }
 
         else {
 
-            /*
-             * If no keyword matches,
-             * search the Evidence page.
-             */
-            window.location.href = 'evidence.html';
+            htmlElement.setAttribute(
+                'data-theme',
+                'dark'
+            );
+
+            themeIcon.className =
+                'fa-solid fa-moon';
+
+            themeText.innerText =
+                'Light Mode';
 
         }
 
     });
 
+
+
+    /* ================================================= */
+    /* Search */
+    /* ================================================= */
+
+    const searchInput =
+        document.getElementById('searchInput');
+
+    const searchResults =
+        document.getElementById('searchResults');
+
+
+    /*
+     * 搜索数据库
+     *
+     * 每一个对象代表网站里的一个页面/主题。
+     */
+
+    const pages = [
+
+        {
+            title: "The Butterfly Effect of Incarceration",
+            keywords:
+                "theme butterfly effect education student administrator prison choices future",
+            url: "theme.html"
+        },
+
+
+        {
+            title: "Material & Evidence",
+            keywords:
+                "evidence material reading readings incarceration prison computing course",
+            url: "evidence.html"
+        },
+
+
+        {
+            title: "Week 1: Course Introduction",
+            keywords:
+                "week 1 introduction course",
+            url: "evidence.html#week1"
+        },
+
+
+        {
+            title: "Week 2: Background: Incarceration in the U.S.",
+            keywords:
+                "week 2 incarceration united states prison background",
+            url: "evidence.html#week2"
+        },
+
+
+        {
+            title: "Week 3: Prison Industrial Complex",
+            keywords:
+                "week 3 prison industrial complex profit prison system",
+            url: "evidence.html#week3"
+        },
+
+
+        {
+            title: "Week 4: Technology & Profit",
+            keywords:
+                "week 4 technology profit prison technology",
+            url: "evidence.html#week4"
+        },
+
+
+        {
+            title: "Week 5: Prison-Issued Tablets",
+            keywords:
+                "week 5 tablet tablets prison technology",
+            url: "evidence.html#week5"
+        },
+
+
+        {
+            title: "Week 6: Cell Phones, Internet & Social Media",
+            keywords:
+                "week 6 cell phone internet social media",
+            url: "evidence.html#week6"
+        },
+
+
+        {
+            title: "Week 8: Privacy & Surveillance",
+            keywords:
+                "week 8 privacy surveillance alabama solution",
+            url: "evidence.html#week8"
+        },
+
+
+        {
+            title: "Week 9: Digital Literacy during Incarceration & Reentry",
+            keywords:
+                "week 9 digital literacy incarceration reentry technology",
+            url: "evidence.html#week9"
+        },
+
+
+        {
+            title: "Week 10: Education & GenAI",
+            keywords:
+                "week 10 education genai artificial intelligence",
+            url: "evidence.html#week10"
+        },
+
+
+        {
+            title: "Week 11: Learning STEM while Incarcerated",
+            keywords:
+                "week 11 stem learning education opportunity gaps",
+            url: "evidence.html#week11"
+        },
+
+
+        {
+            title: "Week 12: Computing Higher Education in Prison",
+            keywords:
+                "week 12 higher education prison aman hogan computer science",
+            url: "evidence.html#week12"
+        },
+
+
+        {
+            title: "Week 13: Vocational Training for Computing Careers",
+            keywords:
+                "week 13 vocational training computing careers programming technology",
+            url: "evidence.html#week13"
+        },
+
+
+        {
+            title: "Week 14: Remote Work During Incarceration",
+            keywords:
+                "week 14 remote work jobs incarceration computing",
+            url: "evidence.html#week14"
+        },
+
+
+        {
+            title: "Thoughts & Ideas",
+            keywords:
+                "thoughts ideas movies movie films film reflections notes",
+            url: "thoughts.html"
+        },
+
+
+        {
+            title: "Prison Simulator Game",
+            keywords:
+                "game prison simulator choices future game project",
+            url: "game.html"
+        }
+
+    ];
+
+
+
+    /*
+     * 用户输入的时候实时搜索
+     */
+
+    searchInput.addEventListener(
+        'input',
+        function () {
+
+            const searchText =
+                this.value.trim().toLowerCase();
+
+
+            /* 清空旧结果 */
+
+            searchResults.innerHTML = "";
+
+
+            /* 没有输入 */
+
+            if (searchText === "") {
+
+                return;
+
+            }
+
+
+            /*
+             * 找到匹配项目
+             */
+
+            const matches =
+                pages.filter(page => {
+
+                    return (
+                        page.title
+                            .toLowerCase()
+                            .includes(searchText)
+
+                        ||
+
+                        page.keywords
+                            .toLowerCase()
+                            .includes(searchText)
+                    );
+
+                });
+
+
+
+            /* 没有结果 */
+
+            if (matches.length === 0) {
+
+                searchResults.innerHTML = `
+
+                    <div class="search-no-result">
+
+                        No results found.
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+
+            /* 显示搜索结果 */
+
+            matches.forEach(page => {
+
+                const result =
+                    document.createElement("a");
+
+
+                result.href = page.url;
+
+
+                result.className =
+                    "search-result";
+
+
+                result.innerText =
+                    page.title;
+
+
+                searchResults.appendChild(
+                    result
+                );
+
+            });
+
+        }
+
+    );
+
 </script>
 
+
 </body>
+
 </html>
