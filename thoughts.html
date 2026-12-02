@@ -4,340 +4,1414 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Christine - Thoughts &amp; Ideas</title>
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
 <style>
-:root{--bg-color:#fdf8f5;--text-main:#333;--text-muted:#888;--card-bg:#fff;--accent-color:#e8a8a8;--border-radius:12px;--transition:all .3s ease}
-[data-theme="dark"]{--bg-color:#1a1a1a;--text-main:#e0e0e0;--text-muted:#999;--card-bg:#2a2a2a;--accent-color:#d17a7a}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg-color);color:var(--text-main);transition:background-color .4s ease,color .4s ease;display:flex;min-height:100vh}
-a{text-decoration:none;color:inherit}ul{list-style:none}
-.layout{display:flex;width:100%;max-width:1400px;margin:0 auto;padding:20px;gap:30px}
-.sidebar-left{width:200px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;padding-top:40px;position:sticky;top:0;height:100vh}
-.avatar-box{width:120px;height:120px;border-radius:50%;border:3px dashed var(--accent-color);padding:5px;margin-bottom:15px;transition:var(--transition);background:#fff;overflow:hidden}
-.avatar-box:hover{transform:rotate(10deg) scale(1.05)}
-.avatar-box img{width:100%;height:100%;border-radius:50%;object-fit:contain}
-.site-name{font-size:1.2rem;font-weight:bold;margin-bottom:5px}
-.site-desc{font-size:.85rem;color:var(--text-muted);margin-bottom:40px;text-align:center}
-.nav-menu{width:100%}
-.nav-menu a{display:flex;align-items:center;gap:15px;padding:12px 20px;color:var(--text-muted);border-radius:8px;transition:var(--transition);font-size:.95rem}
-.nav-menu a:hover,.nav-menu a.active{color:var(--accent-color);background:rgba(232,168,168,.1)}
-.nav-menu i{width:20px;text-align:center}
-.theme-toggle{margin-top:auto;cursor:pointer;display:flex;align-items:center;gap:10px;color:var(--text-muted);padding:20px;transition:var(--transition)}
-.theme-toggle:hover{color:var(--accent-color)}
-.main-content{flex:1;min-width:0;display:flex;flex-direction:column;gap:20px;padding-top:40px;padding-bottom:40px}
-.banner{background:linear-gradient(135deg,rgba(232,168,168,.2),rgba(232,168,168,.05));border-radius:var(--border-radius);padding:30px;text-align:center;border:1px solid rgba(232,168,168,.3)}
-.article-card{background:var(--card-bg);border-radius:var(--border-radius);padding:25px;box-shadow:0 4px 15px rgba(0,0,0,.02);transition:var(--transition);margin-bottom:20px}
-.article-card:hover{box-shadow:0 8px 25px rgba(0,0,0,.08)}
-.article-title{font-size:1.2rem;font-weight:bold;margin-bottom:10px;color:var(--accent-color)}
-.article-date{font-size:.85rem;color:var(--text-muted);margin-bottom:10px}
-.notes-box{background:rgba(232,168,168,.05);border-left:4px solid var(--accent-color);padding:18px 20px;border-radius:0 8px 8px 0;margin-top:15px}
-.notes-title{font-weight:bold;font-size:.95rem;color:var(--accent-color);margin-bottom:10px}
-.notes-text{font-size:.95rem;line-height:1.7;color:var(--text-main);white-space:pre-wrap}
-.notes-text ul{list-style:disc;margin-left:20px;margin-top:8px}
-.notes-text li{margin-bottom:8px}
-.notes-text p {margin-bottom: 10px;}
-@media(max-width:768px){.layout{flex-direction:column;padding:10px;gap:10px}.sidebar-left{width:100%;height:auto;position:relative;flex-direction:row;justify-content:space-between;padding:10px;align-items:center}.avatar-box{width:50px;height:50px;margin-bottom:0}.site-desc,.theme-toggle span{display:none}.nav-menu{display:none}.main-content{padding-top:0}}
+:root{
+    --bg-color:#fdf8f5;
+    --text-main:#333;
+    --text-muted:#888;
+    --card-bg:#fff;
+    --accent-color:#e8a8a8;
+    --border-radius:12px;
+    --transition:all .3s ease
+}
+
+[data-theme="dark"]{
+    --bg-color:#1a1a1a;
+    --text-main:#e0e0e0;
+    --text-muted:#999;
+    --card-bg:#2a2a2a;
+    --accent-color:#d17a7a
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0
+}
+
+body{
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    background:var(--bg-color);
+    color:var(--text-main);
+    transition:background-color .4s ease,color .4s ease;
+    display:flex;
+    min-height:100vh
+}
+
+a{
+    text-decoration:none;
+    color:inherit
+}
+
+ul{
+    list-style:none
+}
+
+.layout{
+    display:flex;
+    width:100%;
+    max-width:1400px;
+    margin:0 auto;
+    padding:20px;
+    gap:30px
+}
+
+.sidebar-left{
+    width:200px;
+    flex-shrink:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    padding-top:40px;
+    position:sticky;
+    top:0;
+    height:100vh
+}
+
+.avatar-box{
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    border:3px dashed var(--accent-color);
+    padding:5px;
+    margin-bottom:15px;
+    transition:var(--transition);
+    background:#fff;
+    overflow:hidden
+}
+
+.avatar-box:hover{
+    transform:rotate(10deg) scale(1.05)
+}
+
+.avatar-box img{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    object-fit:contain
+}
+
+.site-name{
+    font-size:1.2rem;
+    font-weight:bold;
+    margin-bottom:5px
+}
+
+.site-desc{
+    font-size:.85rem;
+    color:var(--text-muted);
+    margin-bottom:40px;
+    text-align:center
+}
+
+.nav-menu{
+    width:100%
+}
+
+.nav-menu a{
+    display:flex;
+    align-items:center;
+    gap:15px;
+    padding:12px 20px;
+    color:var(--text-muted);
+    border-radius:8px;
+    transition:var(--transition);
+    font-size:.95rem
+}
+
+.nav-menu a:hover,
+.nav-menu a.active{
+    color:var(--accent-color);
+    background:rgba(232,168,168,.1)
+}
+
+.nav-menu i{
+    width:20px;
+    text-align:center
+}
+
+.theme-toggle{
+    margin-top:auto;
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    color:var(--text-muted);
+    padding:20px;
+    transition:var(--transition)
+}
+
+.theme-toggle:hover{
+    color:var(--accent-color)
+}
+
+.main-content{
+    flex:1;
+    min-width:0;
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+    padding-top:40px;
+    padding-bottom:40px
+}
+
+.banner{
+    background:linear-gradient(
+        135deg,
+        rgba(232,168,168,.2),
+        rgba(232,168,168,.05)
+    );
+    border-radius:var(--border-radius);
+    padding:30px;
+    text-align:center;
+    border:1px solid rgba(232,168,168,.3)
+}
+
+.article-card{
+    background:var(--card-bg);
+    border-radius:var(--border-radius);
+    padding:25px;
+    box-shadow:0 4px 15px rgba(0,0,0,.02);
+    transition:var(--transition);
+    margin-bottom:20px
+}
+
+.article-card:hover{
+    box-shadow:0 8px 25px rgba(0,0,0,.08)
+}
+
+.article-title{
+    font-size:1.2rem;
+    font-weight:bold;
+    margin-bottom:10px;
+    color:var(--accent-color)
+}
+
+.article-date{
+    font-size:.85rem;
+    color:var(--text-muted);
+    margin-bottom:10px
+}
+
+.notes-box{
+    background:rgba(232,168,168,.05);
+    border-left:4px solid var(--accent-color);
+    padding:18px 20px;
+    border-radius:0 8px 8px 0;
+    margin-top:15px
+}
+
+.notes-title{
+    font-weight:bold;
+    font-size:.95rem;
+    color:var(--accent-color);
+    margin-bottom:10px
+}
+
+.notes-text{
+    font-size:.95rem;
+    line-height:1.7;
+    color:var(--text-main);
+    white-space:pre-wrap
+}
+
+.notes-text ul{
+    list-style:disc;
+    margin-left:20px;
+    margin-top:8px
+}
+
+.notes-text li{
+    margin-bottom:8px
+}
+
+.notes-text p{
+    margin-bottom:10px
+}
+
+.notes-image{
+    width:100%;
+    max-width:800px;
+    display:block;
+    margin:18px auto 8px;
+    border-radius:8px
+}
+
+.image-caption{
+    text-align:center;
+    color:var(--text-muted);
+    font-size:.85rem;
+    margin-bottom:20px
+}
+
+.image-source{
+    font-size:.8rem;
+    color:var(--text-muted);
+    margin-top:10px
+}
+
+.bibliography-item{
+    margin-bottom:18px
+}
+
+.bibliography-item:last-child{
+    margin-bottom:0
+}
+
+.bibliography-item a{
+    color:var(--accent-color);
+    text-decoration:underline;
+    word-break:break-word
+}
+
+@media(max-width:768px){
+    .layout{
+        flex-direction:column;
+        padding:10px;
+        gap:10px
+    }
+
+    .sidebar-left{
+        width:100%;
+        height:auto;
+        position:relative;
+        flex-direction:row;
+        justify-content:space-between;
+        padding:10px;
+        align-items:center
+    }
+
+    .avatar-box{
+        width:50px;
+        height:50px;
+        margin-bottom:0
+    }
+
+    .site-desc,
+    .theme-toggle span{
+        display:none
+    }
+
+    .nav-menu{
+        display:none
+    }
+
+    .main-content{
+        padding-top:0
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="layout">
+
+<!-- ================= LEFT SIDEBAR ================= -->
+
 <aside class="sidebar-left">
-<div class="avatar-box"><img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar"></div>
-<div class="site-name">Christine</div>
-<div class="site-desc">Bard College '31</div>
-<nav class="nav-menu">
-<a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-<a href="theme.html"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-<a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
-<a href="thoughts.html" class="active"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
-<a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
-</nav>
-<div class="theme-toggle" id="themeBtn"><i class="fa-solid fa-tree" id="themeIcon"></i><span id="themeText">Dark Mode</span></div>
+
+    <div class="avatar-box">
+        <img
+            src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei"
+            alt="Avatar">
+    </div>
+
+    <div class="site-name">Christine</div>
+
+    <div class="site-desc">Bard College '31</div>
+
+    <nav class="nav-menu">
+
+        <a href="index.html">
+            <i class="fa-solid fa-house"></i>
+            Home
+        </a>
+
+        <a href="theme.html">
+            <i class="fa-solid fa-lightbulb"></i>
+            Theme
+        </a>
+
+        <a href="evidence.html">
+            <i class="fa-solid fa-book-open"></i>
+            Material &amp; Evidence
+        </a>
+
+        <a href="thoughts.html" class="active">
+            <i class="fa-solid fa-film"></i>
+            Thoughts &amp; Ideas
+        </a>
+
+        <a href="game.html">
+            <i class="fa-solid fa-gamepad"></i>
+            Game
+        </a>
+
+    </nav>
+
+    <div class="theme-toggle" id="themeBtn">
+        <i class="fa-solid fa-tree" id="themeIcon"></i>
+        <span id="themeText">Dark Mode</span>
+    </div>
+
 </aside>
 
+
+<!-- ================= MAIN CONTENT ================= -->
+
 <main class="main-content">
+
+<!-- ================= BANNER ================= -->
+
 <div class="banner">
-<h2>Thoughts &amp; Ideas</h2>
-<p>Weekly notes, discussions, and reflections from CMSC 224</p>
+
+    <h2>Thoughts &amp; Ideas</h2>
+
+    <p>
+        Weekly notes, discussions, and reflections from CMSC 224
+    </p>
+
 </div>
 
-<article class="article-card">
-<h3 class="article-title">Week 1: Course Introduction</h3>
-<p class="article-date">8/31/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>Class Activity:</strong> We filled out a table regarding the pros and cons of four issues: allowing incarcerated people to do remote work, use wearable health devices, have remote family visits, and take online college courses in prison.</p>
-<ul>
-    <li>Honestly, I wasn't very clear-headed in this class and wrote some very basic things, like how wearable devices invade inmates' privacy and how Zoom calls with family have poor internet. I felt a bit lost writing on the blackboard, but looking back now, all these issues were discussed in later weeks.</li>
-</ul>
-<p><strong>The "Positionality" Paper:</strong></p>
-<ul>
-    <li>I received a paper called "positionality." It reminded me that when I look at a problem, every perspective is personal. My current ideas depend on my social status and identity background.</li>
-</ul>
-<p><strong>Conversation with Brian:</strong></p>
-<ul>
-    <li>It was very awkward because I thought he was Chinese, so I spoke Chinese to him directly. During our discussion, I realized he is actually Korean.</li>
-    <li>Brian mentioned the age of conviction in South Korea. There is an age limit in their legal system, meaning people younger than 13 or 14 can kill others without being convicted. This made me think: is it unfair? It's similar in China—why have this rule? It is easy for young people to improve and change.</li>
-    <li>We also talked about the balance between privacy and safety. Korea is a very safe country, safer than the US. But the price of safety is more monitors and cameras on the street, meaning people have less privacy. Many Asian countries are the same.</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 1 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 2: Background: Incarceration in the U.S.</h3>
-<p class="article-date">9/7/2026</p>
+
+<h3 class="article-title">
+    Week 1: Course Introduction
+</h3>
+
+<p class="article-date">
+    8/31/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>Handout:</strong> We received a guide for communicating about people involved in the carceral system, covering professional terms related to prisons.</p>
-<p><strong>My Extra Reading:</strong></p>
+
+<p>
+<strong>Class Activity:</strong>
+We filled out a table regarding the pros and cons of four issues:
+allowing incarcerated people to do remote work, use wearable health devices,
+have remote family visits, and take online college courses in prison.
+</p>
+
 <ul>
-    <li>Elderbroom.B: Discussed the impact of high incarceration rates on families and noted that Black and poor people are more likely to be incarcerated.</li>
-    <li>Jennifer Eberhardt.</li>
+
+<li>
+Honestly, I wasn't very clear-headed in this class and wrote some very basic things,
+like how wearable devices invade inmates' privacy and how Zoom calls with family
+have poor internet. I felt a bit lost writing on the blackboard, but looking back now,
+all these issues were discussed in later weeks.
+</li>
+
 </ul>
-<p><strong>In-Class Thoughts on the "13th" Documentary:</strong></p>
+
+<p>
+<strong>The "Positionality" Paper:</strong>
+</p>
+
 <ul>
-    <li>In this movie, news reports focus heavily on Black criminals. When people see somebody with Black skin, it is easy to connect them with danger and violence. It's like how after 9/11, people connected American Muslims with terrorists. Being a "Black criminal" often means a lower education level in the public eye.</li>
+
+<li>
+I received a paper called "positionality."
+It reminded me that when I look at a problem, every perspective is personal.
+My current ideas depend on my social status and identity background.
+</li>
+
 </ul>
+
+<p>
+<strong>Conversation with Brian:</strong>
+</p>
+
+<ul>
+
+<li>
+It was very awkward because I thought he was Chinese, so I spoke Chinese to him directly.
+During our discussion, I realized he is actually Korean.
+</li>
+
+<li>
+Brian mentioned the age of conviction in South Korea.
+There is an age limit in their legal system, meaning people younger than 13 or 14
+can kill others without being convicted. This made me think: is it unfair?
+It's similar in China—why have this rule? It is easy for young people to improve and change.
+</li>
+
+<li>
+We also talked about the balance between privacy and safety.
+Korea is a very safe country, safer than the US.
+But the price of safety is more monitors and cameras on the street,
+meaning people have less privacy. Many Asian countries are the same.
+</li>
+
+</ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 3: The Prison Industrial Complex</h3>
-<p class="article-date">9/14/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>Author Profile:</strong> My author profile for Angela Davis (link/PPT).</p>
-<p><strong>Class Discussion:</strong></p>
-<ul>
-    <li>Julian questioned the last paragraph. The book is named <em>Are Prisons Obsolete?</em>, but Angela herself cannot give us an exact answer. It is very interesting—there is even no exact solution.</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 2 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 4: Tech in Prisons/Jails and Profit Exploitation</h3>
-<p class="article-date">9/21/2026</p>
+
+<h3 class="article-title">
+    Week 2: Background: Incarceration in the U.S.
+</h3>
+
+<p class="article-date">
+    9/7/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>Brainstorming Questions:</strong> In class, we brainstormed questions to discuss with incarcerated people during the jail visit.</p>
+
+<p>
+<strong>Handout:</strong>
+We received a guide for communicating about people involved in the carceral system,
+covering professional terms related to prisons.
+</p>
+
+<p>
+<strong>My Extra Reading:</strong>
+</p>
+
 <ul>
-    <li><strong>My Question (which I really liked, but wasn't used):</strong> After getting hired, are they more likely to be fired?</li>
-    <li><strong>My Thoughts:</strong> I'm not very sure about the answers. Maybe yes, and they could be fired without reason. Or maybe no, because people who got a job after incarceration have more resilience? Resilience is a very good ability to have while working.</li>
+
+<li>
+Elderbroom.B: Discussed the impact of high incarceration rates on families
+and noted that Black and poor people are more likely to be incarcerated.
+</li>
+
+<li>
+Jennifer Eberhardt.
+</li>
+
 </ul>
+
+<p>
+<strong>In-Class Thoughts on the "13th" Documentary:</strong>
+</p>
+
+<ul>
+
+<li>
+In this movie, news reports focus heavily on Black criminals.
+When people see somebody with Black skin, it is easy to connect them with danger and violence.
+It's like how after 9/11, people connected American Muslims with terrorists.
+Being a "Black criminal" often means a lower education level in the public eye.
+</li>
+
+</ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 5: Prison/Jail-Issued Tablets &amp; Education</h3>
-<p class="article-date">9/28/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>Optional Material Notes: The Impact of College in a Maximum-Security Prison</strong></p>
-<ul>
-    <li>Women are the fastest-growing group in the prison population (mostly drug charges), especially Black women.</li>
-    <li>Most incarcerated people have low education levels, and recidivism rates are high.</li>
-    <li>Besides recidivism, education has a positive impact on a person's life and reentry into society.</li>
-    <li>Even parents in jail, if they persist in education (like GED), can make their kids proud of their positive influence. Mothers persisting in college education influencing teenagers' educational ideals is very interesting—setting a good example? So generation is not just a money issue, but a positive life attitude. This proves the importance of prison education and rebuilding personal value.</li>
-</ul>
-<p><strong>Critiquing Critical Pedagogies Inside the Prison Classroom: A Dialogue Between Student and Teacher</strong></p>
-<ul>
-    <li><strong>Student challenges:</strong> Student levels, dialect, religion (class/education background), and resources.</li>
-    <li><strong>No Office Hours:</strong> Critical pedagogy is hard to implement in prison because the teacher is almost the only information source.</li>
-    <li>The prison system severely undermines the ideal effects of critical pedagogy.</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 3 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 6: The Alabama Solution</h3>
-<p class="article-date">10/5/2026</p>
+
+<h3 class="article-title">
+    Week 3: The Prison Industrial Complex
+</h3>
+
+<p class="article-date">
+    9/14/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>Movie Notes: The Alabama Solution</strong></p>
+
+<p>
+<strong>Author Profile:</strong>
+My author profile for Angela Davis (link/PPT).
+</p>
+
+<p>
+<strong>Class Discussion:</strong>
+</p>
+
 <ul>
-    <li>Extremely bad environment, dirty, like a makeshift hospital.</li>
-    <li>Overdose, murder, highest level of suicide.</li>
-    <li>Media cannot enter the jail to record the shocking scenes (mouths sealed).</li>
-    <li>Beatings to the ICU? Deaths covered up as "justifiable defense." "A transfer would be nice on your part" (mouths sealed).</li>
-    <li>Officers bully criminals. Somebody (lawyers) does not want to be involved.</li>
-    <li>Three people killed him: officer, criminals, weaker criminals. A bully circle.</li>
-    <li>Officer quality: can't be fired, anyone can do it, no punishment measures, no accountability, no compensation.</li>
-    <li>Steve Marshall: always protecting the system.</li>
-    <li><strong>Officer &amp; Drugs Issue:</strong> Some officers bring drugs into the prison, which is an indirect cause of continuous overdose deaths inside.</li>
+
+<li>
+Julian questioned the last paragraph.
+The book is named <em>Are Prisons Obsolete?</em>,
+but Angela herself cannot give us an exact answer.
+It is very interesting—there is even no exact solution.
+</li>
+
 </ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 7: Fall Break</h3>
-<p class="article-date">10/12/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>My Thoughts after reading Pedagogy &amp; the Jail Visit:</strong></p>
-<ul>
-    <li>A similar lack of critical issues exists in both the Chinese education system and the US education system that I've experienced.</li>
-    <li>Student powerlessness is a difficult problem to change in both China and the US prison system. Both systems have high and low positions.</li>
-    <li>China's education system naturally emphasizes respecting teachers. Students must respect teachers, teachers hold authority, and teaching is spoon-fed.</li>
-    <li>Education in prison is also a kind of spoon-feeding because the teacher is the student's only information source. Except for the teacher, no one can provide any resources to students.</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 4 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 8: Privacy &amp; Surveillance</h3>
-<p class="article-date">10/19/2026</p>
+
+<h3 class="article-title">
+    Week 4: Tech in Prisons/Jails and Profit Exploitation
+</h3>
+
+<p class="article-date">
+    9/21/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>In-Class Observation:</strong></p>
+
+<p>
+<strong>Brainstorming Questions:</strong>
+In class, we brainstormed questions to discuss with incarcerated people
+during the jail visit.
+</p>
+
 <ul>
-    <li>I found it very interesting that after two consecutive classes of watching movies, Emma asked us to close our eyes, take a deep breath, and do 4-7-8 breathing training.</li>
-    <li>I asked AI, and it said this is a common practice in humanities and social science courses after watching violent films. I had never experienced this in my educational background.</li>
+
+<li>
+<strong>My Question (which I really liked, but wasn't used):</strong>
+After getting hired, are they more likely to be fired?
+</li>
+
+<li>
+<strong>My Thoughts:</strong>
+I'm not very sure about the answers. Maybe yes, and they could be fired without reason.
+Or maybe no, because people who got a job after incarceration have more resilience?
+Resilience is a very good ability to have while working.
+</li>
+
 </ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 9: Digital Literacy during Incarceration &amp; Reentry</h3>
-<p class="article-date">10/26/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>Optional Material: "My Dad Is in Prison. Here’s Why I Built an AI Chatbot for His Electronic Tablet."</strong></p>
-<ul>
-    <li><strong>The Son's Perspective:</strong> A son developed software for his father. Family affection seems purer now. Before, his dad would call him just to ask questions; now they can communicate more emotionally.</li>
-    <li><strong>My Question:</strong> Is this case replicable? Can AI make the father more critical, rather than just relying on his son as the only information source?</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 5 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 10: Technology for Education; GenAI</h3>
-<p class="article-date">11/2/2026</p>
+
+<h3 class="article-title">
+    Week 5: Prison/Jail-Issued Tablets &amp; Education
+</h3>
+
+<p class="article-date">
+    9/28/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>Class Discussion:</strong></p>
+
+<p>
+<strong>Optional Material Notes: The Impact of College in a Maximum-Security Prison</strong>
+</p>
+
 <ul>
-    <li>Stepheni discussed the writer's attitude towards Trump's Tiny Christian College.</li>
-    <li>We don't know whether the writer supports this online system or not. She just describes some truth.</li>
-    <li>This online education system is OK, maybe we have better choices, but it might not be practical or it will cause new problems.</li>
-    <li>Connecting with Critical Pedagogies: Online college uses recorded lessons. If we have real face-to-face classes, the teacher becomes the authority and controls the whole classroom, but hiring teachers is more expensive. It's hard to say which way—online or offline—is better.</li>
+
+<li>
+Women are the fastest-growing group in the prison population
+(mostly drug charges), especially Black women.
+</li>
+
+<li>
+Most incarcerated people have low education levels, and recidivism rates are high.
+</li>
+
+<li>
+Besides recidivism, education has a positive impact on a person's life
+and reentry into society.
+</li>
+
+<li>
+Even parents in jail, if they persist in education (like GED),
+can make their kids proud of their positive influence.
+Mothers persisting in college education influencing teenagers'
+educational ideals is very interesting—setting a good example?
+So generation is not just a money issue, but a positive life attitude.
+This proves the importance of prison education and rebuilding personal value.
+</li>
+
 </ul>
-<p><strong>My Extra Thoughts &amp; Connections:</strong></p>
+
+<p>
+<strong>Critiquing Critical Pedagogies Inside the Prison Classroom:
+A Dialogue Between Student and Teacher</strong>
+</p>
+
 <ul>
-    <li>Fields Medal winner Hong Wang (a Chinese female mathematician) mentioned in her award video that she always felt discouraged at Peking University. Using very old materials to do research in prison is extremely discouraging for anyone who loves academia. For mathematicians, feeling discouraged makes them unconfident and doubtful of themselves.</li>
-    <li>Connecting with pedagogy: I don't know whether teachers in prison appear more authoritative and aloof than in US universities. Because prison is inherently a place that convinces people through authority, and prison officers definitely act that way. Under such an atmosphere, will the teacher's state of teaching in prison change? Is there a difference between Emma's state as a teacher outside prison and inside prison?</li>
+
+<li>
+<strong>Student challenges:</strong>
+Student levels, dialect, religion (class/education background), and resources.
+</li>
+
+<li>
+<strong>No Office Hours:</strong>
+Critical pedagogy is hard to implement in prison because
+the teacher is almost the only information source.
+</li>
+
+<li>
+The prison system severely undermines the ideal effects of critical pedagogy.
+</li>
+
 </ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 11: Learning STEM while Incarcerated</h3>
-<p class="article-date">11/9/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>My Extra Thoughts about Opportunity Gaps:</strong></p>
-<ul>
-    <li>I remember another instance in China: Alibaba (a tech company) held an annual math competition. In this year's first round, a high schooler named Jiang Ping (to be accurate, a 17-year-old student from a secondary technical school) from a relatively undeveloped area, who studies "fashion design" at school, placed a very high score on the board, beating students from top universities' math majors.</li>
-    <li>Everybody said she cheated. Behind the attacks on Jiang Ping, is this a form of acknowledging opportunity gaps? People saw the opportunity gap, but can the gap only be an excuse for the weak? When it happens to the strong, is the gap met with suspicion instead?</li>
-    <li>Can we understand it this way: are people in prison not allowed to succeed?</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 6 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 12: Computing Higher Education in Prison</h3>
-<p class="article-date">11/16/2026</p>
+
+<h3 class="article-title">
+    Week 6: The Alabama Solution
+</h3>
+
+<p class="article-date">
+    10/5/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>In-Class Discussion (Advantages/Disadvantages of CS-specific education in prison):</strong></p>
+
+<p>
+<strong>Movie Notes: The Alabama Solution</strong>
+</p>
+
 <ul>
-    <li><strong>Individual-level advantage:</strong> More partners with less competitive awareness.</li>
-    <li><strong>Individual-level disadvantage:</strong> Internet (lack of access).</li>
-    <li><strong>Systematic-level advantage:</strong> Improvement and requirement for educators.</li>
-    <li><strong>Systematic-level disadvantage:</strong> Work or practical opportunities?</li>
+
+<li>
+Extremely bad environment, dirty, like a makeshift hospital.
+</li>
+
+<li>
+Overdose, murder, highest level of suicide.
+</li>
+
+<li>
+Media cannot enter the jail to record the shocking scenes (mouths sealed).
+</li>
+
+<li>
+Beatings to the ICU? Deaths covered up as "justifiable defense."
+"A transfer would be nice on your part" (mouths sealed).
+</li>
+
+<li>
+Officers bully criminals. Somebody (lawyers) does not want to be involved.
+</li>
+
+<li>
+Three people killed him: officer, criminals, weaker criminals.
+A bully circle.
+</li>
+
+<li>
+Officer quality: can't be fired, anyone can do it,
+no punishment measures, no accountability, no compensation.
+</li>
+
+<li>
+Steve Marshall: always protecting the system.
+</li>
+
+<li>
+<strong>Officer &amp; Drugs Issue:</strong>
+Some officers bring drugs into the prison,
+which is an indirect cause of continuous overdose deaths inside.
+</li>
+
 </ul>
+
 </div>
 </div>
+
 </article>
 
-<article class="article-card">
-<h3 class="article-title">Week 13: Vocational Training for Computing Careers</h3>
-<p class="article-date">11/23/2026</p>
-<div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
-<div class="notes-text">
-<p><strong>Notes in Class (Emma's Research Diagram):</strong></p>
-<ul>
-    <li>Peers from cohort 1 or 2 vs 3. Senior students are very helpful resources. Why aren't they well utilized? Self-support system.</li>
-</ul>
-<p><strong>Persevere's Founder:</strong></p>
-<ul>
-    <li>The founder was incarcerated before—their experience is also a talent.</li>
-    <li>The self-production and self-marketing nature of CS education: Persevere was created by a formerly incarcerated person. When teachers gradually become former students, can people who have been in the prison system create more understanding and fitting products?</li>
-</ul>
-<p><strong>Class Discussion:</strong></p>
-<ul>
-    <li>The relationship between CS education and employment—Brian's dad works in this industry and realized the gap.</li>
-    <li>This is a profession that requires extremely high sensitivity from teachers. If teachers don't pay attention, students can easily learn outdated knowledge. Therefore, every teacher teaching in prison must remain vigilant and maintain high standards.</li>
-</ul>
-</div>
-</div>
-</article>
+
+<!-- ================= WEEK 7 ================= -->
 
 <article class="article-card">
-<h3 class="article-title">Week 14: Remote Work During Incarceration</h3>
-<p class="article-date">11/30/2026</p>
+
+<h3 class="article-title">
+    Week 7: Fall Break
+</h3>
+
+<p class="article-date">
+    10/12/2026
+</p>
+
 <div class="notes-box">
-<div class="notes-title">Notes &amp; Discussion</div>
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
 <div class="notes-text">
-<p><strong>Notes after listening to the conference welcome by Ved Price:</strong></p>
+
+<p>
+<strong>My Thoughts after reading Pedagogy &amp; the Jail Visit:</strong>
+</p>
+
 <ul>
-    <li>All information about jail is closed—reminds me of <em>The Alabama Solution</em>, using a camera to record secretly.</li>
-    <li>It is a problem ignored for a very long time for people outside. "Hesitation-inside-survival." People in the upper class outside think it's none of their business, and people inside can barely survive, let alone care. So this can be called a vacuum zone.</li>
+
+<li>
+A similar lack of critical issues exists in both the Chinese education system
+and the US education system that I've experienced.
+</li>
+
+<li>
+Student powerlessness is a difficult problem to change in both China
+and the US prison system. Both systems have high and low positions.
+</li>
+
+<li>
+China's education system naturally emphasizes respecting teachers.
+Students must respect teachers, teachers hold authority, and teaching is spoon-fed.
+</li>
+
+<li>
+Education in prison is also a kind of spoon-feeding because the teacher
+is the student's only information source.
+Except for the teacher, no one can provide any resources to students.
+</li>
+
 </ul>
+
 </div>
 </div>
+
 </article>
+
+
+<!-- ================= WEEK 8 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 8: Privacy &amp; Surveillance
+</h3>
+
+<p class="article-date">
+    10/19/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>In-Class Observation:</strong>
+</p>
+
+<ul>
+
+<li>
+I found it very interesting that after two consecutive classes of watching movies,
+Emma asked us to close our eyes, take a deep breath,
+and do 4-7-8 breathing training.
+</li>
+
+<li>
+I asked AI, and it said this is a common practice in humanities and social science
+courses after watching violent films. I had never experienced this in my educational background.
+</li>
+
+</ul>
+
+</div>
+</div>
+
+</article>
+
+
+<!-- ================= WEEK 9 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 9: Digital Literacy during Incarceration &amp; Reentry
+</h3>
+
+<p class="article-date">
+    10/26/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>Optional Material: "My Dad Is in Prison. Here’s Why I Built an AI Chatbot for His Electronic Tablet."</strong>
+</p>
+
+<ul>
+
+<li>
+<strong>The Son's Perspective:</strong>
+A son developed software for his father.
+Family affection seems purer now.
+Before, his dad would call him just to ask questions;
+now they can communicate more emotionally.
+</li>
+
+<li>
+<strong>My Question:</strong>
+Is this case replicable?
+Can AI make the father more critical,
+rather than just relying on his son as the only information source?
+</li>
+
+</ul>
+
+</div>
+</div>
+
+</article>
+
+
+<!-- ================= WEEK 10 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 10: Technology for Education; GenAI
+</h3>
+
+<p class="article-date">
+    11/2/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Class Discussion
+</div>
+
+<div class="notes-text">
+
+<!-- Asset vs Deficit Image -->
+
+<img
+    src="asset-deficit.webp"
+    alt="Asset versus Deficit Mindsets"
+    class="notes-image"
+>
+
+<p class="image-caption">
+    Asset versus Deficit Mindsets
+</p>
+
+<p>
+<strong>Class Discussion:</strong>
+Stepheni discussed the writer's attitude towards Trump's Tiny Christian College.
+</p>
+
+<ul>
+
+<li>
+We don't know whether the writer supports this online system or not.
+She just describes some truth.
+</li>
+
+<li>
+This online education system is OK, maybe we have better choices,
+but it might not be practical or it will cause new problems.
+</li>
+
+<li>
+Connecting with Critical Pedagogies:
+Online college uses recorded lessons.
+If we have real face-to-face classes, the teacher becomes the authority
+and controls the whole classroom, but hiring teachers is more expensive.
+It's hard to say which way—online or offline—is better.
+</li>
+
+</ul>
+
+
+<p>
+<strong>Asset versus Deficit Mindsets:</strong>
+</p>
+
+<p>
+I also looked at the idea of asset versus deficit mindsets.
+The material introduces this topic as
+<em>Introduction to the Asset versus Deficit Mindsets (M-I-T)</em>.
+</p>
+
+<p>
+
+<a
+    href="https://lej4learning.com.pk/single-lecture/88134"
+    target="_blank"
+    rel="noopener"
+    style="color:var(--accent-color); text-decoration:underline;"
+>
+    Introduction to the Asset versus Deficit Mindsets (M-I-T)
+</a>
+
+</p>
+
+
+<p>
+<strong>My Extra Thoughts &amp; Connections:</strong>
+</p>
+
+<ul>
+
+<li>
+Fields Medal winner Hong Wang (a Chinese female mathematician)
+mentioned in her award video that she always felt discouraged at Peking University.
+Using very old materials to do research in prison is extremely discouraging
+for anyone who loves academia.
+For mathematicians, feeling discouraged makes them unconfident and doubtful of themselves.
+</li>
+
+<li>
+Connecting with pedagogy:
+I don't know whether teachers in prison appear more authoritative and aloof
+than in US universities.
+Because prison is inherently a place that convinces people through authority,
+and prison officers definitely act that way.
+Under such an atmosphere, will the teacher's state of teaching in prison change?
+Is there a difference between Emma's state as a teacher outside prison and inside prison?
+</li>
+
+</ul>
+
+</div>
+</div>
+
+<p class="image-source">
+Image source: User-provided image.
+</p>
+
+</article>
+
+
+<!-- ================= WEEK 11 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 11: Learning STEM while Incarcerated
+</h3>
+
+<p class="article-date">
+    11/9/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>My Extra Thoughts about Opportunity Gaps:</strong>
+</p>
+
+<ul>
+
+<li>
+I remember another instance in China:
+Alibaba (a tech company) held an annual math competition.
+In this year's first round, a high schooler named Jiang Ping
+(to be accurate, a 17-year-old student from a secondary technical school)
+from a relatively undeveloped area, who studies "fashion design" at school,
+placed a very high score on the board, beating students from top universities'
+math majors.
+</li>
+
+<li>
+Everybody said she cheated.
+Behind the attacks on Jiang Ping,
+is this a form of acknowledging opportunity gaps?
+People saw the opportunity gap,
+but can the gap only be an excuse for the weak?
+When it happens to the strong, is the gap met with suspicion instead?
+</li>
+
+<li>
+Can we understand it this way:
+are people in prison not allowed to succeed?
+</li>
+
+</ul>
+
+</div>
+</div>
+
+</article>
+
+
+<!-- ================= WEEK 12 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 12: Computing Higher Education in Prison
+</h3>
+
+<p class="article-date">
+    11/16/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>In-Class Discussion (Advantages/Disadvantages of CS-specific education in prison):</strong>
+</p>
+
+<ul>
+
+<li>
+<strong>Individual-level advantage:</strong>
+More partners with less competitive awareness.
+</li>
+
+<li>
+<strong>Individual-level disadvantage:</strong>
+Internet (lack of access).
+</li>
+
+<li>
+<strong>Systematic-level advantage:</strong>
+Improvement and requirement for educators.
+</li>
+
+<li>
+<strong>Systematic-level disadvantage:</strong>
+Work or practical opportunities?
+</li>
+
+</ul>
+
+</div>
+</div>
+
+</article>
+
+
+<!-- ================= WEEK 13 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 13: Vocational Training for Computing Careers
+</h3>
+
+<p class="article-date">
+    11/23/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>Notes in Class (Emma's Research Diagram):</strong>
+</p>
+
+<!-- Blackboard Image -->
+
+<img
+    src="blackboard.jpg"
+    alt="Cute blackboard"
+    class="notes-image"
+>
+
+<p class="image-caption">
+    cute blackboard
+</p>
+
+<ul>
+
+<li>
+Peers from cohort 1 or 2 vs 3.
+Senior students are very helpful resources.
+Why aren't they well utilized? Self-support system.
+</li>
+
+</ul>
+
+
+<p>
+<strong>Persevere's Founder:</strong>
+</p>
+
+<ul>
+
+<li>
+The founder was incarcerated before—their experience is also a talent.
+</li>
+
+<li>
+The self-production and self-marketing nature of CS education:
+Persevere was created by a formerly incarcerated person.
+When teachers gradually become former students,
+can people who have been in the prison system create more understanding
+and fitting products?
+</li>
+
+</ul>
+
+
+<p>
+<strong>Class Discussion:</strong>
+</p>
+
+<ul>
+
+<li>
+The relationship between CS education and employment—
+Brian's dad works in this industry and realized the gap.
+</li>
+
+<li>
+This is a profession that requires extremely high sensitivity from teachers.
+If teachers don't pay attention, students can easily learn outdated knowledge.
+Therefore, every teacher teaching in prison must remain vigilant and maintain high standards.
+</li>
+
+</ul>
+
+</div>
+</div>
+
+<p class="image-source">
+Image source: blackboard.jpg
+</p>
+
+</article>
+
+
+<!-- ================= WEEK 14 ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Week 14: Remote Work During Incarceration
+</h3>
+
+<p class="article-date">
+    11/30/2026
+</p>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Notes &amp; Discussion
+</div>
+
+<div class="notes-text">
+
+<p>
+<strong>Notes after listening to the conference welcome by Ved Price:</strong>
+</p>
+
+<ul>
+
+<li>
+All information about jail is closed—reminds me of
+<em>The Alabama Solution</em>, using a camera to record secretly.
+</li>
+
+<li>
+It is a problem ignored for a very long time for people outside.
+"Hesitation-inside-survival."
+People in the upper class outside think it's none of their business,
+and people inside can barely survive, let alone care.
+So this can be called a vacuum zone.
+</li>
+
+</ul>
+
+</div>
+</div>
+
+</article>
+
+
+<!-- ================= BIBLIOGRAPHY ================= -->
+
+<article class="article-card">
+
+<h3 class="article-title">
+    Bibliography
+</h3>
+
+<div class="notes-box">
+
+<div class="notes-title">
+    Sources
+</div>
+
+<div class="notes-text">
+
+<div class="bibliography-item">
+
+<p>
+<strong>“Introduction to the Asset versus Deficit Mindsets (M-I-T).”</strong>
+</p>
+
+<p>
+<em>Becoming a More Equitable Educator: Mindsets and Practices.</em>
+</p>
+
+<p>
+LEJ Learning.
+</p>
+
+<p>
+<a
+    href="https://lej4learning.com.pk/single-lecture/88134"
+    target="_blank"
+    rel="noopener"
+>
+    https://lej4learning.com.pk/single-lecture/88134
+</a>
+</p>
+
+</div>
+
+
+<div class="bibliography-item">
+
+<p>
+<strong>Image: Asset versus Deficit Mindsets.</strong>
+</p>
+
+<p>
+Source: User-provided image.
+</p>
+
+</div>
+
+
+<div class="bibliography-item">
+
+<p>
+<strong>Image: Cute Blackboard.</strong>
+</p>
+
+<p>
+Source: blackboard.jpg.
+</p>
+
+</div>
+
+</div>
+</div>
+
+</article>
+
 </main>
+
 </div>
+
+
+<!-- ================= DARK MODE ================= -->
+
 <script>
-const themeBtn=document.getElementById('themeBtn');
-const themeIcon=document.getElementById('themeIcon');
-const themeText=document.getElementById('themeText');
-const htmlElement=document.documentElement;
-themeBtn.addEventListener('click',()=>{
-if(htmlElement.getAttribute('data-theme')==='dark'){
-htmlElement.removeAttribute('data-theme');
-themeIcon.className='fa-solid fa-tree';
-themeText.innerText='Dark Mode';
-}else{
-htmlElement.setAttribute('data-theme','dark');
-themeIcon.className='fa-solid fa-moon';
-themeText.innerText='Light Mode';
-}
+
+const themeBtn = document.getElementById('themeBtn');
+const themeIcon = document.getElementById('themeIcon');
+const themeText = document.getElementById('themeText');
+const htmlElement = document.documentElement;
+
+themeBtn.addEventListener('click', () => {
+
+    if(htmlElement.getAttribute('data-theme') === 'dark'){
+
+        htmlElement.removeAttribute('data-theme');
+
+        themeIcon.className = 'fa-solid fa-tree';
+
+        themeText.innerText = 'Dark Mode';
+
+    }else{
+
+        htmlElement.setAttribute('data-theme','dark');
+
+        themeIcon.className = 'fa-solid fa-moon';
+
+        themeText.innerText = 'Light Mode';
+
+    }
+
 });
+
 </script>
+
 </body>
 </html>
