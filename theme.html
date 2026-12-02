@@ -53,7 +53,6 @@
     <div class="layout">
         <aside class="sidebar-left">
             <div class="avatar-box">
-                <!-- 就是最开始 reading.html 里确认过的那个亚裔小女孩 -->
                 <img src="https://api.dicebear.com/7.x/adventurer/svg?seed=Mei" alt="Avatar">
             </div>
             <div class="site-name">Christine</div>
@@ -61,13 +60,13 @@
             <nav class="nav-menu">
                 <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
                 <a href="theme.html" class="active"><i class="fa-solid fa-lightbulb"></i> Theme</a>
-                <a href="reading.html"><i class="fa-solid fa-book-open"></i> Reading</a>
-                <a href="movies.html"><i class="fa-solid fa-film"></i> Movies</a>
+                <a href="evidence.html"><i class="fa-solid fa-book-open"></i> Material &amp; Evidence</a>
+                <a href="thoughts.html"><i class="fa-solid fa-film"></i> Thoughts &amp; Ideas</a>
                 <a href="game.html"><i class="fa-solid fa-gamepad"></i> Game</a>
             </nav>
             <div class="theme-toggle" id="themeBtn">
                 <i class="fa-solid fa-tree" id="themeIcon"></i>
-                <span id="themeText">暗色模式</span>
+                <span id="themeText">Dark Mode</span>
             </div>
         </aside>
 
@@ -98,11 +97,11 @@
             if (htmlElement.getAttribute('data-theme') === 'dark') { 
                 htmlElement.removeAttribute('data-theme'); 
                 themeIcon.className = 'fa-solid fa-tree'; 
-                themeText.innerText = '暗色模式'; 
+                themeText.innerText = 'Dark Mode'; 
             } else { 
                 htmlElement.setAttribute('data-theme', 'dark'); 
                 themeIcon.className = 'fa-solid fa-moon'; 
-                themeText.innerText = '亮色模式'; 
+                themeText.innerText = 'Light Mode'; 
             }
         });
     </script>
